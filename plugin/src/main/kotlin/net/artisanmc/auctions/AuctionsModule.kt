@@ -10,6 +10,7 @@ import net.artisanmc.auctions.sources.SettingsSource
 import net.artisanmc.modules.api.ArtisanAPI
 import net.artisanmc.modules.api.ArtisanModule
 import net.artisanmc.modules.api.playercommand.PlayerCommandDeclaration
+import net.artisanmc.modules.api.project.SettingsFiles
 import java.util.logging.Level
 import java.util.logging.Logger
 
@@ -34,7 +35,7 @@ class AuctionsModule(
         this.api = api
         registerFiles(api)
         api.models.declare(ConfigModel.declaration())
-        api.screens.declare(SETTINGS_SCREEN, "Settings", CONFIG_PATH.removeSuffix(".yaml"), FOLDER)
+        api.screens.declare(SETTINGS_SCREEN, "Settings", SettingsFiles.table(CONFIG_ID), FOLDER)
         api.dataSources.register(SettingsSource.declaration { config.current })
         loadConfig(api)
         ModuleBindings.declare(api, house(api))
@@ -55,7 +56,7 @@ class AuctionsModule(
 
     /**
      * Artisan writes the missing ones off the game thread, after this start has read the config:
-     * a first start runs on the defaults, which are what the shipped `data/config.yaml` holds.
+     * a first start runs on the defaults, which are what the shipped `settings/config.yaml` holds.
      */
     private fun registerFiles(api: ArtisanAPI) {
         try {
@@ -66,7 +67,9 @@ class AuctionsModule(
     }
 
     private fun loadConfig(api: ArtisanAPI) {
-        if (!config.reload(api.project.read(FOLDER, CONFIG_PATH))) return
+        // settings/, else data/ when the start could not move the file there.
+        val yaml = api.project.read(FOLDER, CONFIG_PATH) ?: api.project.read(FOLDER, FORMER_CONFIG_PATH)
+        if (!config.reload(yaml)) return
         val unknown = config.current.currencies.allowed.filterNot(currencies::has)
         if (unknown.isNotEmpty()) {
             logger.warning("[Auctions] currencies.allowed names currencies no plugin provides: " +
@@ -80,7 +83,11 @@ class AuctionsModule(
         const val FOLDER = "auctions"
         /** Where the files lived before Artisan 2.8 gave modules their folder: moved from there once. */
         const val LEGACY_DIR = "editor"
-        const val CONFIG_PATH = "data/config.yaml"
+        /** The settings' id: `settings/config.yaml`, where Artisan keeps a module's settings (API 1.20.0). */
+        const val CONFIG_ID = "config"
+        const val CONFIG_PATH = "settings/$CONFIG_ID.yaml"
+        /** Their place before `settings/`, moved once at start ([AuctionsPlugin]). */
+        const val FORMER_CONFIG_PATH = "data/$CONFIG_ID.yaml"
         const val SETTINGS_SCREEN = "auctions:settings"
     }
 }

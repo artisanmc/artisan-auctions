@@ -4,7 +4,7 @@ import java.math.BigDecimal
 import java.time.Duration
 
 /**
- * Reads `data/config.yaml` (already parsed to maps). A missing key takes its
+ * Reads `settings/config.yaml` (already parsed to maps). A missing key takes its
  * default; a present but unreadable one is an error. The caller keeps its last
  * valid config when [Result.errors] is not empty: a typo in a hand-edited file
  * never turns the house off.

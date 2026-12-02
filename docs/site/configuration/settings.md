@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-`plugins/Artisan/modules/auctions/data/config.yaml` holds the rules players see: kinds of listing,
+`plugins/Artisan/modules/auctions/settings/config.yaml` holds the rules players see: kinds of listing,
 durations, fees, currencies, forbidden items, the claims box and the median price. Edit it in the editor
 (the **auctions** folder, **Settings**); a publish applies it.
 

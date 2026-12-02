@@ -20,10 +20,10 @@ object ModuleFiles {
     const val ROOT = "module"
     const val TEMPLATE = "auctions_files"
     /** Raise it whenever a file of [PATHS] changes: untouched copies follow, edited ones merge. */
-    const val VERSION = 2
+    const val VERSION = 3
 
     val PATHS = listOf(
-        "data/config.yaml",
+        "settings/config.yaml",
         "dialogs/ah_bid.yaml",
         "dialogs/ah_confirm_buy.yaml",
         "dialogs/ah_price_warning.yaml",

@@ -7,7 +7,9 @@ sidebar:
 
 ## 0.1.0 (unreleased)
 
-- Requires Artisan API 1.0.0 (Artisan 1.0.0).
+- Requires Artisan API 1.20.0.
+- The settings are `settings/config.yaml` of the module's folder, where Artisan keeps a module's
+  settings; a `data/config.yaml` from before moves there once at start, values kept.
 - Fixed-price sales and timed auctions, with anti-sniping, optional buy-now price, listing fee and sale tax.
 - Claims box, money owed paid on join, purge after `claims.retention`.
 - Median price per item and currency, custom items recognised through Nexo, Oraxen, ItemsAdder or

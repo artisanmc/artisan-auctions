@@ -10,7 +10,7 @@ User docs: [`docs/site/`](docs/site/), published on
 ## For server owners
 
 - **Kinds of listing.** `sales.enabled` and `auctions.enabled` in the **Settings** screen
-  (`data/config.yaml` of the module's folder). Both on: the menus show type tabs. Both off: the house
+  (`settings/config.yaml` of the module's folder). Both on: the menus show type tabs. Both off: the house
   is read-only and claims still work.
 - **Selling.** Hold the item, click *Sell* in `/ah` (or `/ah sell <price>`,
   `/ah auction <opening bid> [duration] [buy-now]`). The listing fee is kept, the sale tax is
@@ -109,7 +109,7 @@ Inside the plugin, Bukkit stays at the edge so the rules are tested without a se
 
 ## Build
 
-Requires Artisan with the API 1.0.0 or later (Artisan 1.0.0). Paper only: the plugin is not
+Requires Artisan with the API 1.20.0 or later. Paper only: the plugin is not
 marked for Folia. `artisan-core-api` comes from `repo.artisanmc.net/releases`; for an unreleased
 version, publish it locally first:
 
