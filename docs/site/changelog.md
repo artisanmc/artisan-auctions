@@ -7,7 +7,8 @@ sidebar:
 
 ## 0.1.0 (unreleased)
 
-- Requires Artisan API 1.20.0.
+- Requires Artisan API 1.27.0: the Settings screen names its model, so the folder no longer holds
+  `models/config.yaml` (an untouched copy goes at the next start).
 - The settings are `settings/config.yaml` of the module's folder, where Artisan keeps a module's
   settings; a `data/config.yaml` from before moves there once at start, values kept.
 - Fixed-price sales and timed auctions, with anti-sniping, optional buy-now price, listing fee and sale tax.
