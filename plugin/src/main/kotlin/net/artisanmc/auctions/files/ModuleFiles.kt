@@ -20,7 +20,7 @@ object ModuleFiles {
     const val ROOT = "module"
     const val TEMPLATE = "auctions_files"
     /** Raise it whenever a file of [PATHS] changes: untouched copies follow, edited ones merge. */
-    const val VERSION = 3
+    const val VERSION = 4
 
     val PATHS = listOf(
         "settings/config.yaml",
@@ -37,7 +37,6 @@ object ModuleFiles {
         "menus/ah_lot.yaml",
         "menus/ah_main.yaml",
         "menus/ah_mine.yaml",
-        "models/config.yaml",
         "variants.yaml",
         "variants/bedrock/menus/ah_main.yaml",
     )

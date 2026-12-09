@@ -110,9 +110,10 @@ class AuctionsPlugin : JavaPlugin() {
          * `project.read` of either YAML extension, system templates, the table prefix, module
          * folders and player commands (2.7.0 to 2.15.0 before the renumbering). A core 1.x refuses
          * a minimum of 2.x, so the old value no longer loaded. 1.20.0: `SettingsFiles`, the settings in
-         * `settings/config.yaml`, which an older editor cannot open in their screen.
+         * `settings/config.yaml`, which an older editor cannot open in their screen. 1.27.0: the
+         * Settings screen names its model (`auctions:config`), no `models/config.yaml` shipped.
          */
-        const val MIN_CORE_API = "1.20.0"
+        const val MIN_CORE_API = "1.27.0"
         /** Ends due listings every 5 s. */
         const val EXPIRY_TICKS = 100L
         /** Purges claims past their retention every hour. */

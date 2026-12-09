@@ -35,7 +35,8 @@ class AuctionsModule(
         this.api = api
         registerFiles(api)
         api.models.declare(ConfigModel.declaration())
-        api.screens.declare(SETTINGS_SCREEN, "Settings", SettingsFiles.table(CONFIG_ID), FOLDER)
+        // The screen names the model (API 1.27.0): the folder needs no `models/config.yaml`.
+        api.screens.declare(SETTINGS_SCREEN, "Settings", SettingsFiles.table(CONFIG_ID), FOLDER, null, ConfigModel.ID)
         api.dataSources.register(SettingsSource.declaration { config.current })
         loadConfig(api)
         ModuleBindings.declare(api, house(api))
