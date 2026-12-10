@@ -1,0 +1,16 @@
+{
+  "maxFileLines": 400,
+  "maxFolderFiles": 25,
+  "exclude": [
+    "(^|/)src/test/",
+    "\\.test\\.(ts|tsx|mjs)$",
+    "(^|/)tests?/",
+    "(^|/)vendor/",
+    "\\.d\\.(ts|mts)$"
+  ],
+  "files": {
+    "plugin/src/main/kotlin/net/artisanmc/auctions/db/AuctionStore.kt": 453,
+    "plugin/src/main/kotlin/net/artisanmc/auctions/paper/AuctionHouse.kt": 441
+  },
+  "folders": {}
+}
