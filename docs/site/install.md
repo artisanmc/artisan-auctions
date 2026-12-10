@@ -23,10 +23,10 @@ You get a working auction house in four steps.
 | Path | What |
 |---|---|
 | `plugins/ArtisanAuctions/config.yml` | This server's id in the shared database ([config.yml](../configuration/config-yml/)) |
-| `plugins/Artisan/modules/auctions/settings/config.yaml` | The rules ([Settings](../configuration/settings/)) |
+| `plugins/Artisan/modules/auctions/settings/config.yml` | The rules ([Settings](../configuration/settings/)) |
 | `plugins/Artisan/modules/auctions/menus/` | `ah_main`, `ah_mine`, `ah_lot`, `ah_claims` |
 | `plugins/Artisan/modules/auctions/dialogs/` | Sell, bid, search, confirm and price-warning dialogs |
-| `plugins/Artisan/modules/auctions/lang/` | The texts, `en.yaml` and `fr.yaml` |
+| `plugins/Artisan/modules/auctions/lang/` | The texts, `en.yml` and `fr.yml` |
 | `plugins/Artisan/modules/auctions/commands/ah.yml` | The `/ah` command, written by Artisan |
 | Tables `artisan_auctions_*` | Listings, claims, payments, sales history |
 

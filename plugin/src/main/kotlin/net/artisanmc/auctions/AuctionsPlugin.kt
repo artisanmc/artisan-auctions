@@ -55,15 +55,15 @@ class AuctionsPlugin : JavaPlugin() {
         // Claimed before the module registers its files there (AuctionsModule.onEnable).
         val legacy = File(dataFolder, AuctionsModule.LEGACY_DIR).takeIf { it.isDirectory }
         val folder = api.projectRoots.moduleFolder(AuctionsModule.FOLDER, AuctionsModule.ID, legacy)
-        // The settings live in settings/ (API 1.20.0, ADR module-settings-folder): data/config.yaml
+        // The settings live in settings/ (API 1.20.0, ADR module-settings-folder): data/config.yml
         // of an earlier version moves there before the module registers its files, which then
         // keep the admin's values instead of shipping a fresh copy beside them.
         try {
             if (SettingsFiles.migrate(folder, AuctionsModule.CONFIG_ID)) {
-                logger.info("data/config.yaml moved to ${AuctionsModule.CONFIG_PATH}, where Artisan now keeps a module's settings")
+                logger.info("data/config.yml moved to ${AuctionsModule.CONFIG_PATH}, where Artisan now keeps a module's settings")
             }
         } catch (e: java.io.IOException) {
-            logger.log(java.util.logging.Level.WARNING, "Could not move data/config.yaml to settings/: it is still read from data/", e)
+            logger.log(java.util.logging.Level.WARNING, "Could not move data/config.yml to settings/: it is still read from data/", e)
         }
         if (ModuleFiles.writeModuleFile(folder)) {
             api.project.reload()
@@ -110,8 +110,8 @@ class AuctionsPlugin : JavaPlugin() {
          * `project.read` of either YAML extension, system templates, the table prefix, module
          * folders and player commands (2.7.0 to 2.15.0 before the renumbering). A core 1.x refuses
          * a minimum of 2.x, so the old value no longer loaded. 1.20.0: `SettingsFiles`, the settings in
-         * `settings/config.yaml`, which an older editor cannot open in their screen. 1.27.0: the
-         * Settings screen names its model (`auctions:config`), no `models/config.yaml` shipped.
+         * `settings/config.yml`, which an older editor cannot open in their screen. 1.27.0: the
+         * Settings screen names its model (`auctions:config`), no `models/config.yml` shipped.
          */
         const val MIN_CORE_API = "1.27.0"
         /** Ends due listings every 5 s. */

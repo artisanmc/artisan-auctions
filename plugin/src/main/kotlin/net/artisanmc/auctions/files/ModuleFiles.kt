@@ -20,25 +20,25 @@ object ModuleFiles {
     const val ROOT = "module"
     const val TEMPLATE = "auctions_files"
     /** Raise it whenever a file of [PATHS] changes: untouched copies follow, edited ones merge. */
-    const val VERSION = 4
+    const val VERSION = 5
 
     val PATHS = listOf(
-        "settings/config.yaml",
-        "dialogs/ah_bid.yaml",
-        "dialogs/ah_confirm_buy.yaml",
-        "dialogs/ah_price_warning.yaml",
-        "dialogs/ah_search.yaml",
-        "dialogs/ah_sell_auction.yaml",
-        "dialogs/ah_sell_fixed.yaml",
-        "dialogs/ah_sell_type.yaml",
-        "lang/en.yaml",
-        "lang/fr.yaml",
-        "menus/ah_claims.yaml",
-        "menus/ah_lot.yaml",
-        "menus/ah_main.yaml",
-        "menus/ah_mine.yaml",
-        "variants.yaml",
-        "variants/bedrock/menus/ah_main.yaml",
+        "settings/config.yml",
+        "dialogs/ah_bid.yml",
+        "dialogs/ah_confirm_buy.yml",
+        "dialogs/ah_price_warning.yml",
+        "dialogs/ah_search.yml",
+        "dialogs/ah_sell_auction.yml",
+        "dialogs/ah_sell_fixed.yml",
+        "dialogs/ah_sell_type.yml",
+        "lang/en.yml",
+        "lang/fr.yml",
+        "menus/ah_claims.yml",
+        "menus/ah_lot.yml",
+        "menus/ah_main.yml",
+        "menus/ah_mine.yml",
+        "variants.yml",
+        "variants/bedrock/menus/ah_main.yml",
     )
 
     fun template(loader: ClassLoader): TemplateDeclaration =

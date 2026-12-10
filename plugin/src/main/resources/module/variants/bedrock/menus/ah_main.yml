@@ -1,5 +1,5 @@
 schema: menu/v1
-# The 'bedrock' version of menus/ah_main.yaml: same inputs, every action on a tap (the only click
+# The 'bedrock' version of menus/ah_main.yml: same inputs, every action on a tap (the only click
 # Bedrock sends). The 'mode' button of the bottom bar picks what a tap on a listing does: buy or
 # bid, buy an auction now, or see the lot's contents. 'mode' is a menu arg it sets, not an input.
 title:

@@ -11,7 +11,7 @@ import net.artisanmc.modules.api.model.ModelFieldType.map
 import net.artisanmc.modules.api.model.ModelFieldType.string
 
 /**
- * `auctions:config` (model/v1): the shape of `settings/config.yaml`, declared to the
+ * `auctions:config` (model/v1): the shape of `settings/config.yml`, declared to the
  * editor so the "Settings" screen renders a form. Field names are the YAML keys
  * [ConfigParser] reads; ConfigModelTest keeps both in step.
  */

@@ -30,7 +30,7 @@ class ConfigModelTest {
     }.toSet()
 
     @Test fun `every key of the shipped config is in the model and back`() {
-        val file = Yaml().load<Map<*, *>>(javaClass.getResource("/module/settings/config.yaml")!!.readText())
+        val file = Yaml().load<Map<*, *>>(javaClass.getResource("/module/settings/config.yml")!!.readText())
         val doc = ConfigModel.document()
         val fields = doc["fields"] as List<*>
         assertEquals(fileKeys(file, mapKeys(fields)), modelKeys(fields))

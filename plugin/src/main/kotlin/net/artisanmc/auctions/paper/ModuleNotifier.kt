@@ -17,7 +17,7 @@ import java.util.logging.Level
 import java.util.logging.Logger
 
 /**
- * Messages live in the module's folder (`lang/<lang>.yaml`, section
+ * Messages live in the module's folder (`lang/<lang>.yml`, section
  * `auctions.messages`), so server owners edit them in the editor like any
  * other text. They are sent through Artisan's action engine, which picks the
  * player's language and fills `{placeholders}` from the args.

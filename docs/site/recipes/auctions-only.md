@@ -8,7 +8,7 @@ sidebar:
 Your house runs auctions only, of 12 or 24 hours, and a seller may add a buy-now price.
 
 ```yaml
-# plugins/Artisan/modules/auctions/settings/config.yaml (editor: auctions folder, Settings)
+# plugins/Artisan/modules/auctions/settings/config.yml (editor: auctions folder, Settings)
 sales:
   enabled: false
 auctions:
