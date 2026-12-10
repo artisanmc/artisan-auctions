@@ -109,7 +109,7 @@ Inside the plugin, Bukkit stays at the edge so the rules are tested without a se
 
 ## Build
 
-Requires Artisan with the API 1.27.0 or later. Paper only: the plugin is not
+Requires Artisan with the API 1.28.0 or later. Paper only: the plugin is not
 marked for Folia. `artisan-core-api` comes from `repo.artisanmc.net/releases`; for an unreleased
 version, publish it locally first:
 

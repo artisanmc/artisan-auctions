@@ -12,7 +12,7 @@ import net.artisanmc.auctions.paper.Currencies
 import net.artisanmc.auctions.paper.Imports
 import net.artisanmc.auctions.paper.PlayerListener
 import net.artisanmc.auctions.files.ModuleFiles
-import net.artisanmc.modules.api.ArtisanAPI
+import net.artisanmc.modules.api.Artisan
 import net.artisanmc.modules.api.project.SettingsFiles
 import org.bukkit.plugin.ServicePriority
 import org.bukkit.plugin.java.JavaPlugin
@@ -33,12 +33,7 @@ class AuctionsPlugin : JavaPlugin() {
     private var house: AuctionHouse? = null
 
     override fun onEnable() {
-        val api = server.servicesManager.getRegistration(ArtisanAPI::class.java)?.provider
-        if (api == null || !api.isCompatibleWith(MIN_CORE_API)) {
-            logger.severe("ArtisanAuctions needs Artisan with the API $MIN_CORE_API or newer (found: ${api?.apiVersion ?: "no Artisan"})")
-            server.pluginManager.disablePlugin(this)
-            return
-        }
+        val api = Artisan.require(this, MIN_CORE_API) ?: return
         serverId = loadServerId()
 
         try {
@@ -113,7 +108,7 @@ class AuctionsPlugin : JavaPlugin() {
          * `settings/config.yml`, which an older editor cannot open in their screen. 1.27.0: the
          * Settings screen names its model (`auctions:config`), no `models/config.yml` shipped.
          */
-        const val MIN_CORE_API = "1.27.0"
+        const val MIN_CORE_API = "1.28.0"
         /** Ends due listings every 5 s. */
         const val EXPIRY_TICKS = 100L
         /** Purges claims past their retention every hour. */
