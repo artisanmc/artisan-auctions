@@ -7,7 +7,7 @@ body:
   - { type: text, text: { en: "<gray>Median price: <gold>{median}<gray> each, over {median_sales} sales in {median_days} days.", fr: "<gray>Prix médian : <gold>{median}<gray> l'unité, sur {median_sales} ventes en {median_days} jours." } }
 inputs:
   - { id: start, type: text, label: { en: "Opening bid", fr: "Mise de départ" }, default: "", max_length: 16 }
-  # Keep these options in step with auctions.durations in settings/config.yaml.
+  # Keep these options in step with auctions.durations in settings/config.yml.
   - id: duration
     type: single_option
     label: { en: "Duration", fr: "Durée" }

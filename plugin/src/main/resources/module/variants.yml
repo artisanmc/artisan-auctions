@@ -1,0 +1,6 @@
+schema: variants/v1
+# The variants this module has versions for, in variants/<name>/. Which one a player sees is the
+# server's: a Bedrock player gets 'bedrock' for the menus it holds, those that put actions on
+# other clicks than the left one, the only click Bedrock sends. Every other menu, and every
+# other player, gets the module's own.
+variants: [bedrock]

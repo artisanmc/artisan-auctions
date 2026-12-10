@@ -7,6 +7,9 @@ sidebar:
 
 ## 0.1.0 (unreleased)
 
+- The module's files are named `.yml` in the jar, as Artisan writes them, and `variants.yml` no
+  longer carries `show:` rules: the server decides who sees the `bedrock` variant (Bedrock players),
+  as it did. Nothing changes on a server that already holds the folder.
 - Requires Artisan API 1.27.0: the Settings screen names its model, so the folder no longer holds
   `models/config.yaml` (an untouched copy goes at the next start).
 - The settings are `settings/config.yaml` of the module's folder, where Artisan keeps a module's

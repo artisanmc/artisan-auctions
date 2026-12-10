@@ -35,7 +35,7 @@ class AuctionsModule(
         this.api = api
         registerFiles(api)
         api.models.declare(ConfigModel.declaration())
-        // The screen names the model (API 1.27.0): the folder needs no `models/config.yaml`.
+        // The screen names the model (API 1.27.0): the folder needs no `models/config.yml`.
         api.screens.declare(SETTINGS_SCREEN, "Settings", SettingsFiles.table(CONFIG_ID), FOLDER, null, ConfigModel.ID)
         api.dataSources.register(SettingsSource.declaration { config.current })
         loadConfig(api)
@@ -57,7 +57,7 @@ class AuctionsModule(
 
     /**
      * Artisan writes the missing ones off the game thread, after this start has read the config:
-     * a first start runs on the defaults, which are what the shipped `settings/config.yaml` holds.
+     * a first start runs on the defaults, which are what the shipped `settings/config.yml` holds.
      */
     private fun registerFiles(api: ArtisanAPI) {
         try {
@@ -84,11 +84,11 @@ class AuctionsModule(
         const val FOLDER = "auctions"
         /** Where the files lived before Artisan 2.8 gave modules their folder: moved from there once. */
         const val LEGACY_DIR = "editor"
-        /** The settings' id: `settings/config.yaml`, where Artisan keeps a module's settings (API 1.20.0). */
+        /** The settings' id: `settings/config.yml`, where Artisan keeps a module's settings (API 1.20.0). */
         const val CONFIG_ID = "config"
-        const val CONFIG_PATH = "settings/$CONFIG_ID.yaml"
+        const val CONFIG_PATH = "settings/$CONFIG_ID.yml"
         /** Their place before `settings/`, moved once at start ([AuctionsPlugin]). */
-        const val FORMER_CONFIG_PATH = "data/$CONFIG_ID.yaml"
+        const val FORMER_CONFIG_PATH = "data/$CONFIG_ID.yml"
         const val SETTINGS_SCREEN = "auctions:settings"
     }
 }
