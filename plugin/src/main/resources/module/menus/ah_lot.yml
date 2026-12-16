@@ -1,7 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value: { en: "<dark_gray>Lot contents", fr: "<dark_gray>Contenu du lot" }
+    value: { en: "<dark_gray>Lot contents", fr: "<dark_gray>Contenu du lot", es: "<dark_gray>Contenido del lote", pt: "<dark_gray>Conteúdo do lote", de: "<dark_gray>Inhalt des Loses", ru: "<dark_gray>Содержимое лота", pl: "<dark_gray>Zawartość partii" }
 size: 54
 inputs:
   - { name: id, type: string, default: "" }
@@ -22,10 +22,10 @@ elements:
   - id: back
     positions: 49
     material: ARROW
-    title: { en: "<white>Back", fr: "<white>Retour" }
+    title: { en: "<white>Back", fr: "<white>Retour", es: "<white>Volver", pt: "<white>Voltar", de: "<white>Zurück", ru: "<white>Назад", pl: "<white>Wróć" }
     click: { left: [ open_previous_menu ] }
   - id: close
     positions: 53
     material: BARRIER
-    title: { en: "<red>Close", fr: "<red>Fermer" }
+    title: { en: "<red>Close", fr: "<red>Fermer", es: "<red>Cerrar", pt: "<red>Fechar", de: "<red>Schließen", ru: "<red>Закрыть", pl: "<red>Zamknij" }
     click: { left: [ close_menu ] }
