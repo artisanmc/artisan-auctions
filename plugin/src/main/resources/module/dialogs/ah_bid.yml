@@ -1,23 +1,23 @@
 schema: dialog/v1
-title: { en: "Bid on {name}", fr: "Enchérir sur {name}" }
+title: { en: "Bid on {name}", fr: "Enchérir sur {name}", es: "Pujar por {name}", pt: "Dar lance em {name}", de: "Auf {name} bieten", ru: "Ставка на {name}", pl: "Licytuj {name}" }
 can_close_with_escape: true
 body:
-  - { type: text, text: { en: "Seller: <white>{seller}", fr: "Vendeur : <white>{seller}" } }
-  - { type: text, text: { en: "Lowest bid: <gold>{min_bid_display}", fr: "Offre minimale : <gold>{min_bid_display}" } }
-  - { type: text, text: { en: "<gray>Your bid is held until someone outbids you.", fr: "<gray>Votre offre est retenue jusqu'à ce qu'on la dépasse." } }
+  - { type: text, text: { en: "Seller: <white>{seller}", fr: "Vendeur : <white>{seller}", es: "Vendedor: <white>{seller}", pt: "Vendedor: <white>{seller}", de: "Verkäufer: <white>{seller}", ru: "Продавец: <white>{seller}", pl: "Sprzedawca: <white>{seller}" } }
+  - { type: text, text: { en: "Lowest bid: <gold>{min_bid_display}", fr: "Offre minimale : <gold>{min_bid_display}", es: "Puja mínima: <gold>{min_bid_display}", pt: "Lance mínimo: <gold>{min_bid_display}", de: "Mindestgebot: <gold>{min_bid_display}", ru: "Минимальная ставка: <gold>{min_bid_display}", pl: "Najniższa oferta: <gold>{min_bid_display}" } }
+  - { type: text, text: { en: "<gray>Your bid is held until someone outbids you.", fr: "<gray>Votre offre est retenue jusqu'à ce qu'on la dépasse.", es: "<gray>Tu puja queda retenida hasta que alguien la supere.", pt: "<gray>Seu lance fica retido até alguém cobrir.", de: "<gray>Dein Gebot wird gehalten, bis dich jemand überbietet.", ru: "<gray>Ваша ставка удерживается, пока её не перебьют.", pl: "<gray>Twoja oferta jest zablokowana, dopóki ktoś jej nie przebije." } }
 inputs:
-  - { id: amount, type: text, label: { en: "Your bid", fr: "Votre offre" }, default: "", max_length: 16 }
+  - { id: amount, type: text, label: { en: "Your bid", fr: "Votre offre", es: "Tu puja", pt: "Seu lance", de: "Dein Gebot", ru: "Ваша ставка", pl: "Twoja oferta" }, default: "", max_length: 16 }
 buttons:
   - id: confirm
-    label: { en: "<gold>Bid", fr: "<gold>Enchérir" }
+    label: { en: "<gold>Bid", fr: "<gold>Enchérir", es: "<gold>Pujar", pt: "<gold>Dar lance", de: "<gold>Bieten", ru: "<gold>Поставить", pl: "<gold>Licytuj" }
     actions:
       - run_command: "auctions:bid {id} {amount}"
       - open_previous_menu
   - id: min
-    label: { en: "Bid the minimum", fr: "Offre minimale" }
+    label: { en: "Bid the minimum", fr: "Offre minimale", es: "Pujar el mínimo", pt: "Dar o lance mínimo", de: "Mindestgebot bieten", ru: "Поставить минимум", pl: "Licytuj minimum" }
     actions:
       - run_command: "auctions:bid {id} {min_bid}"
       - open_previous_menu
   - id: cancel
-    label: { en: "Cancel", fr: "Annuler" }
+    label: { en: "Cancel", fr: "Annuler", es: "Cancelar", pt: "Cancelar", de: "Abbrechen", ru: "Отмена", pl: "Anuluj" }
     actions: [ open_previous_menu ]
