@@ -128,5 +128,5 @@ Durations are written `90s`, `15m`, `48h`, `30d`, or combined (`1h 30m`).
 
 ## Texts
 
-The texts are `plugins/Artisan/modules/auctions/lang/en.yml` and `fr.yml`, edited in the editor's
+The texts are `plugins/Artisan/modules/auctions/lang/<code>.yml` (en, fr, es, pt, de, ru, pl), edited in the editor's
 **Translations** like the menus and dialogs.

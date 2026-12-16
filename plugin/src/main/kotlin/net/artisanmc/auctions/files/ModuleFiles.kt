@@ -20,7 +20,7 @@ object ModuleFiles {
     const val ROOT = "module"
     const val TEMPLATE = "auctions_files"
     /** Raise it whenever a file of [PATHS] changes: untouched copies follow, edited ones merge. */
-    const val VERSION = 5
+    const val VERSION = 6
 
     val PATHS = listOf(
         "settings/config.yml",
@@ -31,8 +31,13 @@ object ModuleFiles {
         "dialogs/ah_sell_auction.yml",
         "dialogs/ah_sell_fixed.yml",
         "dialogs/ah_sell_type.yml",
+        "lang/de.yml",
         "lang/en.yml",
+        "lang/es.yml",
         "lang/fr.yml",
+        "lang/pl.yml",
+        "lang/pt.yml",
+        "lang/ru.yml",
         "menus/ah_claims.yml",
         "menus/ah_lot.yml",
         "menus/ah_main.yml",
@@ -55,6 +60,11 @@ default_lang: en
 languages:
   - en
   - fr
+  - es
+  - pt
+  - de
+  - ru
+  - pl
 lore_max_width: 240
 """
 
