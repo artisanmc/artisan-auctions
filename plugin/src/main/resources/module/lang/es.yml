@@ -47,3 +47,271 @@ auctions:
     bid_placed: "<green>Has pujado <gold>{amount}<green> por {name}<green>."
     bid_placed_extended: "<green>Has pujado <gold>{amount}<green> por {name}<green>; la subasta se ha prolongado."
     won: "<green>¡Has ganado {quantity}× {name}<green> por <gold>{amount}<green>!"
+  ah_bid:
+    body:
+      "0":
+        text: "Vendedor: <white>{seller}"
+      "1":
+        text: "Puja mínima: <gold>{min_bid_display}"
+      "2":
+        text: <gray>Tu puja queda retenida hasta que alguien la supere.
+    buttons:
+      confirm:
+        label: <gold>Pujar
+      min:
+        label: Pujar el mínimo
+    inputs:
+      amount:
+        label: Tu puja
+    title: Pujar por {name}
+  ah_claims:
+    all:
+      lore: <gray>Lo que no quepa se queda aquí
+      title: <green>Cogerlo todo
+    grid:
+      lore: |-
+        
+        <gray>Se guarda durante: <white>{c.expires_at.until()}
+        <yellow>Haz clic para cogerlo
+      states:
+        "0":
+          lore: <yellow>Haz clic para recibirlo
+    title: <dark_gray>Buzón de recogida
+  ah_confirm_buy:
+    body:
+      "0":
+        text: ¿Comprar <white>{quantity}× {name}<reset> a <white>{seller}<reset> por <gold>{price}<reset>?
+    buttons:
+      confirm:
+        label: <green>Comprar
+    title: Confirmar la compra
+  ah_lot:
+    title: <dark_gray>Contenido del lote
+  ah_main:
+    claims:
+      lore: <gray>Objetos comprados, no vendidos y devueltos
+      states:
+        "0":
+          title: <gold>Buzón de recogida <gray>({summary[0].claims})
+      title: <yellow>Buzón de recogida <gray>({summary[0].claims})
+    clear_search:
+      states:
+        "0":
+          title: <red>Borrar la búsqueda
+    grid:
+      lore: |-
+        
+        <gray>Precio: <gold>{l.price_display}
+        <gray>Vendedor: <white>{l.seller}
+        <gray>Termina en: <white>{l.ends_at.until()}
+        {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>la unidad (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+        <yellow>Haz clic para comprar
+      lore_bedrock: |-
+        
+        <gray>Precio: <gold>{l.price_display}
+        <gray>Vendedor: <white>{l.seller}
+        <gray>Termina en: <white>{l.ends_at.until()}
+        {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>la unidad (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+        <yellow>Toca para comprar
+      states:
+        "0":
+          lore: |-
+            
+            <gray>Precio: <gold>{l.price_display}
+            <gray>Termina en: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>la unidad (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            <aqua>Tu anuncio
+            <red>Clic derecho para retirarlo
+          lore_bedrock: |-
+            
+            <gray>Vendedor: <white>{l.seller}
+
+            <yellow>Toca para ver el contenido del lote
+        "1":
+          lore: |-
+            
+            <gray>Puja inicial: <gold>{l.start_price_display}
+            <gray>Pujas: <white>{l.bid_count} <dark_gray>· <gray>mejor: <gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>Próxima puja desde: <yellow>{l.min_bid_display}
+            <gray>Vendedor: <white>{l.seller}
+            <gray>Termina en: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>la unidad (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            {l.leading ? "<green>Tienes la mejor puja" : "<yellow>Haz clic para pujar"}
+            {l.buy_now ? "<yellow>Mayús + clic: comprar ya por " : ""}{l.buy_now ? l.buy_now_display : ""}
+          lore_bedrock: |-
+            
+            <gray>Comprar ya: <gold>{l.buy_now_display}
+            <gray>Vendedor: <white>{l.seller}
+            <gray>Termina en: <white>{l.ends_at.until()}
+
+            <yellow>Toca para comprar ya
+        "2":
+          lore: |-
+            
+            <gray>Precio: <gold>{l.price_display}
+            <gray>Termina en: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>la unidad (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            <aqua>Tu anuncio
+            <red>Toca para retirarlo
+        "3":
+          lore: |-
+            
+            <gray>Puja inicial: <gold>{l.start_price_display}
+            <gray>Pujas: <white>{l.bid_count} <dark_gray>· <gray>mejor: <gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>Próxima puja desde: <yellow>{l.min_bid_display}
+            <gray>Vendedor: <white>{l.seller}
+            <gray>Termina en: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>la unidad (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            {l.leading ? "<green>Tienes la mejor puja" : "<yellow>Toca para pujar"}
+            {l.buy_now ? "<gray>Comprar ya por " : ""}{l.buy_now ? l.buy_now_display : ""}{l.buy_now ? "<gray>: cambia el modo de toque abajo" : ""}
+    mine:
+      title: <yellow>Mis anuncios <gray>({summary[0].mine}/{summary[0].limit})
+    mode:
+      lore: <gray>Toca para cambiar lo que hace un toque en un anuncio
+      states:
+        "0":
+          title: "<yellow>Un toque: <white>ver el contenido del lote"
+        "1":
+          title: "<yellow>Un toque: <white>comprar ya una subasta"
+      title: "<yellow>Un toque: <white>comprar o pujar"
+    search:
+      lore: |-
+        <gray>Clic izquierdo: buscar por objeto o vendedor
+        <gray>Clic derecho: borrar la búsqueda
+      lore_bedrock: "<gray>Toca: buscar por objeto o vendedor"
+      states:
+        "0":
+          lore: |-
+            <gray>Clic izquierdo: nueva búsqueda
+            <gray>Clic derecho: borrar la búsqueda
+          lore_bedrock: "<gray>Toca: nueva búsqueda"
+          title: "<yellow>Búsqueda: <white>{search}"
+      title: <yellow>Buscar
+    sell:
+      lore: <gray>Sujeta el objeto y haz clic
+      states:
+        "0":
+          title: <red>La casa no acepta nuevos anuncios
+      title: <green>Vender el objeto que tienes en la mano
+    sort:
+      lore: |-
+        <gray>Clic izquierdo: orden siguiente
+        <gray>Clic derecho: orden anterior
+      lore_bedrock: "<gray>Toca: orden siguiente"
+      states:
+        "0":
+          title: "<yellow>Orden: <white>más baratos"
+        "1":
+          title: "<yellow>Orden: <white>más caros"
+        "2":
+          title: "<yellow>Orden: <white>terminan pronto"
+      title: "<yellow>Orden: <white>más recientes"
+    tab_all:
+      states:
+        "0":
+          title: <green>Todos los anuncios
+        "1":
+          title: <white>Todos los anuncios
+    tab_auction:
+      states:
+        "0":
+          title: <green>Subastas
+        "1":
+          title: <white>Subastas
+    tab_sale:
+      states:
+        "1":
+          title: <white>Precio fijo
+    title: <dark_gray>Casa de subastas
+  ah_mine:
+    grid:
+      lore: |-
+        
+        <gray>{l.is_auction ? "Puja inicial" : "Precio"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+        {l.has_bids ? "<gray>Mejor puja: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
+        <gray>Termina en: <white>{l.ends_at.until()}
+
+        <red>Haz clic para retirar
+    info:
+      lore: <gray>Los objetos no vendidos vuelven a tu buzón de recogida
+      title: <yellow>{summary[0].mine}/{summary[0].limit} anuncios
+    title: <dark_gray>Mis anuncios
+  ah_price_warning:
+    body:
+      "0":
+        text: <white>{quantity}× {item_name}<reset> por <gold>{price}<reset> (<gold>{unit_price}<reset> la unidad).
+      "1":
+        text: "La mediana es <gold>{median}<reset> la unidad sobre {median_sales} ventas: tu precio es <yellow>{ratio}<reset>."
+    buttons:
+      confirm:
+        label: <yellow>Publicarlo de todos modos
+    title: Revisa el precio
+  ah_search:
+    body:
+      "0":
+        text: Parte del nombre de un objeto, un material o un vendedor.
+    buttons:
+      search:
+        label: <green>Buscar
+    inputs:
+      query:
+        label: Buscar
+    title: Buscar en la casa
+  ah_sell_auction:
+    body:
+      "1":
+        text: "<gray>Tasa de publicación: {fee}. Impuesto de venta: {tax}. Importes en {currency}."
+    buttons:
+      confirm:
+        label: <gold>Empezar la subasta
+    inputs:
+      buyout:
+        label: Precio de compra inmediata (opcional, si se permite)
+      duration:
+        label: Duración
+        options:
+          "3":
+            label: 1 día
+          "4":
+            label: 2 días
+      start:
+        label: Puja inicial
+    title: Subastar {item_name}
+  ah_sell_fixed:
+    body:
+      "1":
+        text: "<gray>Publicado durante {sale_duration}. Tasa de publicación: {fee}. Impuesto de venta: {tax}."
+      "2":
+        text: <gray>Precio en {currency}, por todo el montón.
+    buttons:
+      confirm:
+        label: <green>Poner a la venta
+    inputs:
+      price:
+        label: Precio
+  ah_sell_type:
+    body:
+      "0":
+        text: ¿Cómo quieres vender <white>{quantity}× {item_name}<reset>?
+      "1":
+        text: |-
+          <gray>Precio fijo: se lo lleva el primer comprador.
+          <gray>Subasta: gana la mejor puja al final.
+    buttons:
+      auction:
+        label: <gold>Subasta
+  common:
+    back: <white>Volver
+    cancel: Cancelar
+    close: <red>Cerrar
+    fixed_price: <green>Precio fijo
+    median_price: "<gray>Precio mediano: <gold>{median}<gray> la unidad, sobre {median_sales} ventas en {median_days} días."
+    next_page: <white>Página siguiente
+    previous_page: <white>Página anterior
+    sell: Vender {item_name}

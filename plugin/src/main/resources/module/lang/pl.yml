@@ -47,3 +47,271 @@ auctions:
     bid_placed: "<green>Zaoferowałeś <gold>{amount}<green> za {name}<green>."
     bid_placed_extended: "<green>Zaoferowałeś <gold>{amount}<green> za {name}<green>; aukcja została przedłużona."
     won: "<green>Wygrałeś {quantity}× {name}<green> za <gold>{amount}<green>!"
+  ah_bid:
+    body:
+      "0":
+        text: "Sprzedawca: <white>{seller}"
+      "1":
+        text: "Najniższa oferta: <gold>{min_bid_display}"
+      "2":
+        text: <gray>Twoja oferta jest zablokowana, dopóki ktoś jej nie przebije.
+    buttons:
+      confirm:
+        label: <gold>Licytuj
+      min:
+        label: Licytuj minimum
+    inputs:
+      amount:
+        label: Twoja oferta
+    title: Licytuj {name}
+  ah_claims:
+    all:
+      lore: <gray>To, co się nie zmieści, zostaje tutaj
+      title: <green>Zabierz wszystko
+    grid:
+      lore: |-
+        
+        <gray>Przechowywane przez: <white>{c.expires_at.until()}
+        <yellow>Kliknij, aby zabrać
+      states:
+        "0":
+          lore: <yellow>Kliknij, aby otrzymać
+    title: <dark_gray>Skrzynka odbioru
+  ah_confirm_buy:
+    body:
+      "0":
+        text: Kupić <white>{quantity}× {name}<reset> od <white>{seller}<reset> za <gold>{price}<reset>?
+    buttons:
+      confirm:
+        label: <green>Kup
+    title: Potwierdź zakup
+  ah_lot:
+    title: <dark_gray>Zawartość partii
+  ah_main:
+    claims:
+      lore: <gray>Kupione, niesprzedane i zwrócone przedmioty
+      states:
+        "0":
+          title: <gold>Skrzynka odbioru <gray>({summary[0].claims})
+      title: <yellow>Skrzynka odbioru <gray>({summary[0].claims})
+    clear_search:
+      states:
+        "0":
+          title: <red>Wyczyść wyszukiwanie
+    grid:
+      lore: |-
+        
+        <gray>Cena: <gold>{l.price_display}
+        <gray>Sprzedawca: <white>{l.seller}
+        <gray>Kończy się za: <white>{l.ends_at.until()}
+        {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>za szt. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+        <yellow>Kliknij, aby kupić
+      lore_bedrock: |-
+        
+        <gray>Cena: <gold>{l.price_display}
+        <gray>Sprzedawca: <white>{l.seller}
+        <gray>Kończy się za: <white>{l.ends_at.until()}
+        {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>za szt. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+        <yellow>Dotknij, aby kupić
+      states:
+        "0":
+          lore: |-
+            
+            <gray>Cena: <gold>{l.price_display}
+            <gray>Kończy się za: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>za szt. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            <aqua>Twoja oferta
+            <red>PPM, aby ją wycofać
+          lore_bedrock: |-
+            
+            <gray>Sprzedawca: <white>{l.seller}
+
+            <yellow>Dotknij, aby zobaczyć zawartość partii
+        "1":
+          lore: |-
+            
+            <gray>Cena wywoławcza: <gold>{l.start_price_display}
+            <gray>Oferty: <white>{l.bid_count} <dark_gray>· <gray>najwyższa: <gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>Następna oferta od: <yellow>{l.min_bid_display}
+            <gray>Sprzedawca: <white>{l.seller}
+            <gray>Kończy się za: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>za szt. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            {l.leading ? "<green>Masz najwyższą ofertę" : "<yellow>Kliknij, aby licytować"}
+            {l.buy_now ? "<yellow>Shift + klik: kup teraz za " : ""}{l.buy_now ? l.buy_now_display : ""}
+          lore_bedrock: |-
+            
+            <gray>Kup teraz: <gold>{l.buy_now_display}
+            <gray>Sprzedawca: <white>{l.seller}
+            <gray>Kończy się za: <white>{l.ends_at.until()}
+
+            <yellow>Dotknij, aby kupić teraz
+        "2":
+          lore: |-
+            
+            <gray>Cena: <gold>{l.price_display}
+            <gray>Kończy się za: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>za szt. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            <aqua>Twoja oferta
+            <red>Dotknij, aby wycofać
+        "3":
+          lore: |-
+            
+            <gray>Cena wywoławcza: <gold>{l.start_price_display}
+            <gray>Oferty: <white>{l.bid_count} <dark_gray>· <gray>najwyższa: <gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>Następna oferta od: <yellow>{l.min_bid_display}
+            <gray>Sprzedawca: <white>{l.seller}
+            <gray>Kończy się za: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>za szt. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            {l.leading ? "<green>Masz najwyższą ofertę" : "<yellow>Dotknij, aby licytować"}
+            {l.buy_now ? "<gray>Kup teraz za " : ""}{l.buy_now ? l.buy_now_display : ""}{l.buy_now ? "<gray>: zmień tryb dotknięcia poniżej" : ""}
+    mine:
+      title: <yellow>Moje oferty <gray>({summary[0].mine}/{summary[0].limit})
+    mode:
+      lore: <gray>Dotknij, aby zmienić działanie dotknięcia oferty
+      states:
+        "0":
+          title: "<yellow>Dotknięcie: <white>zobacz zawartość partii"
+        "1":
+          title: "<yellow>Dotknięcie: <white>kup aukcję teraz"
+      title: "<yellow>Dotknięcie: <white>kup lub licytuj"
+    search:
+      lore: |-
+        <gray>LPM: szukaj po przedmiocie lub sprzedawcy
+        <gray>PPM: wyczyść wyszukiwanie
+      lore_bedrock: "<gray>Dotknij: szukaj po przedmiocie lub sprzedawcy"
+      states:
+        "0":
+          lore: |-
+            <gray>LPM: nowe wyszukiwanie
+            <gray>PPM: wyczyść wyszukiwanie
+          lore_bedrock: "<gray>Dotknij: nowe wyszukiwanie"
+          title: "<yellow>Wyszukiwanie: <white>{search}"
+      title: <yellow>Szukaj
+    sell:
+      lore: <gray>Trzymaj przedmiot, potem kliknij
+      states:
+        "0":
+          title: <red>Dom nie przyjmuje nowych ofert
+      title: <green>Sprzedaj przedmiot z ręki
+    sort:
+      lore: |-
+        <gray>LPM: następne sortowanie
+        <gray>PPM: poprzednie sortowanie
+      lore_bedrock: "<gray>Dotknij: następne sortowanie"
+      states:
+        "0":
+          title: "<yellow>Sortowanie: <white>najtańsze"
+        "1":
+          title: "<yellow>Sortowanie: <white>najdroższe"
+        "2":
+          title: "<yellow>Sortowanie: <white>wkrótce kończące się"
+      title: "<yellow>Sortowanie: <white>najnowsze"
+    tab_all:
+      states:
+        "0":
+          title: <green>Wszystkie oferty
+        "1":
+          title: <white>Wszystkie oferty
+    tab_auction:
+      states:
+        "0":
+          title: <green>Aukcje
+        "1":
+          title: <white>Aukcje
+    tab_sale:
+      states:
+        "1":
+          title: <white>Stała cena
+    title: <dark_gray>Dom aukcyjny
+  ah_mine:
+    grid:
+      lore: |-
+        
+        <gray>{l.is_auction ? "Cena wywoławcza" : "Cena"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+        {l.has_bids ? "<gray>Najwyższa oferta: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
+        <gray>Kończy się za: <white>{l.ends_at.until()}
+
+        <red>Kliknij, aby wycofać
+    info:
+      lore: <gray>Niesprzedane przedmioty wracają do skrzynki odbioru
+      title: "<yellow>Oferty: {summary[0].mine}/{summary[0].limit}"
+    title: <dark_gray>Moje oferty
+  ah_price_warning:
+    body:
+      "0":
+        text: <white>{quantity}× {item_name}<reset> za <gold>{price}<reset> (<gold>{unit_price}<reset> za szt.).
+      "1":
+        text: "Mediana to <gold>{median}<reset> za szt. z {median_sales} sprzedaży: twoja cena to <yellow>{ratio}<reset>."
+    buttons:
+      confirm:
+        label: <yellow>Wystaw mimo to
+    title: Sprawdź cenę
+  ah_search:
+    body:
+      "0":
+        text: Część nazwy przedmiotu, materiał lub sprzedawca.
+    buttons:
+      search:
+        label: <green>Szukaj
+    inputs:
+      query:
+        label: Szukaj
+    title: Przeszukaj dom
+  ah_sell_auction:
+    body:
+      "1":
+        text: "<gray>Opłata za wystawienie: {fee}. Podatek od sprzedaży: {tax}. Kwoty w {currency}."
+    buttons:
+      confirm:
+        label: <gold>Rozpocznij aukcję
+    inputs:
+      buyout:
+        label: Cena „kup teraz” (opcjonalnie, jeśli dozwolona)
+      duration:
+        label: Czas trwania
+        options:
+          "3":
+            label: 1 dzień
+          "4":
+            label: 2 dni
+      start:
+        label: Cena wywoławcza
+    title: "Licytacja: {item_name}"
+  ah_sell_fixed:
+    body:
+      "1":
+        text: "<gray>Wystawione na {sale_duration}. Opłata za wystawienie: {fee}. Podatek od sprzedaży: {tax}."
+      "2":
+        text: <gray>Cena w {currency}, za cały stos.
+    buttons:
+      confirm:
+        label: <green>Wystaw na sprzedaż
+    inputs:
+      price:
+        label: Cena
+  ah_sell_type:
+    body:
+      "0":
+        text: Jak chcesz sprzedać <white>{quantity}× {item_name}<reset>?
+      "1":
+        text: |-
+          <gray>Stała cena: dostaje pierwszy kupujący.
+          <gray>Aukcja: na końcu wygrywa najwyższa oferta.
+    buttons:
+      auction:
+        label: <gold>Aukcja
+  common:
+    back: <white>Wróć
+    cancel: Anuluj
+    close: <red>Zamknij
+    fixed_price: <green>Stała cena
+    median_price: "<gray>Mediana ceny: <gold>{median}<gray> za szt., z {median_sales} sprzedaży w {median_days} dni."
+    next_page: <white>Następna strona
+    previous_page: <white>Poprzednia strona
+    sell: Sprzedaj {item_name}

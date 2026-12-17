@@ -47,3 +47,271 @@ auctions:
     bid_placed: "<green>You bid <gold>{amount}<green> on {name}<green>."
     bid_placed_extended: "<green>You bid <gold>{amount}<green> on {name}<green>; the auction was extended."
     won: "<green>You won {quantity}× {name}<green> for <gold>{amount}<green>!"
+  ah_bid:
+    body:
+      "0":
+        text: "Seller: <white>{seller}"
+      "1":
+        text: "Lowest bid: <gold>{min_bid_display}"
+      "2":
+        text: <gray>Your bid is held until someone outbids you.
+    buttons:
+      confirm:
+        label: <gold>Bid
+      min:
+        label: Bid the minimum
+    inputs:
+      amount:
+        label: Your bid
+    title: Bid on {name}
+  ah_claims:
+    all:
+      lore: <gray>What does not fit stays here
+      title: <green>Take everything
+    grid:
+      lore: |-
+        
+        <gray>Kept for: <white>{c.expires_at.until()}
+        <yellow>Click to take it
+      states:
+        "0":
+          lore: <yellow>Click to receive it
+    title: <dark_gray>Claims box
+  ah_confirm_buy:
+    body:
+      "0":
+        text: Buy <white>{quantity}× {name}<reset> from <white>{seller}<reset> for <gold>{price}<reset>?
+    buttons:
+      confirm:
+        label: <green>Buy
+    title: Confirm the purchase
+  ah_lot:
+    title: <dark_gray>Lot contents
+  ah_main:
+    claims:
+      lore: <gray>Bought, unsold and returned items
+      states:
+        "0":
+          title: <gold>Claims box <gray>({summary[0].claims})
+      title: <yellow>Claims box <gray>({summary[0].claims})
+    clear_search:
+      states:
+        "0":
+          title: <red>Clear the search
+    grid:
+      lore: |-
+        
+        <gray>Price: <gold>{l.price_display}
+        <gray>Seller: <white>{l.seller}
+        <gray>Ends in: <white>{l.ends_at.until()}
+        {l.has_median ? "<gray>Median: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>each (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+        <yellow>Click to buy
+      lore_bedrock: |-
+        
+        <gray>Price: <gold>{l.price_display}
+        <gray>Seller: <white>{l.seller}
+        <gray>Ends in: <white>{l.ends_at.until()}
+        {l.has_median ? "<gray>Median: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>each (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+        <yellow>Tap to buy
+      states:
+        "0":
+          lore: |-
+            
+            <gray>Price: <gold>{l.price_display}
+            <gray>Ends in: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Median: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>each (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            <aqua>Your listing
+            <red>Right-click to withdraw it
+          lore_bedrock: |-
+            
+            <gray>Seller: <white>{l.seller}
+
+            <yellow>Tap to see the lot's contents
+        "1":
+          lore: |-
+            
+            <gray>Opening bid: <gold>{l.start_price_display}
+            <gray>Bids: <white>{l.bid_count} <dark_gray>· <gray>best: <gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>Next bid from: <yellow>{l.min_bid_display}
+            <gray>Seller: <white>{l.seller}
+            <gray>Ends in: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Median: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>each (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            {l.leading ? "<green>You hold the best bid" : "<yellow>Click to bid"}
+            {l.buy_now ? "<yellow>Shift-click: buy now for " : ""}{l.buy_now ? l.buy_now_display : ""}
+          lore_bedrock: |-
+            
+            <gray>Buy now: <gold>{l.buy_now_display}
+            <gray>Seller: <white>{l.seller}
+            <gray>Ends in: <white>{l.ends_at.until()}
+
+            <yellow>Tap to buy now
+        "2":
+          lore: |-
+            
+            <gray>Price: <gold>{l.price_display}
+            <gray>Ends in: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Median: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>each (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            <aqua>Your listing
+            <red>Tap to withdraw it
+        "3":
+          lore: |-
+            
+            <gray>Opening bid: <gold>{l.start_price_display}
+            <gray>Bids: <white>{l.bid_count} <dark_gray>· <gray>best: <gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>Next bid from: <yellow>{l.min_bid_display}
+            <gray>Seller: <white>{l.seller}
+            <gray>Ends in: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Median: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>each (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            {l.leading ? "<green>You hold the best bid" : "<yellow>Tap to bid"}
+            {l.buy_now ? "<gray>Buy now for " : ""}{l.buy_now ? l.buy_now_display : ""}{l.buy_now ? "<gray>: change the tap mode below" : ""}
+    mine:
+      title: <yellow>My listings <gray>({summary[0].mine}/{summary[0].limit})
+    mode:
+      lore: <gray>Tap to change what a tap on a listing does
+      states:
+        "0":
+          title: "<yellow>A tap: <white>see the lot's contents"
+        "1":
+          title: "<yellow>A tap: <white>buy an auction now"
+      title: "<yellow>A tap: <white>buy or bid"
+    search:
+      lore: |-
+        <gray>Left-click: search by item or seller
+        <gray>Right-click: clear the search
+      lore_bedrock: "<gray>Tap: search by item or seller"
+      states:
+        "0":
+          lore: |-
+            <gray>Left-click: new search
+            <gray>Right-click: clear the search
+          lore_bedrock: "<gray>Tap: new search"
+          title: "<yellow>Search: <white>{search}"
+      title: <yellow>Search
+    sell:
+      lore: <gray>Hold the item, then click
+      states:
+        "0":
+          title: <red>The house takes no new listings
+      title: <green>Sell the item in your hand
+    sort:
+      lore: |-
+        <gray>Left-click: next order
+        <gray>Right-click: previous order
+      lore_bedrock: "<gray>Tap: next order"
+      states:
+        "0":
+          title: "<yellow>Sort: <white>cheapest"
+        "1":
+          title: "<yellow>Sort: <white>most expensive"
+        "2":
+          title: "<yellow>Sort: <white>ending soon"
+      title: "<yellow>Sort: <white>newest"
+    tab_all:
+      states:
+        "0":
+          title: <green>All listings
+        "1":
+          title: <white>All listings
+    tab_auction:
+      states:
+        "0":
+          title: <green>Auctions
+        "1":
+          title: <white>Auctions
+    tab_sale:
+      states:
+        "1":
+          title: <white>Fixed price
+    title: <dark_gray>Auction House
+  ah_mine:
+    grid:
+      lore: |-
+        
+        <gray>{l.is_auction ? "Opening bid" : "Price"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+        {l.has_bids ? "<gray>Best bid: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
+        <gray>Ends in: <white>{l.ends_at.until()}
+
+        <red>Click to withdraw
+    info:
+      lore: <gray>Unsold items return to your claims box
+      title: <yellow>{summary[0].mine}/{summary[0].limit} listings
+    title: <dark_gray>My listings
+  ah_price_warning:
+    body:
+      "0":
+        text: <white>{quantity}× {item_name}<reset> for <gold>{price}<reset> (<gold>{unit_price}<reset> each).
+      "1":
+        text: "The median is <gold>{median}<reset> each over {median_sales} sales: your price is <yellow>{ratio}<reset>."
+    buttons:
+      confirm:
+        label: <yellow>List it anyway
+    title: Check the price
+  ah_search:
+    body:
+      "0":
+        text: Part of an item name, a material or a seller.
+    buttons:
+      search:
+        label: <green>Search
+    inputs:
+      query:
+        label: Search
+    title: Search the house
+  ah_sell_auction:
+    body:
+      "1":
+        text: "<gray>Listing fee: {fee}. Sale tax: {tax}. Amounts in {currency}."
+    buttons:
+      confirm:
+        label: <gold>Start the auction
+    inputs:
+      buyout:
+        label: Buy-now price (optional, if allowed)
+      duration:
+        label: Duration
+        options:
+          "3":
+            label: 1 day
+          "4":
+            label: 2 days
+      start:
+        label: Opening bid
+    title: Auction {item_name}
+  ah_sell_fixed:
+    body:
+      "1":
+        text: "<gray>Listed for {sale_duration}. Listing fee: {fee}. Sale tax: {tax}."
+      "2":
+        text: <gray>Price in {currency}, for the whole stack.
+    buttons:
+      confirm:
+        label: <green>Put on sale
+    inputs:
+      price:
+        label: Price
+  ah_sell_type:
+    body:
+      "0":
+        text: How do you want to sell <white>{quantity}× {item_name}<reset>?
+      "1":
+        text: |-
+          <gray>Fixed price: the first buyer gets it.
+          <gray>Auction: the best bid wins at the end.
+    buttons:
+      auction:
+        label: <gold>Auction
+  common:
+    back: <white>Back
+    cancel: Cancel
+    close: <red>Close
+    fixed_price: <green>Fixed price
+    median_price: "<gray>Median price: <gold>{median}<gray> each, over {median_sales} sales in {median_days} days."
+    next_page: <white>Next page
+    previous_page: <white>Previous page
+    sell: Sell {item_name}
