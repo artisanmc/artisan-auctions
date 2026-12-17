@@ -47,3 +47,271 @@ auctions:
     bid_placed: "<green>Вы поставили <gold>{amount}<green> на {name}<green>."
     bid_placed_extended: "<green>Вы поставили <gold>{amount}<green> на {name}<green>; аукцион продлён."
     won: "<green>Вы выиграли {quantity}× {name}<green> за <gold>{amount}<green>!"
+  ah_bid:
+    body:
+      "0":
+        text: "Продавец: <white>{seller}"
+      "1":
+        text: "Минимальная ставка: <gold>{min_bid_display}"
+      "2":
+        text: <gray>Ваша ставка удерживается, пока её не перебьют.
+    buttons:
+      confirm:
+        label: <gold>Поставить
+      min:
+        label: Поставить минимум
+    inputs:
+      amount:
+        label: Ваша ставка
+    title: Ставка на {name}
+  ah_claims:
+    all:
+      lore: <gray>Что не поместится, останется здесь
+      title: <green>Забрать всё
+    grid:
+      lore: |-
+        
+        <gray>Хранится: <white>{c.expires_at.until()}
+        <yellow>Нажмите, чтобы взять
+      states:
+        "0":
+          lore: <yellow>Нажмите, чтобы получить
+    title: <dark_gray>Ящик получения
+  ah_confirm_buy:
+    body:
+      "0":
+        text: Купить <white>{quantity}× {name}<reset> у <white>{seller}<reset> за <gold>{price}<reset>?
+    buttons:
+      confirm:
+        label: <green>Купить
+    title: Подтверждение покупки
+  ah_lot:
+    title: <dark_gray>Содержимое лота
+  ah_main:
+    claims:
+      lore: <gray>Купленные, непроданные и возвращённые предметы
+      states:
+        "0":
+          title: <gold>Ящик получения <gray>({summary[0].claims})
+      title: <yellow>Ящик получения <gray>({summary[0].claims})
+    clear_search:
+      states:
+        "0":
+          title: <red>Сбросить поиск
+    grid:
+      lore: |-
+        
+        <gray>Цена: <gold>{l.price_display}
+        <gray>Продавец: <white>{l.seller}
+        <gray>Закончится через: <white>{l.ends_at.until()}
+        {l.has_median ? "<gray>Медиана: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>за шт. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+        <yellow>Нажмите, чтобы купить
+      lore_bedrock: |-
+        
+        <gray>Цена: <gold>{l.price_display}
+        <gray>Продавец: <white>{l.seller}
+        <gray>Закончится через: <white>{l.ends_at.until()}
+        {l.has_median ? "<gray>Медиана: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>за шт. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+        <yellow>Коснитесь, чтобы купить
+      states:
+        "0":
+          lore: |-
+            
+            <gray>Цена: <gold>{l.price_display}
+            <gray>Закончится через: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Медиана: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>за шт. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            <aqua>Ваш лот
+            <red>ПКМ, чтобы снять
+          lore_bedrock: |-
+            
+            <gray>Продавец: <white>{l.seller}
+
+            <yellow>Коснитесь, чтобы увидеть содержимое лота
+        "1":
+          lore: |-
+            
+            <gray>Стартовая ставка: <gold>{l.start_price_display}
+            <gray>Ставки: <white>{l.bid_count} <dark_gray>· <gray>лучшая: <gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>Следующая ставка от: <yellow>{l.min_bid_display}
+            <gray>Продавец: <white>{l.seller}
+            <gray>Закончится через: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Медиана: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>за шт. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            {l.leading ? "<green>У вас лучшая ставка" : "<yellow>Нажмите, чтобы сделать ставку"}
+            {l.buy_now ? "<yellow>Shift + клик: купить сразу за " : ""}{l.buy_now ? l.buy_now_display : ""}
+          lore_bedrock: |-
+            
+            <gray>Купить сразу: <gold>{l.buy_now_display}
+            <gray>Продавец: <white>{l.seller}
+            <gray>Закончится через: <white>{l.ends_at.until()}
+
+            <yellow>Коснитесь, чтобы купить сразу
+        "2":
+          lore: |-
+            
+            <gray>Цена: <gold>{l.price_display}
+            <gray>Закончится через: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Медиана: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>за шт. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            <aqua>Ваш лот
+            <red>Коснитесь, чтобы снять
+        "3":
+          lore: |-
+            
+            <gray>Стартовая ставка: <gold>{l.start_price_display}
+            <gray>Ставки: <white>{l.bid_count} <dark_gray>· <gray>лучшая: <gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>Следующая ставка от: <yellow>{l.min_bid_display}
+            <gray>Продавец: <white>{l.seller}
+            <gray>Закончится через: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Медиана: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>за шт. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            {l.leading ? "<green>У вас лучшая ставка" : "<yellow>Коснитесь, чтобы сделать ставку"}
+            {l.buy_now ? "<gray>Купить сразу за " : ""}{l.buy_now ? l.buy_now_display : ""}{l.buy_now ? "<gray>: смените режим касания ниже" : ""}
+    mine:
+      title: <yellow>Мои лоты <gray>({summary[0].mine}/{summary[0].limit})
+    mode:
+      lore: <gray>Коснитесь, чтобы изменить действие касания по лоту
+      states:
+        "0":
+          title: "<yellow>Касание: <white>смотреть содержимое лота"
+        "1":
+          title: "<yellow>Касание: <white>купить аукцион сразу"
+      title: "<yellow>Касание: <white>купить или поставить"
+    search:
+      lore: |-
+        <gray>ЛКМ: искать по предмету или продавцу
+        <gray>ПКМ: сбросить поиск
+      lore_bedrock: "<gray>Касание: искать по предмету или продавцу"
+      states:
+        "0":
+          lore: |-
+            <gray>ЛКМ: новый поиск
+            <gray>ПКМ: сбросить поиск
+          lore_bedrock: "<gray>Касание: новый поиск"
+          title: "<yellow>Поиск: <white>{search}"
+      title: <yellow>Поиск
+    sell:
+      lore: <gray>Возьмите предмет в руку и нажмите
+      states:
+        "0":
+          title: <red>Дом не принимает новые лоты
+      title: <green>Продать предмет в руке
+    sort:
+      lore: |-
+        <gray>ЛКМ: следующая сортировка
+        <gray>ПКМ: предыдущая сортировка
+      lore_bedrock: "<gray>Касание: следующая сортировка"
+      states:
+        "0":
+          title: "<yellow>Сортировка: <white>дешёвые"
+        "1":
+          title: "<yellow>Сортировка: <white>дорогие"
+        "2":
+          title: "<yellow>Сортировка: <white>скоро закончатся"
+      title: "<yellow>Сортировка: <white>новые"
+    tab_all:
+      states:
+        "0":
+          title: <green>Все лоты
+        "1":
+          title: <white>Все лоты
+    tab_auction:
+      states:
+        "0":
+          title: <green>Аукционы
+        "1":
+          title: <white>Аукционы
+    tab_sale:
+      states:
+        "1":
+          title: <white>Фикс. цена
+    title: <dark_gray>Аукционный дом
+  ah_mine:
+    grid:
+      lore: |-
+        
+        <gray>{l.is_auction ? "Стартовая ставка" : "Цена"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+        {l.has_bids ? "<gray>Лучшая ставка: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
+        <gray>Закончится через: <white>{l.ends_at.until()}
+
+        <red>Нажмите, чтобы снять
+    info:
+      lore: <gray>Непроданные предметы возвращаются в ящик получения
+      title: "<yellow>Лотов: {summary[0].mine}/{summary[0].limit}"
+    title: <dark_gray>Мои лоты
+  ah_price_warning:
+    body:
+      "0":
+        text: <white>{quantity}× {item_name}<reset> за <gold>{price}<reset> (<gold>{unit_price}<reset> за шт.).
+      "1":
+        text: "Медиана — <gold>{median}<reset> за шт. по {median_sales} продажам: ваша цена <yellow>{ratio}<reset>."
+    buttons:
+      confirm:
+        label: <yellow>Всё равно выставить
+    title: Проверьте цену
+  ah_search:
+    body:
+      "0":
+        text: Часть названия предмета, материал или продавец.
+    buttons:
+      search:
+        label: <green>Искать
+    inputs:
+      query:
+        label: Поиск
+    title: Поиск по дому
+  ah_sell_auction:
+    body:
+      "1":
+        text: "<gray>Сбор за выставление: {fee}. Налог с продажи: {tax}. Суммы в {currency}."
+    buttons:
+      confirm:
+        label: <gold>Начать аукцион
+    inputs:
+      buyout:
+        label: Цена мгновенной покупки (необязательно, если разрешено)
+      duration:
+        label: Длительность
+        options:
+          "3":
+            label: 1 день
+          "4":
+            label: 2 дня
+      start:
+        label: Стартовая ставка
+    title: "Аукцион: {item_name}"
+  ah_sell_fixed:
+    body:
+      "1":
+        text: "<gray>Выставлено на {sale_duration}. Сбор за выставление: {fee}. Налог с продажи: {tax}."
+      "2":
+        text: <gray>Цена в {currency} за весь стак.
+    buttons:
+      confirm:
+        label: <green>Выставить на продажу
+    inputs:
+      price:
+        label: Цена
+  ah_sell_type:
+    body:
+      "0":
+        text: Как вы хотите продать <white>{quantity}× {item_name}<reset>?
+      "1":
+        text: |-
+          <gray>Фикс. цена: забирает первый покупатель.
+          <gray>Аукцион: в конце побеждает лучшая ставка.
+    buttons:
+      auction:
+        label: <gold>Аукцион
+  common:
+    back: <white>Назад
+    cancel: Отмена
+    close: <red>Закрыть
+    fixed_price: <green>Фикс. цена
+    median_price: "<gray>Медианная цена: <gold>{median}<gray> за шт., по {median_sales} продажам за {median_days} дн."
+    next_page: <white>Следующая страница
+    previous_page: <white>Предыдущая страница
+    sell: Продать {item_name}

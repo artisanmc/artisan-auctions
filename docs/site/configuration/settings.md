@@ -129,4 +129,6 @@ Durations are written `90s`, `15m`, `48h`, `30d`, or combined (`1h 30m`).
 ## Texts
 
 The texts are `plugins/Artisan/modules/auctions/lang/<code>.yml` (en, fr, es, pt, de, ru, pl), edited in the editor's
-**Translations** like the menus and dialogs.
+**Translations**: the messages under `auctions.messages.`, the menus' and dialogs' texts under
+`auctions.<menu>.` (`auctions.common.` for the buttons several menus share). The Java and Bedrock versions
+of a menu name the same keys, except where Bedrock says « Tap » instead of « Click » (`…_bedrock`).

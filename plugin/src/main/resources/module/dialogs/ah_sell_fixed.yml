@@ -1,19 +1,19 @@
 schema: dialog/v1
-title: { en: "Sell {item_name}", fr: "Vendre {item_name}", es: "Vender {item_name}", pt: "Vender {item_name}", de: "{item_name} verkaufen", ru: "Продать {item_name}", pl: "Sprzedaj {item_name}" }
+title: "{i18n:auctions.common.sell}"
 can_close_with_escape: true
 body:
-  - { type: text, text: { en: "<white>{quantity}× {item_name}", fr: "<white>{quantity}× {item_name}", es: "<white>{quantity}× {item_name}", pt: "<white>{quantity}× {item_name}", de: "<white>{quantity}× {item_name}", ru: "<white>{quantity}× {item_name}", pl: "<white>{quantity}× {item_name}" } }
-  - { type: text, text: { en: "<gray>Listed for {sale_duration}. Listing fee: {fee}. Sale tax: {tax}.", fr: "<gray>En vente pendant {sale_duration}. Frais de mise en vente : {fee}. Taxe sur la vente : {tax}.", es: "<gray>Publicado durante {sale_duration}. Tasa de publicación: {fee}. Impuesto de venta: {tax}.", pt: "<gray>Anunciado por {sale_duration}. Taxa de anúncio: {fee}. Imposto de venda: {tax}.", de: "<gray>Angeboten für {sale_duration}. Einstellgebühr: {fee}. Verkaufssteuer: {tax}.", ru: "<gray>Выставлено на {sale_duration}. Сбор за выставление: {fee}. Налог с продажи: {tax}.", pl: "<gray>Wystawione na {sale_duration}. Opłata za wystawienie: {fee}. Podatek od sprzedaży: {tax}." } }
-  - { type: text, text: { en: "<gray>Price in {currency}, for the whole stack.", fr: "<gray>Prix en {currency}, pour toute la pile.", es: "<gray>Precio en {currency}, por todo el montón.", pt: "<gray>Preço em {currency}, pela pilha inteira.", de: "<gray>Preis in {currency}, für den ganzen Stapel.", ru: "<gray>Цена в {currency} за весь стак.", pl: "<gray>Cena w {currency}, za cały stos." } }
-  - { type: text, text: { en: "<gray>Median price: <gold>{median}<gray> each, over {median_sales} sales in {median_days} days.", fr: "<gray>Prix médian : <gold>{median}<gray> l'unité, sur {median_sales} ventes en {median_days} jours.", es: "<gray>Precio mediano: <gold>{median}<gray> la unidad, sobre {median_sales} ventas en {median_days} días.", pt: "<gray>Preço mediano: <gold>{median}<gray> cada, em {median_sales} vendas em {median_days} dias.", de: "<gray>Medianpreis: <gold>{median}<gray> pro Stück, über {median_sales} Verkäufe in {median_days} Tagen.", ru: "<gray>Медианная цена: <gold>{median}<gray> за шт., по {median_sales} продажам за {median_days} дн.", pl: "<gray>Mediana ceny: <gold>{median}<gray> za szt., z {median_sales} sprzedaży w {median_days} dni." } }
+  - { type: text, text: "<white>{quantity}× {item_name}" }
+  - { type: text, text: "{i18n:auctions.ah_sell_fixed.body.1.text}" }
+  - { type: text, text: "{i18n:auctions.ah_sell_fixed.body.2.text}" }
+  - { type: text, text: "{i18n:auctions.common.median_price}" }
 inputs:
-  - { id: price, type: text, label: { en: "Price", fr: "Prix", es: "Precio", pt: "Preço", de: "Preis", ru: "Цена", pl: "Cena" }, default: "", max_length: 16 }
+  - { id: price, type: text, label: "{i18n:auctions.ah_sell_fixed.inputs.price.label}", default: "", max_length: 16 }
 buttons:
   - id: confirm
-    label: { en: "<green>Put on sale", fr: "<green>Mettre en vente", es: "<green>Poner a la venta", pt: "<green>Pôr à venda", de: "<green>Zum Verkauf anbieten", ru: "<green>Выставить на продажу", pl: "<green>Wystaw na sprzedaż" }
+    label: "{i18n:auctions.ah_sell_fixed.buttons.confirm.label}"
     actions:
       - run_command: "auctions:sell sale {price}"
       - open_menu: ah_main
   - id: cancel
-    label: { en: "Cancel", fr: "Annuler", es: "Cancelar", pt: "Cancelar", de: "Abbrechen", ru: "Отмена", pl: "Anuluj" }
+    label: "{i18n:auctions.common.cancel}"
     actions: [ close_dialog ]

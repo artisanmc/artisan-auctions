@@ -1,14 +1,14 @@
 schema: dialog/v1
-title: { en: "Confirm the purchase", fr: "Confirmer l'achat", es: "Confirmar la compra", pt: "Confirmar a compra", de: "Kauf bestätigen", ru: "Подтверждение покупки", pl: "Potwierdź zakup" }
+title: "{i18n:auctions.ah_confirm_buy.title}"
 can_close_with_escape: true
 body:
-  - { type: text, text: { en: "Buy <white>{quantity}× {name}<reset> from <white>{seller}<reset> for <gold>{price}<reset>?", fr: "Acheter <white>{quantity}× {name}<reset> à <white>{seller}<reset> pour <gold>{price}<reset> ?", es: "¿Comprar <white>{quantity}× {name}<reset> a <white>{seller}<reset> por <gold>{price}<reset>?", pt: "Comprar <white>{quantity}× {name}<reset> de <white>{seller}<reset> por <gold>{price}<reset>?", de: "<white>{quantity}× {name}<reset> von <white>{seller}<reset> für <gold>{price}<reset> kaufen?", ru: "Купить <white>{quantity}× {name}<reset> у <white>{seller}<reset> за <gold>{price}<reset>?", pl: "Kupić <white>{quantity}× {name}<reset> od <white>{seller}<reset> za <gold>{price}<reset>?" } }
+  - { type: text, text: "{i18n:auctions.ah_confirm_buy.body.0.text}" }
 buttons:
   - id: confirm
-    label: { en: "<green>Buy", fr: "<green>Acheter", es: "<green>Comprar", pt: "<green>Comprar", de: "<green>Kaufen", ru: "<green>Купить", pl: "<green>Kup" }
+    label: "{i18n:auctions.ah_confirm_buy.buttons.confirm.label}"
     actions:
       - run_command: "auctions:buy {id}"
       - open_previous_menu
   - id: cancel
-    label: { en: "Cancel", fr: "Annuler", es: "Cancelar", pt: "Cancelar", de: "Abbrechen", ru: "Отмена", pl: "Anuluj" }
+    label: "{i18n:auctions.common.cancel}"
     actions: [ open_previous_menu ]

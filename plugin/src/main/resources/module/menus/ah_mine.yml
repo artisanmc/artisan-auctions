@@ -1,7 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value: { en: "<dark_gray>My listings", fr: "<dark_gray>Mes annonces", es: "<dark_gray>Mis anuncios", pt: "<dark_gray>Meus anúncios", de: "<dark_gray>Meine Angebote", ru: "<dark_gray>Мои лоты", pl: "<dark_gray>Moje oferty" }
+    value: "{i18n:auctions.ah_mine.title}"
 size: 54
 inputs:
   - name: summary
@@ -20,31 +20,24 @@ elements:
   - id: info
     positions: 4
     material: BOOK
-    title: { en: "<yellow>{summary[0].mine}/{summary[0].limit} listings", fr: "<yellow>{summary[0].mine}/{summary[0].limit} annonces", es: "<yellow>{summary[0].mine}/{summary[0].limit} anuncios", pt: "<yellow>{summary[0].mine}/{summary[0].limit} anúncios", de: "<yellow>{summary[0].mine}/{summary[0].limit} Angebote", ru: "<yellow>Лотов: {summary[0].mine}/{summary[0].limit}", pl: "<yellow>Oferty: {summary[0].mine}/{summary[0].limit}" }
-    lore:
-      - { en: "<gray>Unsold items return to your claims box", fr: "<gray>Les invendus reviennent dans votre récupération", es: "<gray>Los objetos no vendidos vuelven a tu buzón de recogida", pt: "<gray>Itens não vendidos voltam para sua caixa de retirada", de: "<gray>Unverkaufte Gegenstände kommen in dein Abholfach zurück", ru: "<gray>Непроданные предметы возвращаются в ящик получения", pl: "<gray>Niesprzedane przedmioty wracają do skrzynki odbioru" }
+    title: "{i18n:auctions.ah_mine.info.title}"
+    lore: "{i18n:auctions.ah_mine.info.lore}"
   - id: grid
     positions: "10-16,19-25,28-34,37-43"
     iterates: { source: listings, alias: l }
     item: "{l.icon}"
-    lore:
-      - ""
-      - { en: "<gray>{l.is_auction ? \"Opening bid\" : \"Price\"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}", fr: "<gray>{l.is_auction ? \"Mise de départ\" : \"Prix\"} : <gold>{l.is_auction ? l.start_price_display : l.price_display}", es: "<gray>{l.is_auction ? \"Puja inicial\" : \"Precio\"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}", pt: "<gray>{l.is_auction ? \"Lance inicial\" : \"Preço\"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}", de: "<gray>{l.is_auction ? \"Startgebot\" : \"Preis\"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}", ru: "<gray>{l.is_auction ? \"Стартовая ставка\" : \"Цена\"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}", pl: "<gray>{l.is_auction ? \"Cena wywoławcza\" : \"Cena\"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}" }
-      - { en: "{l.has_bids ? \"<gray>Best bid: <gold>\" : \"\"}{l.has_bids ? l.current_bid_display : \"\"}", fr: "{l.has_bids ? \"<gray>Meilleure offre : <gold>\" : \"\"}{l.has_bids ? l.current_bid_display : \"\"}", es: "{l.has_bids ? \"<gray>Mejor puja: <gold>\" : \"\"}{l.has_bids ? l.current_bid_display : \"\"}", pt: "{l.has_bids ? \"<gray>Maior lance: <gold>\" : \"\"}{l.has_bids ? l.current_bid_display : \"\"}", de: "{l.has_bids ? \"<gray>Höchstes Gebot: <gold>\" : \"\"}{l.has_bids ? l.current_bid_display : \"\"}", ru: "{l.has_bids ? \"<gray>Лучшая ставка: <gold>\" : \"\"}{l.has_bids ? l.current_bid_display : \"\"}", pl: "{l.has_bids ? \"<gray>Najwyższa oferta: <gold>\" : \"\"}{l.has_bids ? l.current_bid_display : \"\"}" }
-      - { en: "<gray>Ends in: <white>{l.ends_at.until()}", fr: "<gray>Fin dans : <white>{l.ends_at.until()}", es: "<gray>Termina en: <white>{l.ends_at.until()}", pt: "<gray>Termina em: <white>{l.ends_at.until()}", de: "<gray>Endet in: <white>{l.ends_at.until()}", ru: "<gray>Закончится через: <white>{l.ends_at.until()}", pl: "<gray>Kończy się za: <white>{l.ends_at.until()}" }
-      - ""
-      - { en: "<red>Click to withdraw", fr: "<red>Cliquer pour retirer", es: "<red>Haz clic para retirar", pt: "<red>Clique para retirar", de: "<red>Klicken zum Zurückziehen", ru: "<red>Нажмите, чтобы снять", pl: "<red>Kliknij, aby wycofać" }
+    lore: "{i18n:auctions.ah_mine.grid.lore}"
     click:
       left: [ { run_command: "auctions:cancel {l.id}" } ]
   - id: back
     positions: 45
     material: ARROW
-    title: { en: "<white>Back", fr: "<white>Retour", es: "<white>Volver", pt: "<white>Voltar", de: "<white>Zurück", ru: "<white>Назад", pl: "<white>Wróć" }
+    title: "{i18n:auctions.common.back}"
     click: { left: [ open_previous_menu ] }
   - id: prev
     positions: 48
     material: ARROW
-    title: { en: "<white>Previous page", fr: "<white>Page précédente", es: "<white>Página anterior", pt: "<white>Página anterior", de: "<white>Vorherige Seite", ru: "<white>Предыдущая страница", pl: "<white>Poprzednia strona" }
+    title: "{i18n:auctions.common.previous_page}"
     click: { left: [ { pagination_prev: grid } ] }
     states:
       - if: [ { pagination_at_first: grid } ]
@@ -53,7 +46,7 @@ elements:
   - id: next
     positions: 50
     material: ARROW
-    title: { en: "<white>Next page", fr: "<white>Page suivante", es: "<white>Página siguiente", pt: "<white>Próxima página", de: "<white>Nächste Seite", ru: "<white>Следующая страница", pl: "<white>Następna strona" }
+    title: "{i18n:auctions.common.next_page}"
     click: { left: [ { pagination_next: grid } ] }
     states:
       - if: [ { pagination_at_last: grid } ]
@@ -62,5 +55,5 @@ elements:
   - id: close
     positions: 53
     material: BARRIER
-    title: { en: "<red>Close", fr: "<red>Fermer", es: "<red>Cerrar", pt: "<red>Fechar", de: "<red>Schließen", ru: "<red>Закрыть", pl: "<red>Zamknij" }
+    title: "{i18n:auctions.common.close}"
     click: { left: [ close_menu ] }

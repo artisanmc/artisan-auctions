@@ -1,15 +1,15 @@
 schema: dialog/v1
-title: { en: "Search the house", fr: "Rechercher dans l'hôtel", es: "Buscar en la casa", pt: "Buscar na casa", de: "Das Haus durchsuchen", ru: "Поиск по дому", pl: "Przeszukaj dom" }
+title: "{i18n:auctions.ah_search.title}"
 can_close_with_escape: true
 body:
-  - { type: text, text: { en: "Part of an item name, a material or a seller.", fr: "Une partie du nom d'un objet, d'un matériau ou d'un vendeur.", es: "Parte del nombre de un objeto, un material o un vendedor.", pt: "Parte do nome de um item, um material ou um vendedor.", de: "Teil eines Gegenstandsnamens, ein Material oder ein Verkäufer.", ru: "Часть названия предмета, материал или продавец.", pl: "Część nazwy przedmiotu, materiał lub sprzedawca." } }
+  - { type: text, text: "{i18n:auctions.ah_search.body.0.text}" }
 inputs:
-  - { id: query, type: text, label: { en: "Search", fr: "Recherche", es: "Buscar", pt: "Buscar", de: "Suchen", ru: "Поиск", pl: "Szukaj" }, default: "", max_length: 32 }
+  - { id: query, type: text, label: "{i18n:auctions.ah_search.inputs.query.label}", default: "", max_length: 32 }
 buttons:
   - id: search
-    label: { en: "<green>Search", fr: "<green>Rechercher", es: "<green>Buscar", pt: "<green>Buscar", de: "<green>Suchen", ru: "<green>Искать", pl: "<green>Szukaj" }
+    label: "{i18n:auctions.ah_search.buttons.search.label}"
     actions:
       - open_menu: { menu_id: ah_main, context: { search: "{query}" } }
   - id: cancel
-    label: { en: "Cancel", fr: "Annuler", es: "Cancelar", pt: "Cancelar", de: "Abbrechen", ru: "Отмена", pl: "Anuluj" }
+    label: "{i18n:auctions.common.cancel}"
     actions: [ open_previous_menu ]
