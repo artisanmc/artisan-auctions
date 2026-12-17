@@ -47,3 +47,271 @@ auctions:
     bid_placed: "<green>Vous avez proposé <gold>{amount}<green> pour {name}<green>."
     bid_placed_extended: "<green>Vous avez proposé <gold>{amount}<green> pour {name}<green> ; l'enchère est prolongée."
     won: "<green>Vous remportez {quantity}× {name}<green> pour <gold>{amount}<green> !"
+  ah_bid:
+    body:
+      "0":
+        text: "Vendeur : <white>{seller}"
+      "1":
+        text: "Offre minimale : <gold>{min_bid_display}"
+      "2":
+        text: <gray>Votre offre est retenue jusqu'à ce qu'on la dépasse.
+    buttons:
+      confirm:
+        label: <gold>Enchérir
+      min:
+        label: Offre minimale
+    inputs:
+      amount:
+        label: Votre offre
+    title: Enchérir sur {name}
+  ah_claims:
+    all:
+      lore: <gray>Ce qui ne rentre pas reste ici
+      title: <green>Tout récupérer
+    grid:
+      lore: |-
+        
+        <gray>Conservé encore : <white>{c.expires_at.until()}
+        <yellow>Cliquer pour le récupérer
+      states:
+        "0":
+          lore: <yellow>Cliquer pour le recevoir
+    title: <dark_gray>Récupération
+  ah_confirm_buy:
+    body:
+      "0":
+        text: Acheter <white>{quantity}× {name}<reset> à <white>{seller}<reset> pour <gold>{price}<reset> ?
+    buttons:
+      confirm:
+        label: <green>Acheter
+    title: Confirmer l'achat
+  ah_lot:
+    title: <dark_gray>Contenu du lot
+  ah_main:
+    claims:
+      lore: <gray>Achats, invendus et objets rendus
+      states:
+        "0":
+          title: <gold>Récupération <gray>({summary[0].claims})
+      title: <yellow>Récupération <gray>({summary[0].claims})
+    clear_search:
+      states:
+        "0":
+          title: <red>Effacer la recherche
+    grid:
+      lore: |-
+        
+        <gray>Prix : <gold>{l.price_display}
+        <gray>Vendeur : <white>{l.seller}
+        <gray>Fin dans : <white>{l.ends_at.until()}
+        {l.has_median ? "<gray>Médiane : <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>l'unité (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+        <yellow>Cliquer pour acheter
+      lore_bedrock: |-
+        
+        <gray>Prix : <gold>{l.price_display}
+        <gray>Vendeur : <white>{l.seller}
+        <gray>Fin dans : <white>{l.ends_at.until()}
+        {l.has_median ? "<gray>Médiane : <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>l'unité (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+        <yellow>Toucher pour acheter
+      states:
+        "0":
+          lore: |-
+            
+            <gray>Prix : <gold>{l.price_display}
+            <gray>Fin dans : <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Médiane : <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>l'unité (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            <aqua>Votre annonce
+            <red>Clic droit pour la retirer
+          lore_bedrock: |-
+            
+            <gray>Vendeur : <white>{l.seller}
+
+            <yellow>Toucher pour voir le contenu du lot
+        "1":
+          lore: |-
+            
+            <gray>Mise de départ : <gold>{l.start_price_display}
+            <gray>Offres : <white>{l.bid_count} <dark_gray>· <gray>meilleure : <gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>Prochaine offre dès : <yellow>{l.min_bid_display}
+            <gray>Vendeur : <white>{l.seller}
+            <gray>Fin dans : <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Médiane : <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>l'unité (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            {l.leading ? "<green>Vous avez la meilleure offre" : "<yellow>Cliquer pour enchérir"}
+            {l.buy_now ? "<yellow>Maj-clic : achat immédiat à " : ""}{l.buy_now ? l.buy_now_display : ""}
+          lore_bedrock: |-
+            
+            <gray>Achat immédiat : <gold>{l.buy_now_display}
+            <gray>Vendeur : <white>{l.seller}
+            <gray>Fin dans : <white>{l.ends_at.until()}
+
+            <yellow>Toucher pour acheter tout de suite
+        "2":
+          lore: |-
+            
+            <gray>Prix : <gold>{l.price_display}
+            <gray>Fin dans : <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Médiane : <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>l'unité (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            <aqua>Votre annonce
+            <red>Toucher pour la retirer
+        "3":
+          lore: |-
+            
+            <gray>Mise de départ : <gold>{l.start_price_display}
+            <gray>Offres : <white>{l.bid_count} <dark_gray>· <gray>meilleure : <gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>Prochaine offre dès : <yellow>{l.min_bid_display}
+            <gray>Vendeur : <white>{l.seller}
+            <gray>Fin dans : <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Médiane : <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>l'unité (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            {l.leading ? "<green>Vous avez la meilleure offre" : "<yellow>Toucher pour enchérir"}
+            {l.buy_now ? "<gray>Achat immédiat à " : ""}{l.buy_now ? l.buy_now_display : ""}{l.buy_now ? "<gray> : changer le mode ci-dessous" : ""}
+    mine:
+      title: <yellow>Mes annonces <gray>({summary[0].mine}/{summary[0].limit})
+    mode:
+      lore: <gray>Toucher pour changer l'effet d'un toucher sur une annonce
+      states:
+        "0":
+          title: "<yellow>Un toucher : <white>voir le contenu du lot"
+        "1":
+          title: "<yellow>Un toucher : <white>achat immédiat d'une enchère"
+      title: "<yellow>Un toucher : <white>acheter ou enchérir"
+    search:
+      lore: |-
+        <gray>Clic gauche : chercher un objet ou un vendeur
+        <gray>Clic droit : effacer la recherche
+      lore_bedrock: "<gray>Toucher : chercher un objet ou un vendeur"
+      states:
+        "0":
+          lore: |-
+            <gray>Clic gauche : nouvelle recherche
+            <gray>Clic droit : effacer la recherche
+          lore_bedrock: "<gray>Toucher : nouvelle recherche"
+          title: "<yellow>Recherche : <white>{search}"
+      title: <yellow>Rechercher
+    sell:
+      lore: <gray>Tenez l'objet, puis cliquez
+      states:
+        "0":
+          title: <red>L'hôtel n'accepte plus d'annonces
+      title: <green>Vendre l'objet en main
+    sort:
+      lore: |-
+        <gray>Clic gauche : ordre suivant
+        <gray>Clic droit : ordre précédent
+      lore_bedrock: "<gray>Toucher : ordre suivant"
+      states:
+        "0":
+          title: "<yellow>Tri : <white>moins chères"
+        "1":
+          title: "<yellow>Tri : <white>plus chères"
+        "2":
+          title: "<yellow>Tri : <white>bientôt finies"
+      title: "<yellow>Tri : <white>plus récentes"
+    tab_all:
+      states:
+        "0":
+          title: <green>Toutes les annonces
+        "1":
+          title: <white>Toutes les annonces
+    tab_auction:
+      states:
+        "0":
+          title: <green>Enchères
+        "1":
+          title: <white>Enchères
+    tab_sale:
+      states:
+        "1":
+          title: <white>Prix fixe
+    title: <dark_gray>Hôtel des ventes
+  ah_mine:
+    grid:
+      lore: |-
+        
+        <gray>{l.is_auction ? "Mise de départ" : "Prix"} : <gold>{l.is_auction ? l.start_price_display : l.price_display}
+        {l.has_bids ? "<gray>Meilleure offre : <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
+        <gray>Fin dans : <white>{l.ends_at.until()}
+
+        <red>Cliquer pour retirer
+    info:
+      lore: <gray>Les invendus reviennent dans votre récupération
+      title: <yellow>{summary[0].mine}/{summary[0].limit} annonces
+    title: <dark_gray>Mes annonces
+  ah_price_warning:
+    body:
+      "0":
+        text: <white>{quantity}× {item_name}<reset> pour <gold>{price}<reset> (<gold>{unit_price}<reset> l'unité).
+      "1":
+        text: "La médiane est de <gold>{median}<reset> l'unité sur {median_sales} ventes : votre prix est à <yellow>{ratio}<reset>."
+    buttons:
+      confirm:
+        label: <yellow>Mettre en vente quand même
+    title: Vérifiez le prix
+  ah_search:
+    body:
+      "0":
+        text: Une partie du nom d'un objet, d'un matériau ou d'un vendeur.
+    buttons:
+      search:
+        label: <green>Rechercher
+    inputs:
+      query:
+        label: Recherche
+    title: Rechercher dans l'hôtel
+  ah_sell_auction:
+    body:
+      "1":
+        text: "<gray>Frais de mise en vente : {fee}. Taxe sur la vente : {tax}. Montants en {currency}."
+    buttons:
+      confirm:
+        label: <gold>Lancer l'enchère
+    inputs:
+      buyout:
+        label: Prix d'achat immédiat (facultatif, si autorisé)
+      duration:
+        label: Durée
+        options:
+          "3":
+            label: 1 jour
+          "4":
+            label: 2 jours
+      start:
+        label: Mise de départ
+    title: Mettre aux enchères {item_name}
+  ah_sell_fixed:
+    body:
+      "1":
+        text: "<gray>En vente pendant {sale_duration}. Frais de mise en vente : {fee}. Taxe sur la vente : {tax}."
+      "2":
+        text: <gray>Prix en {currency}, pour toute la pile.
+    buttons:
+      confirm:
+        label: <green>Mettre en vente
+    inputs:
+      price:
+        label: Prix
+  ah_sell_type:
+    body:
+      "0":
+        text: Comment voulez-vous vendre <white>{quantity}× {item_name}<reset> ?
+      "1":
+        text: |-
+          <gray>Prix fixe : le premier acheteur l'emporte.
+          <gray>Enchère : la meilleure offre gagne à la fin.
+    buttons:
+      auction:
+        label: <gold>Enchère
+  common:
+    back: <white>Retour
+    cancel: Annuler
+    close: <red>Fermer
+    fixed_price: <green>Prix fixe
+    median_price: "<gray>Prix médian : <gold>{median}<gray> l'unité, sur {median_sales} ventes en {median_days} jours."
+    next_page: <white>Page suivante
+    previous_page: <white>Page précédente
+    sell: Vendre {item_name}

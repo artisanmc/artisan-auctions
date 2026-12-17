@@ -47,3 +47,271 @@ auctions:
     bid_placed: "<green>Você deu um lance de <gold>{amount}<green> em {name}<green>."
     bid_placed_extended: "<green>Você deu um lance de <gold>{amount}<green> em {name}<green>; o leilão foi prorrogado."
     won: "<green>Você ganhou {quantity}× {name}<green> por <gold>{amount}<green>!"
+  ah_bid:
+    body:
+      "0":
+        text: "Vendedor: <white>{seller}"
+      "1":
+        text: "Lance mínimo: <gold>{min_bid_display}"
+      "2":
+        text: <gray>Seu lance fica retido até alguém cobrir.
+    buttons:
+      confirm:
+        label: <gold>Dar lance
+      min:
+        label: Dar o lance mínimo
+    inputs:
+      amount:
+        label: Seu lance
+    title: Dar lance em {name}
+  ah_claims:
+    all:
+      lore: <gray>O que não couber fica aqui
+      title: <green>Pegar tudo
+    grid:
+      lore: |-
+        
+        <gray>Guardado por: <white>{c.expires_at.until()}
+        <yellow>Clique para pegar
+      states:
+        "0":
+          lore: <yellow>Clique para receber
+    title: <dark_gray>Caixa de retirada
+  ah_confirm_buy:
+    body:
+      "0":
+        text: Comprar <white>{quantity}× {name}<reset> de <white>{seller}<reset> por <gold>{price}<reset>?
+    buttons:
+      confirm:
+        label: <green>Comprar
+    title: Confirmar a compra
+  ah_lot:
+    title: <dark_gray>Conteúdo do lote
+  ah_main:
+    claims:
+      lore: <gray>Itens comprados, não vendidos e devolvidos
+      states:
+        "0":
+          title: <gold>Caixa de retirada <gray>({summary[0].claims})
+      title: <yellow>Caixa de retirada <gray>({summary[0].claims})
+    clear_search:
+      states:
+        "0":
+          title: <red>Limpar a busca
+    grid:
+      lore: |-
+        
+        <gray>Preço: <gold>{l.price_display}
+        <gray>Vendedor: <white>{l.seller}
+        <gray>Termina em: <white>{l.ends_at.until()}
+        {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>cada (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+        <yellow>Clique para comprar
+      lore_bedrock: |-
+        
+        <gray>Preço: <gold>{l.price_display}
+        <gray>Vendedor: <white>{l.seller}
+        <gray>Termina em: <white>{l.ends_at.until()}
+        {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>cada (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+        <yellow>Toque para comprar
+      states:
+        "0":
+          lore: |-
+            
+            <gray>Preço: <gold>{l.price_display}
+            <gray>Termina em: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>cada (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            <aqua>Seu anúncio
+            <red>Clique direito para retirá-lo
+          lore_bedrock: |-
+            
+            <gray>Vendedor: <white>{l.seller}
+
+            <yellow>Toque para ver o conteúdo do lote
+        "1":
+          lore: |-
+            
+            <gray>Lance inicial: <gold>{l.start_price_display}
+            <gray>Lances: <white>{l.bid_count} <dark_gray>· <gray>maior: <gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>Próximo lance a partir de: <yellow>{l.min_bid_display}
+            <gray>Vendedor: <white>{l.seller}
+            <gray>Termina em: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>cada (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            {l.leading ? "<green>Você tem o maior lance" : "<yellow>Clique para dar um lance"}
+            {l.buy_now ? "<yellow>Shift + clique: comprar agora por " : ""}{l.buy_now ? l.buy_now_display : ""}
+          lore_bedrock: |-
+            
+            <gray>Comprar agora: <gold>{l.buy_now_display}
+            <gray>Vendedor: <white>{l.seller}
+            <gray>Termina em: <white>{l.ends_at.until()}
+
+            <yellow>Toque para comprar agora
+        "2":
+          lore: |-
+            
+            <gray>Preço: <gold>{l.price_display}
+            <gray>Termina em: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>cada (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            <aqua>Seu anúncio
+            <red>Toque para retirá-lo
+        "3":
+          lore: |-
+            
+            <gray>Lance inicial: <gold>{l.start_price_display}
+            <gray>Lances: <white>{l.bid_count} <dark_gray>· <gray>maior: <gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>Próximo lance a partir de: <yellow>{l.min_bid_display}
+            <gray>Vendedor: <white>{l.seller}
+            <gray>Termina em: <white>{l.ends_at.until()}
+            {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>cada (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
+
+            {l.leading ? "<green>Você tem o maior lance" : "<yellow>Toque para dar um lance"}
+            {l.buy_now ? "<gray>Comprar agora por " : ""}{l.buy_now ? l.buy_now_display : ""}{l.buy_now ? "<gray>: mude o modo de toque abaixo" : ""}
+    mine:
+      title: <yellow>Meus anúncios <gray>({summary[0].mine}/{summary[0].limit})
+    mode:
+      lore: <gray>Toque para mudar o que um toque em um anúncio faz
+      states:
+        "0":
+          title: "<yellow>Um toque: <white>ver o conteúdo do lote"
+        "1":
+          title: "<yellow>Um toque: <white>comprar um leilão agora"
+      title: "<yellow>Um toque: <white>comprar ou dar lance"
+    search:
+      lore: |-
+        <gray>Clique esquerdo: buscar por item ou vendedor
+        <gray>Clique direito: limpar a busca
+      lore_bedrock: "<gray>Toque: buscar por item ou vendedor"
+      states:
+        "0":
+          lore: |-
+            <gray>Clique esquerdo: nova busca
+            <gray>Clique direito: limpar a busca
+          lore_bedrock: "<gray>Toque: nova busca"
+          title: "<yellow>Busca: <white>{search}"
+      title: <yellow>Buscar
+    sell:
+      lore: <gray>Segure o item e clique
+      states:
+        "0":
+          title: <red>A casa não aceita novos anúncios
+      title: <green>Vender o item na sua mão
+    sort:
+      lore: |-
+        <gray>Clique esquerdo: próxima ordem
+        <gray>Clique direito: ordem anterior
+      lore_bedrock: "<gray>Toque: próxima ordem"
+      states:
+        "0":
+          title: "<yellow>Ordem: <white>mais baratos"
+        "1":
+          title: "<yellow>Ordem: <white>mais caros"
+        "2":
+          title: "<yellow>Ordem: <white>terminando em breve"
+      title: "<yellow>Ordem: <white>mais recentes"
+    tab_all:
+      states:
+        "0":
+          title: <green>Todos os anúncios
+        "1":
+          title: <white>Todos os anúncios
+    tab_auction:
+      states:
+        "0":
+          title: <green>Leilões
+        "1":
+          title: <white>Leilões
+    tab_sale:
+      states:
+        "1":
+          title: <white>Preço fixo
+    title: <dark_gray>Casa de leilões
+  ah_mine:
+    grid:
+      lore: |-
+        
+        <gray>{l.is_auction ? "Lance inicial" : "Preço"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+        {l.has_bids ? "<gray>Maior lance: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
+        <gray>Termina em: <white>{l.ends_at.until()}
+
+        <red>Clique para retirar
+    info:
+      lore: <gray>Itens não vendidos voltam para sua caixa de retirada
+      title: <yellow>{summary[0].mine}/{summary[0].limit} anúncios
+    title: <dark_gray>Meus anúncios
+  ah_price_warning:
+    body:
+      "0":
+        text: <white>{quantity}× {item_name}<reset> por <gold>{price}<reset> (<gold>{unit_price}<reset> cada).
+      "1":
+        text: "A mediana é <gold>{median}<reset> cada em {median_sales} vendas: seu preço é <yellow>{ratio}<reset>."
+    buttons:
+      confirm:
+        label: <yellow>Anunciar mesmo assim
+    title: Confira o preço
+  ah_search:
+    body:
+      "0":
+        text: Parte do nome de um item, um material ou um vendedor.
+    buttons:
+      search:
+        label: <green>Buscar
+    inputs:
+      query:
+        label: Buscar
+    title: Buscar na casa
+  ah_sell_auction:
+    body:
+      "1":
+        text: "<gray>Taxa de anúncio: {fee}. Imposto de venda: {tax}. Valores em {currency}."
+    buttons:
+      confirm:
+        label: <gold>Iniciar o leilão
+    inputs:
+      buyout:
+        label: Preço de compra imediata (opcional, se permitido)
+      duration:
+        label: Duração
+        options:
+          "3":
+            label: 1 dia
+          "4":
+            label: 2 dias
+      start:
+        label: Lance inicial
+    title: Leiloar {item_name}
+  ah_sell_fixed:
+    body:
+      "1":
+        text: "<gray>Anunciado por {sale_duration}. Taxa de anúncio: {fee}. Imposto de venda: {tax}."
+      "2":
+        text: <gray>Preço em {currency}, pela pilha inteira.
+    buttons:
+      confirm:
+        label: <green>Pôr à venda
+    inputs:
+      price:
+        label: Preço
+  ah_sell_type:
+    body:
+      "0":
+        text: Como você quer vender <white>{quantity}× {item_name}<reset>?
+      "1":
+        text: |-
+          <gray>Preço fixo: o primeiro comprador leva.
+          <gray>Leilão: o maior lance vence no final.
+    buttons:
+      auction:
+        label: <gold>Leilão
+  common:
+    back: <white>Voltar
+    cancel: Cancelar
+    close: <red>Fechar
+    fixed_price: <green>Preço fixo
+    median_price: "<gray>Preço mediano: <gold>{median}<gray> cada, em {median_sales} vendas em {median_days} dias."
+    next_page: <white>Próxima página
+    previous_page: <white>Página anterior
+    sell: Vender {item_name}

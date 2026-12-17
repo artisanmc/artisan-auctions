@@ -1,15 +1,15 @@
 schema: dialog/v1
-title: { en: "Check the price", fr: "Vérifiez le prix", es: "Revisa el precio", pt: "Confira o preço", de: "Prüfe den Preis", ru: "Проверьте цену", pl: "Sprawdź cenę" }
+title: "{i18n:auctions.ah_price_warning.title}"
 can_close_with_escape: true
 body:
-  - { type: text, text: { en: "<white>{quantity}× {item_name}<reset> for <gold>{price}<reset> (<gold>{unit_price}<reset> each).", fr: "<white>{quantity}× {item_name}<reset> pour <gold>{price}<reset> (<gold>{unit_price}<reset> l'unité).", es: "<white>{quantity}× {item_name}<reset> por <gold>{price}<reset> (<gold>{unit_price}<reset> la unidad).", pt: "<white>{quantity}× {item_name}<reset> por <gold>{price}<reset> (<gold>{unit_price}<reset> cada).", de: "<white>{quantity}× {item_name}<reset> für <gold>{price}<reset> (<gold>{unit_price}<reset> pro Stück).", ru: "<white>{quantity}× {item_name}<reset> за <gold>{price}<reset> (<gold>{unit_price}<reset> за шт.).", pl: "<white>{quantity}× {item_name}<reset> za <gold>{price}<reset> (<gold>{unit_price}<reset> za szt.)." } }
-  - { type: text, text: { en: "The median is <gold>{median}<reset> each over {median_sales} sales: your price is <yellow>{ratio}<reset>.", fr: "La médiane est de <gold>{median}<reset> l'unité sur {median_sales} ventes : votre prix est à <yellow>{ratio}<reset>.", es: "La mediana es <gold>{median}<reset> la unidad sobre {median_sales} ventas: tu precio es <yellow>{ratio}<reset>.", pt: "A mediana é <gold>{median}<reset> cada em {median_sales} vendas: seu preço é <yellow>{ratio}<reset>.", de: "Der Median liegt bei <gold>{median}<reset> pro Stück über {median_sales} Verkäufe: dein Preis ist <yellow>{ratio}<reset>.", ru: "Медиана — <gold>{median}<reset> за шт. по {median_sales} продажам: ваша цена <yellow>{ratio}<reset>.", pl: "Mediana to <gold>{median}<reset> za szt. z {median_sales} sprzedaży: twoja cena to <yellow>{ratio}<reset>." } }
+  - { type: text, text: "{i18n:auctions.ah_price_warning.body.0.text}" }
+  - { type: text, text: "{i18n:auctions.ah_price_warning.body.1.text}" }
 buttons:
   - id: confirm
-    label: { en: "<yellow>List it anyway", fr: "<yellow>Mettre en vente quand même", es: "<yellow>Publicarlo de todos modos", pt: "<yellow>Anunciar mesmo assim", de: "<yellow>Trotzdem anbieten", ru: "<yellow>Всё равно выставить", pl: "<yellow>Wystaw mimo to" }
+    label: "{i18n:auctions.ah_price_warning.buttons.confirm.label}"
     actions:
       - run_command: "auctions:sell_confirm"
       - open_menu: ah_main
   - id: cancel
-    label: { en: "Cancel", fr: "Annuler", es: "Cancelar", pt: "Cancelar", de: "Abbrechen", ru: "Отмена", pl: "Anuluj" }
+    label: "{i18n:auctions.common.cancel}"
     actions: [ close_dialog ]

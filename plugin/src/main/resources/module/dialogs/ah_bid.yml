@@ -1,23 +1,23 @@
 schema: dialog/v1
-title: { en: "Bid on {name}", fr: "Enchérir sur {name}", es: "Pujar por {name}", pt: "Dar lance em {name}", de: "Auf {name} bieten", ru: "Ставка на {name}", pl: "Licytuj {name}" }
+title: "{i18n:auctions.ah_bid.title}"
 can_close_with_escape: true
 body:
-  - { type: text, text: { en: "Seller: <white>{seller}", fr: "Vendeur : <white>{seller}", es: "Vendedor: <white>{seller}", pt: "Vendedor: <white>{seller}", de: "Verkäufer: <white>{seller}", ru: "Продавец: <white>{seller}", pl: "Sprzedawca: <white>{seller}" } }
-  - { type: text, text: { en: "Lowest bid: <gold>{min_bid_display}", fr: "Offre minimale : <gold>{min_bid_display}", es: "Puja mínima: <gold>{min_bid_display}", pt: "Lance mínimo: <gold>{min_bid_display}", de: "Mindestgebot: <gold>{min_bid_display}", ru: "Минимальная ставка: <gold>{min_bid_display}", pl: "Najniższa oferta: <gold>{min_bid_display}" } }
-  - { type: text, text: { en: "<gray>Your bid is held until someone outbids you.", fr: "<gray>Votre offre est retenue jusqu'à ce qu'on la dépasse.", es: "<gray>Tu puja queda retenida hasta que alguien la supere.", pt: "<gray>Seu lance fica retido até alguém cobrir.", de: "<gray>Dein Gebot wird gehalten, bis dich jemand überbietet.", ru: "<gray>Ваша ставка удерживается, пока её не перебьют.", pl: "<gray>Twoja oferta jest zablokowana, dopóki ktoś jej nie przebije." } }
+  - { type: text, text: "{i18n:auctions.ah_bid.body.0.text}" }
+  - { type: text, text: "{i18n:auctions.ah_bid.body.1.text}" }
+  - { type: text, text: "{i18n:auctions.ah_bid.body.2.text}" }
 inputs:
-  - { id: amount, type: text, label: { en: "Your bid", fr: "Votre offre", es: "Tu puja", pt: "Seu lance", de: "Dein Gebot", ru: "Ваша ставка", pl: "Twoja oferta" }, default: "", max_length: 16 }
+  - { id: amount, type: text, label: "{i18n:auctions.ah_bid.inputs.amount.label}", default: "", max_length: 16 }
 buttons:
   - id: confirm
-    label: { en: "<gold>Bid", fr: "<gold>Enchérir", es: "<gold>Pujar", pt: "<gold>Dar lance", de: "<gold>Bieten", ru: "<gold>Поставить", pl: "<gold>Licytuj" }
+    label: "{i18n:auctions.ah_bid.buttons.confirm.label}"
     actions:
       - run_command: "auctions:bid {id} {amount}"
       - open_previous_menu
   - id: min
-    label: { en: "Bid the minimum", fr: "Offre minimale", es: "Pujar el mínimo", pt: "Dar o lance mínimo", de: "Mindestgebot bieten", ru: "Поставить минимум", pl: "Licytuj minimum" }
+    label: "{i18n:auctions.ah_bid.buttons.min.label}"
     actions:
       - run_command: "auctions:bid {id} {min_bid}"
       - open_previous_menu
   - id: cancel
-    label: { en: "Cancel", fr: "Annuler", es: "Cancelar", pt: "Cancelar", de: "Abbrechen", ru: "Отмена", pl: "Anuluj" }
+    label: "{i18n:auctions.common.cancel}"
     actions: [ open_previous_menu ]

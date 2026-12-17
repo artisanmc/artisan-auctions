@@ -1,7 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value: { en: "<dark_gray>Auction House", fr: "<dark_gray>Hôtel des ventes", es: "<dark_gray>Casa de subastas", pt: "<dark_gray>Casa de leilões", de: "<dark_gray>Auktionshaus", ru: "<dark_gray>Аукционный дом", pl: "<dark_gray>Dom aukcyjny" }
+    value: "{i18n:auctions.ah_main.title}"
 size: 54
 inputs:
   - { name: tab, type: string, default: "all" }
@@ -33,10 +33,10 @@ elements:
       - if: [ { expression: "settings[0].both && tab == \"all\"" } ]
         material: NETHER_STAR
         enchanted: true
-        title: { en: "<green>All listings", fr: "<green>Toutes les annonces", es: "<green>Todos los anuncios", pt: "<green>Todos os anúncios", de: "<green>Alle Angebote", ru: "<green>Все лоты", pl: "<green>Wszystkie oferty" }
+        title: "{i18n:auctions.ah_main.tab_all.states.0.title}"
       - if: [ { expression: "settings[0].both" } ]
         material: NETHER_STAR
-        title: { en: "<white>All listings", fr: "<white>Toutes les annonces", es: "<white>Todos los anuncios", pt: "<white>Todos os anúncios", de: "<white>Alle Angebote", ru: "<white>Все лоты", pl: "<white>Wszystkie oferty" }
+        title: "{i18n:auctions.ah_main.tab_all.states.1.title}"
         click: { left: [ { set_arg: { arg: tab, value: "all" } } ] }
   - id: tab_sale
     positions: 3
@@ -46,10 +46,10 @@ elements:
       - if: [ { expression: "settings[0].both && tab == \"sale\"" } ]
         material: EMERALD
         enchanted: true
-        title: { en: "<green>Fixed price", fr: "<green>Prix fixe", es: "<green>Precio fijo", pt: "<green>Preço fixo", de: "<green>Festpreis", ru: "<green>Фикс. цена", pl: "<green>Stała cena" }
+        title: "{i18n:auctions.common.fixed_price}"
       - if: [ { expression: "settings[0].both" } ]
         material: EMERALD
-        title: { en: "<white>Fixed price", fr: "<white>Prix fixe", es: "<white>Precio fijo", pt: "<white>Preço fixo", de: "<white>Festpreis", ru: "<white>Фикс. цена", pl: "<white>Stała cena" }
+        title: "{i18n:auctions.ah_main.tab_sale.states.1.title}"
         click: { left: [ { set_arg: { arg: tab, value: "sale" } } ] }
   - id: tab_auction
     positions: 5
@@ -59,21 +59,19 @@ elements:
       - if: [ { expression: "settings[0].both && tab == \"auction\"" } ]
         material: GOLDEN_AXE
         enchanted: true
-        hide: [attributes]
-        title: { en: "<green>Auctions", fr: "<green>Enchères", es: "<green>Subastas", pt: "<green>Leilões", de: "<green>Auktionen", ru: "<green>Аукционы", pl: "<green>Aukcje" }
+        hide: [ attributes ]
+        title: "{i18n:auctions.ah_main.tab_auction.states.0.title}"
       - if: [ { expression: "settings[0].both" } ]
         material: GOLDEN_AXE
-        hide: [attributes]
-        title: { en: "<white>Auctions", fr: "<white>Enchères", es: "<white>Subastas", pt: "<white>Leilões", de: "<white>Auktionen", ru: "<white>Аукционы", pl: "<white>Aukcje" }
+        hide: [ attributes ]
+        title: "{i18n:auctions.ah_main.tab_auction.states.1.title}"
         click: { left: [ { set_arg: { arg: tab, value: "auction" } } ] }
 
   - id: search
     positions: 4
     material: NAME_TAG
-    title: { en: "<yellow>Search", fr: "<yellow>Rechercher", es: "<yellow>Buscar", pt: "<yellow>Buscar", de: "<yellow>Suchen", ru: "<yellow>Поиск", pl: "<yellow>Szukaj" }
-    lore:
-      - { en: "<gray>Left-click: search by item or seller", fr: "<gray>Clic gauche : chercher un objet ou un vendeur", es: "<gray>Clic izquierdo: buscar por objeto o vendedor", pt: "<gray>Clique esquerdo: buscar por item ou vendedor", de: "<gray>Linksklick: nach Gegenstand oder Verkäufer suchen", ru: "<gray>ЛКМ: искать по предмету или продавцу", pl: "<gray>LPM: szukaj po przedmiocie lub sprzedawcy" }
-      - { en: "<gray>Right-click: clear the search", fr: "<gray>Clic droit : effacer la recherche", es: "<gray>Clic derecho: borrar la búsqueda", pt: "<gray>Clique direito: limpar a busca", de: "<gray>Rechtsklick: Suche löschen", ru: "<gray>ПКМ: сбросить поиск", pl: "<gray>PPM: wyczyść wyszukiwanie" }
+    title: "{i18n:auctions.ah_main.search.title}"
+    lore: "{i18n:auctions.ah_main.search.lore}"
     click:
       left: [ { open_dialog: ah_search } ]
       right: [ { set_arg: { arg: search, value: "" } } ]
@@ -81,10 +79,8 @@ elements:
       - if: [ { expression: "search != \"\"" } ]
         material: NAME_TAG
         enchanted: true
-        title: { en: "<yellow>Search: <white>{search}", fr: "<yellow>Recherche : <white>{search}", es: "<yellow>Búsqueda: <white>{search}", pt: "<yellow>Busca: <white>{search}", de: "<yellow>Suche: <white>{search}", ru: "<yellow>Поиск: <white>{search}", pl: "<yellow>Wyszukiwanie: <white>{search}" }
-        lore:
-          - { en: "<gray>Left-click: new search", fr: "<gray>Clic gauche : nouvelle recherche", es: "<gray>Clic izquierdo: nueva búsqueda", pt: "<gray>Clique esquerdo: nova busca", de: "<gray>Linksklick: neue Suche", ru: "<gray>ЛКМ: новый поиск", pl: "<gray>LPM: nowe wyszukiwanie" }
-          - { en: "<gray>Right-click: clear the search", fr: "<gray>Clic droit : effacer la recherche", es: "<gray>Clic derecho: borrar la búsqueda", pt: "<gray>Clique direito: limpar a busca", de: "<gray>Rechtsklick: Suche löschen", ru: "<gray>ПКМ: сбросить поиск", pl: "<gray>PPM: wyczyść wyszukiwanie" }
+        title: "{i18n:auctions.ah_main.search.states.0.title}"
+        lore: "{i18n:auctions.ah_main.search.states.0.lore}"
         click:
           left: [ { open_dialog: ah_search } ]
           right: [ { set_arg: { arg: search, value: "" } } ]
@@ -92,38 +88,30 @@ elements:
   - id: sort
     positions: 8
     material: HOPPER
-    title: { en: "<yellow>Sort: <white>newest", fr: "<yellow>Tri : <white>plus récentes", es: "<yellow>Orden: <white>más recientes", pt: "<yellow>Ordem: <white>mais recentes", de: "<yellow>Sortierung: <white>neueste", ru: "<yellow>Сортировка: <white>новые", pl: "<yellow>Sortowanie: <white>najnowsze" }
-    lore:
-      - { en: "<gray>Left-click: next order", fr: "<gray>Clic gauche : ordre suivant", es: "<gray>Clic izquierdo: orden siguiente", pt: "<gray>Clique esquerdo: próxima ordem", de: "<gray>Linksklick: nächste Sortierung", ru: "<gray>ЛКМ: следующая сортировка", pl: "<gray>LPM: następne sortowanie" }
-      - { en: "<gray>Right-click: previous order", fr: "<gray>Clic droit : ordre précédent", es: "<gray>Clic derecho: orden anterior", pt: "<gray>Clique direito: ordem anterior", de: "<gray>Rechtsklick: vorherige Sortierung", ru: "<gray>ПКМ: предыдущая сортировка", pl: "<gray>PPM: poprzednie sortowanie" }
+    title: "{i18n:auctions.ah_main.sort.title}"
+    lore: "{i18n:auctions.ah_main.sort.lore}"
     click:
       left: [ { set_arg_cycle_next: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
       right: [ { set_arg_cycle_prev: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
     states:
       - if: [ { expression: "sort == \"price_asc\"" } ]
         material: HOPPER
-        title: { en: "<yellow>Sort: <white>cheapest", fr: "<yellow>Tri : <white>moins chères", es: "<yellow>Orden: <white>más baratos", pt: "<yellow>Ordem: <white>mais baratos", de: "<yellow>Sortierung: <white>günstigste", ru: "<yellow>Сортировка: <white>дешёвые", pl: "<yellow>Sortowanie: <white>najtańsze" }
-        lore:
-          - { en: "<gray>Left-click: next order", fr: "<gray>Clic gauche : ordre suivant", es: "<gray>Clic izquierdo: orden siguiente", pt: "<gray>Clique esquerdo: próxima ordem", de: "<gray>Linksklick: nächste Sortierung", ru: "<gray>ЛКМ: следующая сортировка", pl: "<gray>LPM: następne sortowanie" }
-          - { en: "<gray>Right-click: previous order", fr: "<gray>Clic droit : ordre précédent", es: "<gray>Clic derecho: orden anterior", pt: "<gray>Clique direito: ordem anterior", de: "<gray>Rechtsklick: vorherige Sortierung", ru: "<gray>ПКМ: предыдущая сортировка", pl: "<gray>PPM: poprzednie sortowanie" }
+        title: "{i18n:auctions.ah_main.sort.states.0.title}"
+        lore: "{i18n:auctions.ah_main.sort.lore}"
         click:
           left: [ { set_arg_cycle_next: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
           right: [ { set_arg_cycle_prev: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
       - if: [ { expression: "sort == \"price_desc\"" } ]
         material: HOPPER
-        title: { en: "<yellow>Sort: <white>most expensive", fr: "<yellow>Tri : <white>plus chères", es: "<yellow>Orden: <white>más caros", pt: "<yellow>Ordem: <white>mais caros", de: "<yellow>Sortierung: <white>teuerste", ru: "<yellow>Сортировка: <white>дорогие", pl: "<yellow>Sortowanie: <white>najdroższe" }
-        lore:
-          - { en: "<gray>Left-click: next order", fr: "<gray>Clic gauche : ordre suivant", es: "<gray>Clic izquierdo: orden siguiente", pt: "<gray>Clique esquerdo: próxima ordem", de: "<gray>Linksklick: nächste Sortierung", ru: "<gray>ЛКМ: следующая сортировка", pl: "<gray>LPM: następne sortowanie" }
-          - { en: "<gray>Right-click: previous order", fr: "<gray>Clic droit : ordre précédent", es: "<gray>Clic derecho: orden anterior", pt: "<gray>Clique direito: ordem anterior", de: "<gray>Rechtsklick: vorherige Sortierung", ru: "<gray>ПКМ: предыдущая сортировка", pl: "<gray>PPM: poprzednie sortowanie" }
+        title: "{i18n:auctions.ah_main.sort.states.1.title}"
+        lore: "{i18n:auctions.ah_main.sort.lore}"
         click:
           left: [ { set_arg_cycle_next: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
           right: [ { set_arg_cycle_prev: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
       - if: [ { expression: "sort == \"ending\"" } ]
         material: HOPPER
-        title: { en: "<yellow>Sort: <white>ending soon", fr: "<yellow>Tri : <white>bientôt finies", es: "<yellow>Orden: <white>terminan pronto", pt: "<yellow>Ordem: <white>terminando em breve", de: "<yellow>Sortierung: <white>bald endend", ru: "<yellow>Сортировка: <white>скоро закончатся", pl: "<yellow>Sortowanie: <white>wkrótce kończące się" }
-        lore:
-          - { en: "<gray>Left-click: next order", fr: "<gray>Clic gauche : ordre suivant", es: "<gray>Clic izquierdo: orden siguiente", pt: "<gray>Clique esquerdo: próxima ordem", de: "<gray>Linksklick: nächste Sortierung", ru: "<gray>ЛКМ: следующая сортировка", pl: "<gray>LPM: następne sortowanie" }
-          - { en: "<gray>Right-click: previous order", fr: "<gray>Clic droit : ordre précédent", es: "<gray>Clic derecho: orden anterior", pt: "<gray>Clique direito: ordem anterior", de: "<gray>Rechtsklick: vorherige Sortierung", ru: "<gray>ПКМ: предыдущая сортировка", pl: "<gray>PPM: poprzednie sortowanie" }
+        title: "{i18n:auctions.ah_main.sort.states.2.title}"
+        lore: "{i18n:auctions.ah_main.sort.lore}"
         click:
           left: [ { set_arg_cycle_next: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
           right: [ { set_arg_cycle_prev: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
@@ -133,14 +121,7 @@ elements:
     positions: "10-16,19-25,28-34,37-43"
     iterates: { source: listings, alias: l }
     item: "{l.icon}"
-    lore:
-      - ""
-      - { en: "<gray>Price: <gold>{l.price_display}", fr: "<gray>Prix : <gold>{l.price_display}", es: "<gray>Precio: <gold>{l.price_display}", pt: "<gray>Preço: <gold>{l.price_display}", de: "<gray>Preis: <gold>{l.price_display}", ru: "<gray>Цена: <gold>{l.price_display}", pl: "<gray>Cena: <gold>{l.price_display}" }
-      - { en: "<gray>Seller: <white>{l.seller}", fr: "<gray>Vendeur : <white>{l.seller}", es: "<gray>Vendedor: <white>{l.seller}", pt: "<gray>Vendedor: <white>{l.seller}", de: "<gray>Verkäufer: <white>{l.seller}", ru: "<gray>Продавец: <white>{l.seller}", pl: "<gray>Sprzedawca: <white>{l.seller}" }
-      - { en: "<gray>Ends in: <white>{l.ends_at.until()}", fr: "<gray>Fin dans : <white>{l.ends_at.until()}", es: "<gray>Termina en: <white>{l.ends_at.until()}", pt: "<gray>Termina em: <white>{l.ends_at.until()}", de: "<gray>Endet in: <white>{l.ends_at.until()}", ru: "<gray>Закончится через: <white>{l.ends_at.until()}", pl: "<gray>Kończy się za: <white>{l.ends_at.until()}" }
-      - { en: "{l.has_median ? \"<gray>Median: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>each (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", fr: "{l.has_median ? \"<gray>Médiane : <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>l'unité (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", es: "{l.has_median ? \"<gray>Mediana: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>la unidad (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", pt: "{l.has_median ? \"<gray>Mediana: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>cada (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", de: "{l.has_median ? \"<gray>Median: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>pro Stück (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", ru: "{l.has_median ? \"<gray>Медиана: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>за шт. (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", pl: "{l.has_median ? \"<gray>Mediana: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>za szt. (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}" }
-      - ""
-      - { en: "<yellow>Click to buy", fr: "<yellow>Cliquer pour acheter", es: "<yellow>Haz clic para comprar", pt: "<yellow>Clique para comprar", de: "<yellow>Klicken zum Kaufen", ru: "<yellow>Нажмите, чтобы купить", pl: "<yellow>Kliknij, aby kupić" }
+    lore: "{i18n:auctions.ah_main.grid.lore}"
     click:
       left:
         - open_dialog: { dialog_id: ah_confirm_buy, context: { id: "{l.id}", name: "{l.name}", price: "{l.price_display}", seller: "{l.seller}", quantity: "{l.quantity}" } }
@@ -149,14 +130,7 @@ elements:
     states:
       - if: [ { expression: "l.own" } ]
         item: "{l.icon}"
-        lore:
-          - ""
-          - { en: "<gray>Price: <gold>{l.price_display}", fr: "<gray>Prix : <gold>{l.price_display}", es: "<gray>Precio: <gold>{l.price_display}", pt: "<gray>Preço: <gold>{l.price_display}", de: "<gray>Preis: <gold>{l.price_display}", ru: "<gray>Цена: <gold>{l.price_display}", pl: "<gray>Cena: <gold>{l.price_display}" }
-          - { en: "<gray>Ends in: <white>{l.ends_at.until()}", fr: "<gray>Fin dans : <white>{l.ends_at.until()}", es: "<gray>Termina en: <white>{l.ends_at.until()}", pt: "<gray>Termina em: <white>{l.ends_at.until()}", de: "<gray>Endet in: <white>{l.ends_at.until()}", ru: "<gray>Закончится через: <white>{l.ends_at.until()}", pl: "<gray>Kończy się za: <white>{l.ends_at.until()}" }
-          - { en: "{l.has_median ? \"<gray>Median: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>each (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", fr: "{l.has_median ? \"<gray>Médiane : <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>l'unité (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", es: "{l.has_median ? \"<gray>Mediana: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>la unidad (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", pt: "{l.has_median ? \"<gray>Mediana: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>cada (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", de: "{l.has_median ? \"<gray>Median: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>pro Stück (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", ru: "{l.has_median ? \"<gray>Медиана: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>за шт. (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", pl: "{l.has_median ? \"<gray>Mediana: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>za szt. (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}" }
-          - ""
-          - { en: "<aqua>Your listing", fr: "<aqua>Votre annonce", es: "<aqua>Tu anuncio", pt: "<aqua>Seu anúncio", de: "<aqua>Dein Angebot", ru: "<aqua>Ваш лот", pl: "<aqua>Twoja oferta" }
-          - { en: "<red>Right-click to withdraw it", fr: "<red>Clic droit pour la retirer", es: "<red>Clic derecho para retirarlo", pt: "<red>Clique direito para retirá-lo", de: "<red>Rechtsklick zum Zurückziehen", ru: "<red>ПКМ, чтобы снять", pl: "<red>PPM, aby ją wycofać" }
+        lore: "{i18n:auctions.ah_main.grid.states.0.lore}"
         click:
           right:
             - run_command: "auctions:cancel {l.id}"
@@ -164,17 +138,7 @@ elements:
             - open_menu: { menu_id: ah_lot, context: { id: "{l.id}" } }
       - if: [ { expression: "l.is_auction" } ]
         item: "{l.icon}"
-        lore:
-          - ""
-          - { en: "<gray>Opening bid: <gold>{l.start_price_display}", fr: "<gray>Mise de départ : <gold>{l.start_price_display}", es: "<gray>Puja inicial: <gold>{l.start_price_display}", pt: "<gray>Lance inicial: <gold>{l.start_price_display}", de: "<gray>Startgebot: <gold>{l.start_price_display}", ru: "<gray>Стартовая ставка: <gold>{l.start_price_display}", pl: "<gray>Cena wywoławcza: <gold>{l.start_price_display}" }
-          - { en: "<gray>Bids: <white>{l.bid_count} <dark_gray>· <gray>best: <gold>{l.has_bids ? l.current_bid_display : \"-\"}", fr: "<gray>Offres : <white>{l.bid_count} <dark_gray>· <gray>meilleure : <gold>{l.has_bids ? l.current_bid_display : \"-\"}", es: "<gray>Pujas: <white>{l.bid_count} <dark_gray>· <gray>mejor: <gold>{l.has_bids ? l.current_bid_display : \"-\"}", pt: "<gray>Lances: <white>{l.bid_count} <dark_gray>· <gray>maior: <gold>{l.has_bids ? l.current_bid_display : \"-\"}", de: "<gray>Gebote: <white>{l.bid_count} <dark_gray>· <gray>höchstes: <gold>{l.has_bids ? l.current_bid_display : \"-\"}", ru: "<gray>Ставки: <white>{l.bid_count} <dark_gray>· <gray>лучшая: <gold>{l.has_bids ? l.current_bid_display : \"-\"}", pl: "<gray>Oferty: <white>{l.bid_count} <dark_gray>· <gray>najwyższa: <gold>{l.has_bids ? l.current_bid_display : \"-\"}" }
-          - { en: "<gray>Next bid from: <yellow>{l.min_bid_display}", fr: "<gray>Prochaine offre dès : <yellow>{l.min_bid_display}", es: "<gray>Próxima puja desde: <yellow>{l.min_bid_display}", pt: "<gray>Próximo lance a partir de: <yellow>{l.min_bid_display}", de: "<gray>Nächstes Gebot ab: <yellow>{l.min_bid_display}", ru: "<gray>Следующая ставка от: <yellow>{l.min_bid_display}", pl: "<gray>Następna oferta od: <yellow>{l.min_bid_display}" }
-          - { en: "<gray>Seller: <white>{l.seller}", fr: "<gray>Vendeur : <white>{l.seller}", es: "<gray>Vendedor: <white>{l.seller}", pt: "<gray>Vendedor: <white>{l.seller}", de: "<gray>Verkäufer: <white>{l.seller}", ru: "<gray>Продавец: <white>{l.seller}", pl: "<gray>Sprzedawca: <white>{l.seller}" }
-          - { en: "<gray>Ends in: <white>{l.ends_at.until()}", fr: "<gray>Fin dans : <white>{l.ends_at.until()}", es: "<gray>Termina en: <white>{l.ends_at.until()}", pt: "<gray>Termina em: <white>{l.ends_at.until()}", de: "<gray>Endet in: <white>{l.ends_at.until()}", ru: "<gray>Закончится через: <white>{l.ends_at.until()}", pl: "<gray>Kończy się za: <white>{l.ends_at.until()}" }
-          - { en: "{l.has_median ? \"<gray>Median: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>each (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", fr: "{l.has_median ? \"<gray>Médiane : <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>l'unité (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", es: "{l.has_median ? \"<gray>Mediana: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>la unidad (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", pt: "{l.has_median ? \"<gray>Mediana: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>cada (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", de: "{l.has_median ? \"<gray>Median: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>pro Stück (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", ru: "{l.has_median ? \"<gray>Медиана: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>за шт. (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}", pl: "{l.has_median ? \"<gray>Mediana: <white>\" : \"\"}{l.has_median ? l.median_display : \"\"}{l.has_median ? \" <gray>za szt. (\" : \"\"}{l.has_median ? l.median_ratio_display : \"\"}{l.has_median ? \"<gray>)\" : \"\"}" }
-          - ""
-          - { en: "{l.leading ? \"<green>You hold the best bid\" : \"<yellow>Click to bid\"}", fr: "{l.leading ? \"<green>Vous avez la meilleure offre\" : \"<yellow>Cliquer pour enchérir\"}", es: "{l.leading ? \"<green>Tienes la mejor puja\" : \"<yellow>Haz clic para pujar\"}", pt: "{l.leading ? \"<green>Você tem o maior lance\" : \"<yellow>Clique para dar um lance\"}", de: "{l.leading ? \"<green>Du hast das höchste Gebot\" : \"<yellow>Klicken zum Bieten\"}", ru: "{l.leading ? \"<green>У вас лучшая ставка\" : \"<yellow>Нажмите, чтобы сделать ставку\"}", pl: "{l.leading ? \"<green>Masz najwyższą ofertę\" : \"<yellow>Kliknij, aby licytować\"}" }
-          - { en: "{l.buy_now ? \"<yellow>Shift-click: buy now for \" : \"\"}{l.buy_now ? l.buy_now_display : \"\"}", fr: "{l.buy_now ? \"<yellow>Maj-clic : achat immédiat à \" : \"\"}{l.buy_now ? l.buy_now_display : \"\"}", es: "{l.buy_now ? \"<yellow>Mayús + clic: comprar ya por \" : \"\"}{l.buy_now ? l.buy_now_display : \"\"}", pt: "{l.buy_now ? \"<yellow>Shift + clique: comprar agora por \" : \"\"}{l.buy_now ? l.buy_now_display : \"\"}", de: "{l.buy_now ? \"<yellow>Shift-Klick: sofort kaufen für \" : \"\"}{l.buy_now ? l.buy_now_display : \"\"}", ru: "{l.buy_now ? \"<yellow>Shift + клик: купить сразу за \" : \"\"}{l.buy_now ? l.buy_now_display : \"\"}", pl: "{l.buy_now ? \"<yellow>Shift + klik: kup teraz za \" : \"\"}{l.buy_now ? l.buy_now_display : \"\"}" }
+        lore: "{i18n:auctions.ah_main.grid.states.1.lore}"
         click:
           left:
             - open_dialog: { dialog_id: ah_bid, context: { id: "{l.id}", name: "{l.name}", min_bid: "{l.min_bid}", min_bid_display: "{l.min_bid_display}", seller: "{l.seller}" } }
@@ -193,17 +157,17 @@ elements:
     states:
       - if: [ { expression: "has_previous_menu" } ]
         material: ARROW
-        title: { en: "<white>Back", fr: "<white>Retour", es: "<white>Volver", pt: "<white>Voltar", de: "<white>Zurück", ru: "<white>Назад", pl: "<white>Wróć" }
+        title: "{i18n:auctions.common.back}"
         click: { left: [ open_previous_menu ] }
   - id: mine
     positions: 46
     material: CHEST
-    title: { en: "<yellow>My listings <gray>({summary[0].mine}/{summary[0].limit})", fr: "<yellow>Mes annonces <gray>({summary[0].mine}/{summary[0].limit})", es: "<yellow>Mis anuncios <gray>({summary[0].mine}/{summary[0].limit})", pt: "<yellow>Meus anúncios <gray>({summary[0].mine}/{summary[0].limit})", de: "<yellow>Meine Angebote <gray>({summary[0].mine}/{summary[0].limit})", ru: "<yellow>Мои лоты <gray>({summary[0].mine}/{summary[0].limit})", pl: "<yellow>Moje oferty <gray>({summary[0].mine}/{summary[0].limit})" }
+    title: "{i18n:auctions.ah_main.mine.title}"
     click: { left: [ { open_menu: ah_mine } ] }
   - id: prev
     positions: 48
     material: ARROW
-    title: { en: "<white>Previous page", fr: "<white>Page précédente", es: "<white>Página anterior", pt: "<white>Página anterior", de: "<white>Vorherige Seite", ru: "<white>Предыдущая страница", pl: "<white>Poprzednia strona" }
+    title: "{i18n:auctions.common.previous_page}"
     click: { left: [ { pagination_prev: grid } ] }
     states:
       - if: [ { pagination_at_first: grid } ]
@@ -212,18 +176,17 @@ elements:
   - id: sell
     positions: 49
     material: GOLD_INGOT
-    title: { en: "<green>Sell the item in your hand", fr: "<green>Vendre l'objet en main", es: "<green>Vender el objeto que tienes en la mano", pt: "<green>Vender o item na sua mão", de: "<green>Den Gegenstand in deiner Hand verkaufen", ru: "<green>Продать предмет в руке", pl: "<green>Sprzedaj przedmiot z ręki" }
-    lore:
-      - { en: "<gray>Hold the item, then click", fr: "<gray>Tenez l'objet, puis cliquez", es: "<gray>Sujeta el objeto y haz clic", pt: "<gray>Segure o item e clique", de: "<gray>Halte den Gegenstand, dann klicke", ru: "<gray>Возьмите предмет в руку и нажмите", pl: "<gray>Trzymaj przedmiot, potem kliknij" }
+    title: "{i18n:auctions.ah_main.sell.title}"
+    lore: "{i18n:auctions.ah_main.sell.lore}"
     click: { left: [ { run_command: "auctions:sell_start" } ] }
     states:
       - if: [ { expression: "settings[0].read_only" } ]
         material: BARRIER
-        title: { en: "<red>The house takes no new listings", fr: "<red>L'hôtel n'accepte plus d'annonces", es: "<red>La casa no acepta nuevos anuncios", pt: "<red>A casa não aceita novos anúncios", de: "<red>Das Haus nimmt keine neuen Angebote an", ru: "<red>Дом не принимает новые лоты", pl: "<red>Dom nie przyjmuje nowych ofert" }
+        title: "{i18n:auctions.ah_main.sell.states.0.title}"
   - id: next
     positions: 50
     material: ARROW
-    title: { en: "<white>Next page", fr: "<white>Page suivante", es: "<white>Página siguiente", pt: "<white>Próxima página", de: "<white>Nächste Seite", ru: "<white>Следующая страница", pl: "<white>Następna strona" }
+    title: "{i18n:auctions.common.next_page}"
     click: { left: [ { pagination_next: grid } ] }
     states:
       - if: [ { pagination_at_last: grid } ]
@@ -232,20 +195,18 @@ elements:
   - id: claims
     positions: 52
     material: ENDER_CHEST
-    title: { en: "<yellow>Claims box <gray>({summary[0].claims})", fr: "<yellow>Récupération <gray>({summary[0].claims})", es: "<yellow>Buzón de recogida <gray>({summary[0].claims})", pt: "<yellow>Caixa de retirada <gray>({summary[0].claims})", de: "<yellow>Abholfach <gray>({summary[0].claims})", ru: "<yellow>Ящик получения <gray>({summary[0].claims})", pl: "<yellow>Skrzynka odbioru <gray>({summary[0].claims})" }
-    lore:
-      - { en: "<gray>Bought, unsold and returned items", fr: "<gray>Achats, invendus et objets rendus", es: "<gray>Objetos comprados, no vendidos y devueltos", pt: "<gray>Itens comprados, não vendidos e devolvidos", de: "<gray>Gekaufte, unverkaufte und zurückgegebene Gegenstände", ru: "<gray>Купленные, непроданные и возвращённые предметы", pl: "<gray>Kupione, niesprzedane i zwrócone przedmioty" }
+    title: "{i18n:auctions.ah_main.claims.title}"
+    lore: "{i18n:auctions.ah_main.claims.lore}"
     click: { left: [ { open_menu: ah_claims } ] }
     states:
       - if: [ { expression: "summary[0].claims > 0" } ]
         material: ENDER_CHEST
         enchanted: true
-        title: { en: "<gold>Claims box <gray>({summary[0].claims})", fr: "<gold>Récupération <gray>({summary[0].claims})", es: "<gold>Buzón de recogida <gray>({summary[0].claims})", pt: "<gold>Caixa de retirada <gray>({summary[0].claims})", de: "<gold>Abholfach <gray>({summary[0].claims})", ru: "<gold>Ящик получения <gray>({summary[0].claims})", pl: "<gold>Skrzynka odbioru <gray>({summary[0].claims})" }
-        lore:
-          - { en: "<gray>Bought, unsold and returned items", fr: "<gray>Achats, invendus et objets rendus", es: "<gray>Objetos comprados, no vendidos y devueltos", pt: "<gray>Itens comprados, não vendidos e devolvidos", de: "<gray>Gekaufte, unverkaufte und zurückgegebene Gegenstände", ru: "<gray>Купленные, непроданные и возвращённые предметы", pl: "<gray>Kupione, niesprzedane i zwrócone przedmioty" }
+        title: "{i18n:auctions.ah_main.claims.states.0.title}"
+        lore: "{i18n:auctions.ah_main.claims.lore}"
         click: { left: [ { open_menu: ah_claims } ] }
   - id: close
     positions: 53
     material: BARRIER
-    title: { en: "<red>Close", fr: "<red>Fermer", es: "<red>Cerrar", pt: "<red>Fechar", de: "<red>Schließen", ru: "<red>Закрыть", pl: "<red>Zamknij" }
+    title: "{i18n:auctions.common.close}"
     click: { left: [ close_menu ] }
