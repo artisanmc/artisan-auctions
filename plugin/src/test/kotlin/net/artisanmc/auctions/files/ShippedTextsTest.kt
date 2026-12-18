@@ -5,7 +5,7 @@ import kotlin.test.*
 
 /** The texts of the menus and dialogs the add-on ships, kept in its lang files under `auctions.`. */
 class ShippedTextsTest {
-    private val languages = listOf("en", "fr", "es", "pt", "de", "ru", "pl")
+    private val languages = listOf("en", "fr", "es", "pt", "de", "ru", "pl", "zh")
     private val key = Regex("""\{i18n:([^}"]+)}""")
 
     private val shippedKeys: Set<String> by lazy {

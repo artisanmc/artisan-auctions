@@ -1,0 +1,317 @@
+auctions:
+  messages:
+    bad_command: "<red>此按钮配置有误。"
+    no_permission: "<red>你无权这样做。"
+    error: "<red>出了点问题；没有扣除任何东西。请重试。"
+    vetoed: "<red>此操作被拒绝。"
+    read_only: "<red>拍卖行目前不接受新的挂单。"
+    no_item: "<red>请手持你要出售的物品。"
+    forbidden_item: "<red>此物品不能在这里出售。"
+    item_changed: "<red>你手中的物品变了。请重新开始。"
+    limit_reached: "<red>你已有 {limit} 个进行中的挂单。"
+    bad_amount: "<red>“{input}”不是有效的金额（最多两位小数）。"
+    bad_duration: "<red>不提供此时长。"
+    sales_disabled: "<red>一口价出售已禁用。"
+    auctions_disabled: "<red>拍卖已禁用。"
+    unknown_currency: "<red>货币“{currency}”不能在这里使用。"
+    price_required: "<red>请输入价格。"
+    price_out_of_bounds: "<red>价格必须在 {min} 到 {max} 之间。"
+    buyout_disabled: "<red>一口价已禁用。"
+    buyout_too_low: "<red>一口价必须高于起拍价。"
+    cannot_pay_fee: "<red>你付不起 {fee} 的上架费。"
+    listed: "<green>{quantity}× {name}<green> 已以 <gold>{price}<green> 上架出售。"
+    gone: "<red>此挂单已不可用。"
+    not_for_sale: "<red>此挂单不能直接购买。"
+    own_listing: "<red>这是你自己的挂单。"
+    busy: "<gray>正在处理中……"
+    insufficient_funds: "<red>你需要 <gold>{price}<red>。"
+    bought: "<green>你以 <gold>{price}<green> 购买了 {quantity}× {name}<green>。"
+    sold: "<green>{buyer} 购买了你的 {quantity}× {name}<green>。你获得 <gold>{net}<green>。"
+    not_yours: "<red>这不是你的挂单。"
+    has_bids: "<red>此拍卖已有出价，无法撤回。"
+    cancelled: "<yellow>{quantity}× {name}<yellow> 已撤回；它在你的领取箱中等你。"
+    cancelled_by_admin: "<yellow>管理员撤回了你的 {quantity}× {name}<yellow>；它在你的领取箱中等你。"
+    expired: "<yellow>你的 {quantity}× {name}<yellow> 没有卖出；它在你的领取箱中等你。"
+    bid_received: "<green>{bidder} 对你的 {name}<green> 出价 <gold>{amount}<green>。"
+    outbid: "<yellow>你对 {name}<yellow> 的出价被超过了；<gold>{amount}<yellow> 已退还给你。"
+    claimed: "<green>你从领取箱中收到了 {count} 件物品。"
+    claimed_partly: "<yellow>你收到了 {count} 件物品；{left} 件仍留在领取箱中（背包已满）。"
+    inventory_full: "<red>你的背包已满。"
+    nothing_to_claim: "<gray>没有可领取的东西。"
+    claims_paid: "<green>拍卖行的 {count} 笔款项已存入你的账户。"
+    claims_waiting: "<yellow>你的拍卖行领取箱中有 {count} 件物品等待领取：<white>/ah claim"
+    not_an_auction: "<red>此挂单不是拍卖。"
+    already_leading: "<gray>你已是最高出价者。"
+    bid_too_low: "<red>最低出价为 <gold>{min}<red>。"
+    outbid_meanwhile: "<red>有人抢先出价了；你的钱已退回领取箱。"
+    bid_placed: "<green>你对 {name}<green> 出价 <gold>{amount}<green>。"
+    bid_placed_extended: "<green>你对 {name}<green> 出价 <gold>{amount}<green>；拍卖已延长。"
+    won: "<green>你以 <gold>{amount}<green> 赢得了 {quantity}× {name}<green>！"
+  ah_bid:
+    body:
+      "0":
+        text: "卖家：<white>{seller}"
+      "1":
+        text: "最低出价：<gold>{min_bid_display}"
+      "2":
+        text: <gray>你的出价会被冻结，直到有人出价超过你。
+    buttons:
+      confirm:
+        label: <gold>出价
+      min:
+        label: 按最低价出价
+    inputs:
+      amount:
+        label: 你的出价
+    title: 对 {name} 出价
+  ah_claims:
+    all:
+      lore: <gray>放不下的会留在这里
+      title: <green>全部领取
+    grid:
+      lore: |-
+
+        <gray>保留时间：<white>{c.expires_at.until()}
+        <yellow>点击领取
+      states:
+        "0":
+          lore: <yellow>点击收取
+    title: <dark_gray>领取箱
+  ah_confirm_buy:
+    body:
+      "0":
+        text: 以 <gold>{price}<reset> 从 <white>{seller}<reset> 处购买 <white>{quantity}× {name}<reset>？
+    buttons:
+      confirm:
+        label: <green>购买
+    title: 确认购买
+  ah_lot:
+    title: <dark_gray>拍品内容
+  ah_main:
+    claims:
+      lore: <gray>已购买、未售出和退回的物品
+      states:
+        "0":
+          title: <gold>领取箱 <gray>（{summary[0].claims}）
+      title: <yellow>领取箱 <gray>（{summary[0].claims}）
+    clear_search:
+      states:
+        "0":
+          title: <red>清除搜索
+    grid:
+      lore: |-
+
+        <gray>价格：<gold>{l.price_display}
+        <gray>卖家：<white>{l.seller}
+        <gray>剩余时间：<white>{l.ends_at.until()}
+        {l.has_median ? "<gray>中位价：<white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>每件（" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>）" : ""}
+
+        <yellow>点击购买
+      lore_bedrock: |-
+
+        <gray>价格：<gold>{l.price_display}
+        <gray>卖家：<white>{l.seller}
+        <gray>剩余时间：<white>{l.ends_at.until()}
+        {l.has_median ? "<gray>中位价：<white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>每件（" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>）" : ""}
+
+        <yellow>轻触购买
+      states:
+        "0":
+          lore: |-
+
+            <gray>价格：<gold>{l.price_display}
+            <gray>剩余时间：<white>{l.ends_at.until()}
+            {l.has_median ? "<gray>中位价：<white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>每件（" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>）" : ""}
+
+            <aqua>你的挂单
+            <red>右键撤回
+          lore_bedrock: |-
+
+            <gray>卖家：<white>{l.seller}
+
+            <yellow>轻触查看拍品内容
+        "1":
+          lore: |-
+
+            <gray>起拍价：<gold>{l.start_price_display}
+            <gray>出价次数：<white>{l.bid_count} <dark_gray>· <gray>最高：<gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>下次出价至少：<yellow>{l.min_bid_display}
+            <gray>卖家：<white>{l.seller}
+            <gray>剩余时间：<white>{l.ends_at.until()}
+            {l.has_median ? "<gray>中位价：<white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>每件（" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>）" : ""}
+
+            {l.leading ? "<green>你是最高出价者" : "<yellow>点击出价"}
+            {l.buy_now ? "<yellow>Shift+点击：一口价购买 " : ""}{l.buy_now ? l.buy_now_display : ""}
+          lore_bedrock: |-
+
+            <gray>一口价：<gold>{l.buy_now_display}
+            <gray>卖家：<white>{l.seller}
+            <gray>剩余时间：<white>{l.ends_at.until()}
+
+            <yellow>轻触以一口价购买
+        "2":
+          lore: |-
+
+            <gray>价格：<gold>{l.price_display}
+            <gray>剩余时间：<white>{l.ends_at.until()}
+            {l.has_median ? "<gray>中位价：<white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>每件（" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>）" : ""}
+
+            <aqua>你的挂单
+            <red>轻触撤回
+        "3":
+          lore: |-
+
+            <gray>起拍价：<gold>{l.start_price_display}
+            <gray>出价次数：<white>{l.bid_count} <dark_gray>· <gray>最高：<gold>{l.has_bids ? l.current_bid_display : "-"}
+            <gray>下次出价至少：<yellow>{l.min_bid_display}
+            <gray>卖家：<white>{l.seller}
+            <gray>剩余时间：<white>{l.ends_at.until()}
+            {l.has_median ? "<gray>中位价：<white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>每件（" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>）" : ""}
+
+            {l.leading ? "<green>你是最高出价者" : "<yellow>轻触出价"}
+            {l.buy_now ? "<gray>一口价 " : ""}{l.buy_now ? l.buy_now_display : ""}{l.buy_now ? "<gray>：请在下方更改轻触模式" : ""}
+    mine:
+      title: <yellow>我的挂单 <gray>（{summary[0].mine}/{summary[0].limit}）
+    mode:
+      lore: <gray>轻触以更改轻触挂单时的操作
+      states:
+        "0":
+          title: "<yellow>轻触：<white>查看拍品内容"
+        "1":
+          title: "<yellow>轻触：<white>一口价购买拍卖"
+      title: "<yellow>轻触：<white>购买或出价"
+    search:
+      lore: |-
+        <gray>左键：按物品或卖家搜索
+        <gray>右键：清除搜索
+      lore_bedrock: "<gray>轻触：按物品或卖家搜索"
+      states:
+        "0":
+          lore: |-
+            <gray>左键：新的搜索
+            <gray>右键：清除搜索
+          lore_bedrock: "<gray>轻触：新的搜索"
+          title: "<yellow>搜索：<white>{search}"
+      title: <yellow>搜索
+    sell:
+      lore: <gray>手持物品，然后点击
+      states:
+        "0":
+          title: <red>拍卖行不接受新的挂单
+      title: <green>出售手中的物品
+    sort:
+      lore: |-
+        <gray>左键：下一个排序
+        <gray>右键：上一个排序
+      lore_bedrock: "<gray>轻触：下一个排序"
+      states:
+        "0":
+          title: "<yellow>排序：<white>最便宜"
+        "1":
+          title: "<yellow>排序：<white>最贵"
+        "2":
+          title: "<yellow>排序：<white>即将结束"
+      title: "<yellow>排序：<white>最新"
+    tab_all:
+      states:
+        "0":
+          title: <green>全部挂单
+        "1":
+          title: <white>全部挂单
+    tab_auction:
+      states:
+        "0":
+          title: <green>拍卖
+        "1":
+          title: <white>拍卖
+    tab_sale:
+      states:
+        "1":
+          title: <white>一口价
+    title: <dark_gray>拍卖行
+  ah_mine:
+    grid:
+      lore: |-
+
+        <gray>{l.is_auction ? "起拍价" : "价格"}：<gold>{l.is_auction ? l.start_price_display : l.price_display}
+        {l.has_bids ? "<gray>最高出价：<gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
+        <gray>剩余时间：<white>{l.ends_at.until()}
+
+        <red>点击撤回
+    info:
+      lore: <gray>未售出的物品会回到你的领取箱
+      title: <yellow>{summary[0].mine}/{summary[0].limit} 个挂单
+    title: <dark_gray>我的挂单
+  ah_price_warning:
+    body:
+      "0":
+        text: <white>{quantity}× {item_name}<reset>，价格 <gold>{price}<reset>（每件 <gold>{unit_price}<reset>）。
+      "1":
+        text: "在 {median_sales} 笔交易中，中位价为每件 <gold>{median}<reset>：你的价格是 <yellow>{ratio}<reset>。"
+    buttons:
+      confirm:
+        label: <yellow>仍然上架
+    title: 检查价格
+  ah_search:
+    body:
+      "0":
+        text: 物品名称的一部分、材料或卖家。
+    buttons:
+      search:
+        label: <green>搜索
+    inputs:
+      query:
+        label: 搜索
+    title: 搜索拍卖行
+  ah_sell_auction:
+    body:
+      "1":
+        text: "<gray>上架费：{fee}。销售税：{tax}。金额单位：{currency}。"
+    buttons:
+      confirm:
+        label: <gold>开始拍卖
+    inputs:
+      buyout:
+        label: 一口价（可选，如允许）
+      duration:
+        label: 时长
+        options:
+          "3":
+            label: 1 天
+          "4":
+            label: 2 天
+      start:
+        label: 起拍价
+    title: 拍卖 {item_name}
+  ah_sell_fixed:
+    body:
+      "1":
+        text: "<gray>上架时长 {sale_duration}。上架费：{fee}。销售税：{tax}。"
+      "2":
+        text: <gray>价格单位为 {currency}，按整组计算。
+    buttons:
+      confirm:
+        label: <green>上架出售
+    inputs:
+      price:
+        label: 价格
+  ah_sell_type:
+    body:
+      "0":
+        text: 你想如何出售 <white>{quantity}× {item_name}<reset>？
+      "1":
+        text: |-
+          <gray>一口价：第一个买家得到它。
+          <gray>拍卖：结束时最高出价者获胜。
+    buttons:
+      auction:
+        label: <gold>拍卖
+  common:
+    back: <white>返回
+    cancel: 取消
+    close: <red>关闭
+    fixed_price: <green>一口价
+    median_price: "<gray>中位价：每件 <gold>{median}<gray>，基于 {median_days} 天内的 {median_sales} 笔交易。"
+    next_page: <white>下一页
+    previous_page: <white>上一页
+    sell: 出售 {item_name}
