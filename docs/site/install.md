@@ -23,11 +23,11 @@ You get a working auction house in four steps.
 | Path | What |
 |---|---|
 | `plugins/ArtisanAuctions/config.yml` | This server's id in the shared database ([config.yml](../configuration/config-yml/)) |
-| `plugins/Artisan/modules/auctions/settings/config.yml` | The rules ([Settings](../configuration/settings/)) |
-| `plugins/Artisan/modules/auctions/menus/` | `ah_main`, `ah_mine`, `ah_lot`, `ah_claims` |
-| `plugins/Artisan/modules/auctions/dialogs/` | Sell, bid, search, confirm and price-warning dialogs |
-| `plugins/Artisan/modules/auctions/lang/` | The texts, one `<code>.yml` per language (en, fr, es, pt, de, ru, pl) |
-| `plugins/Artisan/modules/auctions/commands/ah.yml` | The `/ah` command, written by Artisan |
+| `plugins/Artisan/modules/installed/auctions/settings/config.yml` | The rules ([Settings](../configuration/settings/)) |
+| `plugins/Artisan/modules/installed/auctions/menus/` | `ah_main`, `ah_mine`, `ah_lot`, `ah_claims` |
+| `plugins/Artisan/modules/installed/auctions/dialogs/` | Sell, bid, search, confirm and price-warning dialogs |
+| `plugins/Artisan/modules/installed/auctions/lang/` | The texts, one `<code>.yml` per language (en, fr, es, pt, de, ru, pl) |
+| `plugins/Artisan/modules/installed/auctions/commands/ah.yml` | The `/ah` command, written by Artisan |
 | Tables `artisan_auctions_*` | Listings, claims, payments, sales history |
 
 Menus, dialogs, texts and the command are system elements: Artisan writes them again when they are

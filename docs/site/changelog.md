@@ -19,4 +19,4 @@ sidebar:
 - Median price per item and currency, custom items recognised through Nexo, Oraxen, ItemsAdder or
   `median.custom_id_keys`.
 - Import from zAuctionHouse v3 and v4.
-- Menus, dialogs, texts and settings in `plugins/Artisan/modules/auctions/`, edited in the Artisan editor.
+- Menus, dialogs, texts and settings in `plugins/Artisan/modules/installed/auctions/`, edited in the Artisan editor.
