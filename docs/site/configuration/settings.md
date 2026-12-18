@@ -5,11 +5,12 @@ sidebar:
   order: 1
 ---
 
-`plugins/Artisan/modules/installed/auctions/settings/config.yml` holds the rules players see: kinds of listing,
-durations, fees, currencies, forbidden items, the claims box and the median price. Edit it in the editor
-(the **auctions** folder, **Settings**); a publish applies it.
+Set listing rules in `plugins/Artisan/modules/installed/auctions/settings/config.yml`.
+Publish to apply them. For example, [disable fixed-price sales](../../recipes/auctions-only/)
+or [raise listing limits for VIPs](../../recipes/vip-limits/).
 
-## The shipped file
+<details>
+<summary>Show the default YAML file</summary>
 
 ```yaml
 sales:
@@ -59,6 +60,8 @@ median:
 import:
   currency_map: {}
 ```
+
+</details>
 
 Durations are written `90s`, `15m`, `48h`, `30d`, or combined (`1h 30m`).
 
@@ -128,7 +131,12 @@ Durations are written `90s`, `15m`, `48h`, `30d`, or combined (`1h 30m`).
 
 ## Texts
 
-The texts are `plugins/Artisan/modules/installed/auctions/lang/<code>.yml` (en, fr, es, pt, de, ru, pl), edited in the editor's
-**Translations**: the messages under `auctions.messages.`, the menus' and dialogs' texts under
-`auctions.<menu>.` (`auctions.common.` for the buttons several menus share). The Java and Bedrock versions
-of a menu name the same keys, except where Bedrock says « Tap » instead of « Click » (`…_bedrock`).
+Edit `plugins/Artisan/modules/installed/auctions/lang/<code>.yml` for each language.
+
+| Text | Key prefix |
+| --- | --- |
+| Player messages | `auctions.messages.` |
+| Menus and dialogs | `auctions.<menu>.` |
+| Shared buttons | `auctions.common.` |
+
+Java and Bedrock share translations. Use the existing `_bedrock` keys for tap instructions.

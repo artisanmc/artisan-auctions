@@ -32,9 +32,8 @@ sidebar:
 
 ## Rename the command
 
-Artisan writes `/ah` as `plugins/Artisan/modules/installed/auctions/commands/ah.yml`. Change its name, aliases,
-permission, cooldown or conditions there, or in the editor (the **auctions** folder, its commands). An
-edited file stays yours; **Reset** in the editor puts the module's version back.
+Edit `plugins/Artisan/modules/installed/auctions/commands/ah.yml`
+to change the command name, aliases, permission, cooldown or conditions.
 
 ## In menus
 
