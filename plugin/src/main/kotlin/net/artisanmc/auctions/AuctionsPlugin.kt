@@ -46,9 +46,10 @@ class AuctionsPlugin : JavaPlugin() {
             return
         }
 
-        // plugins/Artisan/modules/auctions/: menus, dialogs, texts and settings, edited in the editor.
+        // plugins/Artisan/modules/installed/auctions/: menus, dialogs, texts and settings, edited in the editor.
         // Claimed before the module registers its files there (AuctionsModule.onEnable).
-        val legacy = File(dataFolder, AuctionsModule.LEGACY_DIR).takeIf { it.isDirectory }
+        val legacy = File(dataFolder, "artisan_module").takeIf { it.isDirectory }
+            ?: File(dataFolder, AuctionsModule.LEGACY_DIR).takeIf { it.isDirectory }
         val folder = api.projectRoots.moduleFolder(AuctionsModule.FOLDER, AuctionsModule.ID, legacy)
         // The settings live in settings/ (API 1.20.0, ADR module-settings-folder): data/config.yml
         // of an earlier version moves there before the module registers its files, which then

@@ -80,7 +80,7 @@ class AuctionsModule(
 
     companion object {
         const val ID = "auctions"
-        /** The module's folder, `plugins/Artisan/modules/auctions/`: the id Artisan's API reads its files by. */
+        /** The module's folder, `plugins/Artisan/modules/installed/auctions/`: the id Artisan's API reads its files by. */
         const val FOLDER = "auctions"
         /** Where the files lived before Artisan 2.8 gave modules their folder: moved from there once. */
         const val LEGACY_DIR = "editor"

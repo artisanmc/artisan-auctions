@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-`plugins/Artisan/modules/auctions/settings/config.yml` holds the rules players see: kinds of listing,
+`plugins/Artisan/modules/installed/auctions/settings/config.yml` holds the rules players see: kinds of listing,
 durations, fees, currencies, forbidden items, the claims box and the median price. Edit it in the editor
 (the **auctions** folder, **Settings**); a publish applies it.
 
@@ -128,7 +128,7 @@ Durations are written `90s`, `15m`, `48h`, `30d`, or combined (`1h 30m`).
 
 ## Texts
 
-The texts are `plugins/Artisan/modules/auctions/lang/<code>.yml` (en, fr, es, pt, de, ru, pl), edited in the editor's
+The texts are `plugins/Artisan/modules/installed/auctions/lang/<code>.yml` (en, fr, es, pt, de, ru, pl), edited in the editor's
 **Translations**: the messages under `auctions.messages.`, the menus' and dialogs' texts under
 `auctions.<menu>.` (`auctions.common.` for the buttons several menus share). The Java and Bedrock versions
 of a menu name the same keys, except where Bedrock says « Tap » instead of « Click » (`…_bedrock`).

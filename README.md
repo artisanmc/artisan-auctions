@@ -2,7 +2,7 @@
 
 Auction house add-on for the [Artisan](https://artisanmc.net) suite: fixed-price sales,
 timed auctions, or both. Menus, dialogs and texts are files of the module's folder,
-`plugins/Artisan/modules/auctions/`, the admin edits in the Artisan editor; the plugin brings the rules, the money and the storage.
+`plugins/Artisan/modules/installed/auctions/`, the admin edits in the Artisan editor; the plugin brings the rules, the money and the storage.
 
 User docs: [`docs/site/`](docs/site/), published on
 [artisanmc.net/docs/auctions](https://artisanmc.net/docs/auctions/) at each release.
@@ -101,7 +101,7 @@ Inside the plugin, Bukkit stays at the edge so the rules are tested without a se
 - `paper/`: the Paper side: item serialization, currencies, events, menu repaints, `/ah`,
   data sources and module commands.
 - `src/main/resources/module/`: the menus, dialogs, texts and settings of the module's folder
-  `plugins/Artisan/modules/auctions/`, a system template Artisan keeps there (`files/ModuleFiles`):
+  `plugins/Artisan/modules/installed/auctions/`, a system template Artisan keeps there (`files/ModuleFiles`):
   a missing file is written again, an untouched one follows each new version, an edited one
   stays the admin's until Reset. List a new file in `ModuleFiles.PATHS` and raise
   `ModuleFiles.VERSION` when one changes. Files left in `plugins/ArtisanAuctions/editor/` by an
