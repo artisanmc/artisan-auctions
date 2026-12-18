@@ -20,7 +20,7 @@ object ModuleFiles {
     const val ROOT = "module"
     const val TEMPLATE = "auctions_files"
     /** Raise it whenever a file of [PATHS] changes: untouched copies follow, edited ones merge. */
-    const val VERSION = 7
+    const val VERSION = 8
 
     val PATHS = listOf(
         "settings/config.yml",
@@ -38,6 +38,7 @@ object ModuleFiles {
         "lang/pl.yml",
         "lang/pt.yml",
         "lang/ru.yml",
+        "lang/zh.yml",
         "menus/ah_claims.yml",
         "menus/ah_lot.yml",
         "menus/ah_main.yml",
@@ -56,20 +57,12 @@ object ModuleFiles {
     private val MODULE_FILE_NAMES = listOf("artisan-module.yml", "manifest.yml", "manifest.yaml")
 
     const val MODULE_FILE = """schema: module/v1
-default_lang: en
-languages:
-  - en
-  - fr
-  - es
-  - pt
-  - de
-  - ru
-  - pl
+source_lang: en
 lore_max_width: 240
 """
 
     /**
-     * The folder's languages and lore width (`artisan-module.yml`), which a template never
+     * The folder's source language and lore width (`artisan-module.yml`), which a template never
      * ships: written when the folder has no module file under any name. True when written.
      */
     fun writeModuleFile(dir: File): Boolean {
