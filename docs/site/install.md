@@ -5,8 +5,6 @@ sidebar:
   order: 1
 ---
 
-You get a working auction house in four steps.
-
 1. Install [Artisan](../../artisan/getting-started/install-admin/) 1.0.0 or newer, and Vault with an
    economy plugin.
 2. Drop `ArtisanAuctions-<version>.jar` into `plugins/`.
@@ -20,7 +18,7 @@ You get a working auction house in four steps.
 
 ## What the first start writes
 
-| Path | What |
+| Path | Contents |
 |---|---|
 | `plugins/ArtisanAuctions/config.yml` | This server's id in the shared database ([config.yml](../configuration/config-yml/)) |
 | `plugins/Artisan/modules/installed/auctions/settings/config.yml` | The rules ([Settings](../configuration/settings/)) |
@@ -30,9 +28,7 @@ You get a working auction house in four steps.
 | `plugins/Artisan/modules/installed/auctions/commands/ah.yml` | The `/ah` command, written by Artisan |
 | Tables `artisan_auctions_*` | Listings, claims, payments, sales history |
 
-Menus, dialogs, texts and the command are system elements: Artisan writes them again when they are
-missing and replaces them with each new version while you have not edited them. Once edited, they stay
-yours; **Reset** in the editor puts the module's version back.
+Artisan restores missing system files and updates untouched ones. Your edits survive updates until you reset the file.
 
 If the plugin disables itself with `ArtisanAuctions needs Artisan with the API 1.0.0 or newer`, update
 Artisan.

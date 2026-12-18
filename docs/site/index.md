@@ -5,13 +5,13 @@ sidebar:
   order: 0
 ---
 
-Artisan Auctions gives your players an auction house: they sell with `/ah`, bid on timed auctions and
-collect what they bought or won from a claims box. A median price is shown on every listing, and one
-command imports an existing zAuctionHouse.
+Players use `/ah` to sell items at a fixed price or bid in timed auctions.
+
+Listings show the median price. Players collect purchases and winnings from their claims box.
 
 ## Requirements
 
-| | |
+| Requirement | Details |
 |---|---|
 | Server | Paper 1.21 or newer (not Folia) |
 | Java | 21 |
@@ -21,11 +21,15 @@ command imports an existing zAuctionHouse.
 Artisan provides the menus, the dialogs, the editor and the database (H2, MySQL or MariaDB, set in
 `plugins/Artisan/environment.yml`).
 
-## Where to go next
+## Set up the module
 
-- [Install it](install/).
+- [Install the module](install/).
 - [The rules: sales, auctions, fees, median](configuration/settings/), and
   [the local config.yml](configuration/config-yml/).
 - [Commands and permissions](commands/).
-- Worked cases: [auctions only](recipes/auctions-only/), [VIP listing limits](recipes/vip-limits/),
-  [move from zAuctionHouse](recipes/zauctionhouse-import/).
+
+## Examples
+
+- [Auctions only](recipes/auctions-only/)
+- [VIP listing limits](recipes/vip-limits/)
+- [Move from zAuctionHouse](recipes/zauctionhouse-import/)
