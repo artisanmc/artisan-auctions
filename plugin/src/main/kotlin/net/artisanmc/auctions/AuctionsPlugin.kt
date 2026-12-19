@@ -33,7 +33,10 @@ class AuctionsPlugin : JavaPlugin() {
     private var house: AuctionHouse? = null
 
     override fun onEnable() {
-        val api = Artisan.require(this, MIN_CORE_API) ?: return
+        val api = Artisan.require(this, MIN_CORE_API) ?: run {
+            logger.severe("$name needs Artisan $MIN_ARTISAN_VERSION or later.")
+            return
+        }
         serverId = loadServerId()
 
         try {
@@ -110,6 +113,7 @@ class AuctionsPlugin : JavaPlugin() {
          * Settings screen names its model (`auctions:config`), no `models/config.yml` shipped.
          */
         const val MIN_CORE_API = "1.28.0"
+        const val MIN_ARTISAN_VERSION = "1.1.0"
         /** Ends due listings every 5 s. */
         const val EXPIRY_TICKS = 100L
         /** Purges claims past their retention every hour. */
