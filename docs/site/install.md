@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-1. Install [Artisan](../../artisan/getting-started/install-admin/) 1.0.0 or newer, and Vault with an
+1. Install [Artisan](../../artisan/getting-started/install-admin/) 1.1.0 or later, and Vault with an
    economy plugin.
 2. Drop `ArtisanAuctions-<version>.jar` into `plugins/`.
 3. Start the server. The console shows the module's database migrations on the first start:
@@ -30,5 +30,5 @@ sidebar:
 
 Artisan restores missing system files and updates untouched ones. Your edits survive updates until you reset the file.
 
-If the plugin disables itself with `ArtisanAuctions needs Artisan with the API 1.0.0 or newer`, update
+If the plugin disables itself with `ArtisanAuctions needs Artisan 1.1.0 or later`, update
 Artisan.
