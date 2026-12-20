@@ -1,7 +1,7 @@
 # Architecture — the map
 
 ArtisanAuctions: An auction house: fixed-price sales and timed auctions. One page: the parts, the patterns, where new code goes.
-The developer's detail is in `README.md`; size rules are in `CLAUDE.md`.
+The developer's detail is in `README.md`; size rules are in `AGENTS.md`.
 
 ## The parts
 
