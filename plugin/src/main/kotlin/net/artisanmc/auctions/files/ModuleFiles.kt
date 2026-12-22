@@ -1,21 +1,12 @@
 package net.artisanmc.auctions.files
 
+import net.artisanmc.auctions.AuctionsModule
+import net.artisanmc.modules.api.project.ProjectContentApi
+import net.artisanmc.modules.api.project.SettingsFiles
 import net.artisanmc.modules.api.template.TemplateDeclaration
 import java.io.File
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
 
-/**
- * The files the add-on ships for its folder `plugins/Artisan/modules/installed/auctions/`: menus, dialogs,
- * texts and settings, a system template Artisan keeps there (`TemplateDeclaration.system()`). A
- * missing file is written again, an untouched one follows each new version, an edited one stays
- * the admin's until Reset in the editor, and a file already on disk before (written by an
- * earlier version) counts as edited. Artisan writes them under `.yml`, whatever [ROOT] names them.
- *
- * Artisan writes `.artisan/` and the command files into the folder before the add-on starts: a
- * folder is never empty on a first start, which is why "write the defaults into an empty folder"
- * left Artisan 2 servers with `/ah` alone.
- */
+/** The project manifest is seeded once. Versioned system templates keep admin edits on upgrade. */
 object ModuleFiles {
     const val ROOT = "module"
     const val TEMPLATE = "auctions_files"
@@ -53,25 +44,17 @@ object ModuleFiles {
             .system()
             .build()
 
-    /** The module file under each name Artisan reads, the first one it looks for first. */
-    private val MODULE_FILE_NAMES = listOf("artisan-module.yml", "manifest.yml", "manifest.yaml")
-
     const val MODULE_FILE = """schema: module/v1
 source_lang: en
 lore_max_width: 240
 """
 
-    /**
-     * The folder's source language and lore width (`artisan-module.yml`), which a template never
-     * ships: written when the folder has no module file under any name. True when written.
-     */
-    fun writeModuleFile(dir: File): Boolean {
-        if (MODULE_FILE_NAMES.any { File(dir, it).exists() }) return false
-        dir.mkdirs()
-        val target = File(dir, MODULE_FILE_NAMES.first())
-        val tmp = File(dir, ".${target.name}.tmp")
-        tmp.writeText(MODULE_FILE, Charsets.UTF_8)
-        Files.move(tmp.toPath(), target.toPath(), StandardCopyOption.ATOMIC_MOVE)
-        return true
+    fun register(projects: ProjectContentApi, pluginDir: File): String {
+        val legacy = pluginDir.resolve("artisan_module").takeIf { it.isDirectory }
+            ?: pluginDir.resolve("editor").takeIf { it.isDirectory }
+        val defaults = mapOf("artisan-module.yml" to MODULE_FILE.toByteArray())
+        return projects.registerModuleProject(AuctionsModule.ID, AuctionsModule.ID, defaults, legacy) { files ->
+            SettingsFiles.migrate(files, AuctionsModule.CONFIG_ID)
+        }
     }
 }

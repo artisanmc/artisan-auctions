@@ -32,7 +32,7 @@ sidebar:
 
 ## Rename the command
 
-Edit `plugins/Artisan/modules/installed/auctions/commands/ah.yml`
+In the Artisan editor, open `commands/ah.yml` in the `auctions` project
 to change the command name, aliases, permission, cooldown or conditions.
 
 ## In menus

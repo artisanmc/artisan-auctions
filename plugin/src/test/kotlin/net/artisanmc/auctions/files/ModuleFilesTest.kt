@@ -1,6 +1,9 @@
 package net.artisanmc.auctions.files
 
+import net.artisanmc.modules.api.project.ProjectContentApi
+import net.artisanmc.modules.api.project.ProjectMigration
 import java.io.File
+import java.lang.reflect.Proxy
 import java.nio.file.Files
 import kotlin.test.*
 
@@ -19,24 +22,25 @@ class ModuleFilesTest {
         assertEquals(ModuleFiles.PATHS.toSet(), template.paths.toSet())
     }
 
-    @Test fun `writes the module file into a folder Artisan already wrote into`() {
-        val dir = File(root, "auctions")
-        File(dir, ".artisan").mkdirs()
-        File(dir, ".artisan/project-id").writeText("x\n")
-        File(dir, "commands").mkdirs()
-        File(dir, "commands/ah.yml").writeText("schema: command/v1\n")
-
-        assertTrue(ModuleFiles.writeModuleFile(dir))
-        assertEquals(ModuleFiles.MODULE_FILE, File(dir, "artisan-module.yml").readText())
-        assertFalse(File(dir, ".artisan-module.yml.tmp").exists())
-    }
-
-    @Test fun `never replaces a module file, under any of its names`() {
-        for (name in listOf("artisan-module.yml", "manifest.yml", "manifest.yaml")) {
-            val dir = File(root, name).apply { mkdirs() }
-            File(dir, name).writeText("mine")
-            assertFalse(ModuleFiles.writeModuleFile(dir), name)
-            assertEquals(listOf(name), dir.list()!!.toList())
-        }
+    @Test fun `registers the manifest and upgrades existing settings before templates run`() {
+        val legacy = File(root, "artisan_module").apply { mkdirs() }
+        File(root, "editor").mkdirs()
+        val type = ProjectContentApi::class.java
+        val projects = Proxy.newProxyInstance(type.classLoader, arrayOf(type)) { _, method, args ->
+            assertEquals("registerModuleProject", method.name)
+            assertEquals("auctions", args[0])
+            assertEquals("auctions", args[1])
+            val manifest = (args[2] as Map<*, *>)["artisan-module.yml"] as ByteArray
+            assertEquals(ModuleFiles.MODULE_FILE, manifest.decodeToString())
+            assertEquals(legacy, args[3])
+            val migration = args[4] as ProjectMigration
+            val previous = mapOf("data/config.yaml" to "my: settings")
+            val edits = migration.migrate(previous).associateBy { it.path }
+            assertEquals("my: settings", edits.getValue("settings/config.yaml").replacement?.decodeToString())
+            assertNull(edits.getValue("data/config.yaml").replacement)
+            assertTrue(migration.migrate(previous + ("settings/config.yaml" to "current")).isEmpty())
+            "registered-auctions"
+        } as ProjectContentApi
+        assertEquals("registered-auctions", ModuleFiles.register(projects, root))
     }
 }
