@@ -36,9 +36,11 @@ tasks.test {
     useJUnitPlatform()
 }
 
+val artisanApiVersion: String by project
 tasks.processResources {
-    inputs.property("version", project.version)
-    filesMatching("plugin.yml") { expand("version" to project.version) }
+    val props = mapOf("version" to project.version, "artisanApiVersion" to artisanApiVersion)
+    inputs.properties(props)
+    filesMatching(listOf("plugin.yml", "META-INF/artisan-api-version")) { expand(props) }
 }
 
 tasks.shadowJar {

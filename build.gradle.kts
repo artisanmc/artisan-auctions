@@ -14,5 +14,6 @@ allprojects {
 
 // Same versions as the Artisan core build: one place to bump them.
 extra["paperApi"] = "io.papermc.paper:paper-api:1.21.7-R0.1-SNAPSHOT"
-extra["artisanApi"] = "net.artisanmc:artisan-core-api:2.0.0"
+val artisanApiVersion: String by project
+extra["artisanApi"] = "net.artisanmc:artisan-core-api:$artisanApiVersion"
 extra["vaultApi"] = "com.github.MilkBowl:VaultAPI:1.7.1"

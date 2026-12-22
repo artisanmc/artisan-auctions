@@ -12,9 +12,10 @@ object ModuleFiles {
     const val TEMPLATE = "auctions_files"
     /** Raise it whenever a file of [PATHS] changes: untouched copies follow, edited ones merge. */
     const val VERSION = 8
+    private const val SETTINGS = "settings/config.yml"
 
     val PATHS = listOf(
-        "settings/config.yml",
+        SETTINGS,
         "dialogs/ah_bid.yml",
         "dialogs/ah_confirm_buy.yml",
         "dialogs/ah_price_warning.yml",
@@ -43,6 +44,18 @@ object ModuleFiles {
             .title("Auction house")
             .system()
             .build()
+
+    class Settings(private val projects: ProjectContentApi, private val project: String, template: TemplateDeclaration?) {
+        // Reload can precede the first template installation. Once installed, a missing file is a deletion.
+        private var pending = template?.getFile(SETTINGS)?.decodeToString()
+
+        fun read(): String? {
+            if (pending != null && projects.read(project, "artisan-shipped.yml") != null) pending = null
+            val current = SettingsFiles.read(projects, project, AuctionsModule.CONFIG_ID)
+            if (current != null) pending = null
+            return current ?: pending
+        }
+    }
 
     const val MODULE_FILE = """schema: module/v1
 source_lang: en

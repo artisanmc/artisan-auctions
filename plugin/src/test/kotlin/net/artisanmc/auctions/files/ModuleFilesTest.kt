@@ -22,6 +22,53 @@ class ModuleFilesTest {
         assertEquals(ModuleFiles.PATHS.toSet(), template.paths.toSet())
     }
 
+    private fun settings(files: Map<String, String>, registered: Boolean = true): ModuleFiles.Settings {
+        val type = ProjectContentApi::class.java
+        val projects = Proxy.newProxyInstance(type.classLoader, arrayOf(type)) { _, method, args ->
+            assertEquals("read", method.name)
+            assertEquals("auctions", args[0])
+            files[args[1] as String]
+        } as ProjectContentApi
+        val template = if (registered) ModuleFiles.template(javaClass.classLoader) else null
+        return ModuleFiles.Settings(projects, "auctions", template)
+    }
+
+    @Test fun `reloads before installation use the bundled settings and later reloads follow the project`() {
+        val files = mutableMapOf<String, String>()
+        val source = settings(files)
+        val bundled = javaClass.getResource("/module/settings/config.yml")!!.readText()
+        assertEquals(bundled, source.read())
+        assertEquals(bundled, source.read())
+        files["artisan-shipped.yml"] = "installed"
+        files["settings/config.yml"] = "edited"
+        assertEquals("edited", source.read())
+        files["settings/config.yml"] = "edited again"
+        assertEquals("edited again", source.read())
+        files.remove("settings/config.yml")
+        assertNull(source.read())
+    }
+
+    @Test fun `a missing file on an existing installation or a failed template registration still warns`() {
+        assertNull(settings(mapOf("artisan-shipped.yml" to "installed")).read())
+        assertNull(settings(emptyMap(), registered = false).read())
+        val files = mutableMapOf<String, String>()
+        val source = settings(files)
+        assertNotNull(source.read())
+        files["artisan-shipped.yml"] = "installed"
+        assertNull(source.read())
+    }
+
+    @Test fun `existing settings take priority and deleting them before installation also warns`() {
+        val files = mutableMapOf<String, String>()
+        val source = settings(files)
+        files["data/config.yml"] = "legacy"
+        assertEquals("legacy", source.read())
+        files["settings/config.yml"] = "edited"
+        assertEquals("edited", source.read())
+        files.clear()
+        assertNull(source.read())
+    }
+
     @Test fun `registers the manifest and upgrades existing settings before templates run`() {
         val legacy = File(root, "artisan_module").apply { mkdirs() }
         File(root, "editor").mkdirs()
