@@ -1,6 +1,5 @@
 package net.artisanmc.auctions.paper
 
-import net.artisanmc.auctions.AuctionsModule
 import net.artisanmc.auctions.api.ListingType
 import net.artisanmc.auctions.config.AuctionsConfig
 import net.artisanmc.auctions.config.formatDuration
@@ -35,6 +34,7 @@ import java.util.logging.Level
 class AuctionHouse(
     private val plugin: Plugin,
     private val api: ArtisanAPI,
+    val project: String,
     val server: String,
     val store: AuctionStore,
     val currencies: Currencies,
@@ -44,8 +44,8 @@ class AuctionHouse(
     val threads = PaperThreads(plugin)
     val wallets = EconomyWallets(currencies)
     val cache = ListingCache()
-    val menus = MenuWatch(api.menus, AuctionsModule.FOLDER)
-    val notifier = ModuleNotifier(api.actions, api.menus, config, logger)
+    val menus = MenuWatch(api.menus, project)
+    val notifier = ModuleNotifier(project, api.actions, api.menus, config, logger)
     val claims = ClaimBox(server, store, threads, config, logger) { owner ->
         Bukkit.getPlayer(owner)?.let { p -> menus.repaint(p, listOf(MENU_CLAIMS)) }
     }

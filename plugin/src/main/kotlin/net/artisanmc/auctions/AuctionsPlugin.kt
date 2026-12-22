@@ -13,10 +13,8 @@ import net.artisanmc.auctions.paper.Imports
 import net.artisanmc.auctions.paper.PlayerListener
 import net.artisanmc.auctions.files.ModuleFiles
 import net.artisanmc.modules.api.Artisan
-import net.artisanmc.modules.api.project.SettingsFiles
 import org.bukkit.plugin.ServicePriority
 import org.bukkit.plugin.java.JavaPlugin
-import java.io.File
 import java.util.UUID
 import javax.sql.DataSource
 
@@ -49,31 +47,12 @@ class AuctionsPlugin : JavaPlugin() {
             return
         }
 
-        // plugins/Artisan/modules/installed/auctions/: menus, dialogs, texts and settings, edited in the editor.
-        // Claimed before the module registers its files there (AuctionsModule.onEnable).
-        val legacy = File(dataFolder, "artisan_module").takeIf { it.isDirectory }
-            ?: File(dataFolder, AuctionsModule.LEGACY_DIR).takeIf { it.isDirectory }
-        val folder = api.projectRoots.moduleFolder(AuctionsModule.FOLDER, AuctionsModule.ID, legacy)
-        // The settings live in settings/ (API 1.20.0, ADR module-settings-folder): data/config.yml
-        // of an earlier version moves there before the module registers its files, which then
-        // keep the admin's values instead of shipping a fresh copy beside them.
-        try {
-            if (SettingsFiles.migrate(folder, AuctionsModule.CONFIG_ID)) {
-                logger.info("data/config.yml moved to ${AuctionsModule.CONFIG_PATH}, where Artisan now keeps a module's settings")
-            }
-        } catch (e: java.io.IOException) {
-            logger.log(java.util.logging.Level.WARNING, "Could not move data/config.yml to settings/: it is still read from data/", e)
-        }
-        if (ModuleFiles.writeModuleFile(folder)) {
-            api.project.reload()
-            logger.info("Module file written to ${folder.path}")
-        }
-
+        val project = ModuleFiles.register(api.project, dataFolder)
         val currencies = Currencies(server.servicesManager)
-        val house = AuctionHouse(this, api, serverId, AuctionStore(dataSource, tablePrefix), currencies) { configStore.current }
+        val house = AuctionHouse(this, api, project, serverId, AuctionStore(dataSource, tablePrefix), currencies) { configStore.current }
         this.house = house
         val admin = AdminCommands(house, Imports(this, house, currencies))
-        api.modules.register(AuctionsModule(configStore, currencies, logger, { AhCommand.declaration(house, admin) }) { house })
+        api.modules.register(AuctionsModule(configStore, currencies, logger, house) { AhCommand.declaration(house, admin) })
         server.servicesManager.register(AuctionsService::class.java, AuctionsServiceImpl(configStore, house), this, ServicePriority.Normal)
 
         server.pluginManager.registerEvents(PlayerListener(house), this)
@@ -104,16 +83,8 @@ class AuctionsPlugin : JavaPlugin() {
     }
 
     companion object {
-        /**
-         * Artisan's API restarted at 1.0.0 (2026-11-02), which holds everything this plugin uses:
-         * `project.read` of either YAML extension, system templates, the table prefix, module
-         * folders and player commands (2.7.0 to 2.15.0 before the renumbering). A core 1.x refuses
-         * a minimum of 2.x, so the old value no longer loaded. 1.20.0: `SettingsFiles`, the settings in
-         * `settings/config.yml`, which an older editor cannot open in their screen. 1.27.0: the
-         * Settings screen names its model (`auctions:config`), no `models/config.yml` shipped.
-         */
-        const val MIN_CORE_API = "1.28.0"
-        const val MIN_ARTISAN_VERSION = "1.1.0"
+        const val MIN_CORE_API = "2.0.0"
+        const val MIN_ARTISAN_VERSION = "2.0.0"
         /** Ends due listings every 5 s. */
         const val EXPIRY_TICKS = 100L
         /** Purges claims past their retention every hour. */

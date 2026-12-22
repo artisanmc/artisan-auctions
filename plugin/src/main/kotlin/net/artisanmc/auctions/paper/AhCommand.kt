@@ -1,6 +1,5 @@
 package net.artisanmc.auctions.paper
 
-import net.artisanmc.auctions.AuctionsModule
 import net.artisanmc.auctions.api.ListingType
 import net.artisanmc.modules.api.playercommand.CommandArgument
 import net.artisanmc.modules.api.playercommand.PlayerCommandContext
@@ -30,7 +29,7 @@ object AhCommand {
             .aliases("auctionhouse", "hdv")
             .permission(AuctionHouse.PERM_USE)
             .description(mapOf("en" to "Open the auction house", "fr" to "Ouvrir l'hôtel des ventes"))
-            .opensMenu(menu(AuctionHouse.MENU_MAIN))
+            .opensMenu(house.menu(AuctionHouse.MENU_MAIN))
             .child(sub("sell", AuctionHouse.PERM_SELL)
                 .argument(CommandArgument.string("price").optional())
                 .argument(CommandArgument.string("currency").optional())
@@ -58,16 +57,16 @@ object AhCommand {
                     house.open(p, AuctionHouse.MENU_MAIN, mapOf("search" to text))
                 })
                 .build())
-            .child(sub("mine", AuctionHouse.PERM_USE).opensMenu(menu(AuctionHouse.MENU_MINE)).build())
-            .child(sub("claim", AuctionHouse.PERM_USE).opensMenu(menu(AuctionHouse.MENU_CLAIMS)).build())
+            .child(sub("mine", AuctionHouse.PERM_USE).opensMenu(house.menu(AuctionHouse.MENU_MINE)).build())
+            .child(sub("claim", AuctionHouse.PERM_USE).opensMenu(house.menu(AuctionHouse.MENU_CLAIMS)).build())
             .child(admin.declaration())
             .build()
 
     /**
-     * A menu of the module's folder, qualified: Artisan opens it and the editor links the
+     * A menu of the module's project, qualified: Artisan opens it and the editor links the
      * command (or its sub-command's row) to it on the board.
      */
-    private fun menu(id: String) = "${AuctionsModule.FOLDER}:$id"
+    private fun AuctionHouse.menu(id: String) = "${project}:$id"
 
     private fun sub(name: String, permission: String) =
         PlayerCommandDeclaration.builder("auctions:$name").name(name).permission(permission)

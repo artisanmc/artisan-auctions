@@ -15,7 +15,7 @@ Listings show the median price. Players collect purchases and winnings from thei
 |---|---|
 | Server | Paper 1.21 or newer (not Folia) |
 | Java | 21 |
-| Artisan | 1.1.0 or later |
+| Artisan | 2.0.0 or later |
 | Optional | Vault and an economy plugin, for the `vault` currency |
 
 Artisan provides the menus, the dialogs, the editor and the database (H2, MySQL or MariaDB, set in

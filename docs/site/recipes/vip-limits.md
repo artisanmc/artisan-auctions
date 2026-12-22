@@ -8,7 +8,7 @@ sidebar:
 Players keep 5 active listings, VIPs 15, staff no limit.
 
 ```yaml
-# plugins/Artisan/modules/installed/auctions/settings/config.yml
+# settings/config.yml
 limits:
   max_active_listings: 5
 ```

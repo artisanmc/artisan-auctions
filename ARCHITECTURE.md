@@ -33,7 +33,7 @@ Packages of `plugin/` (`net.artisanmc.auctions`):
 | `median` | The median price per item |
 | `sources` | The rows the menus list |
 | `importer` | Import from zAuctionHouse |
-| `files` | The files of the module's folder |
+| `files` | The files of the module's project |
 
 ## Where does new code go?
 

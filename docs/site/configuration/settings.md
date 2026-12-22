@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Set listing rules in `plugins/Artisan/modules/installed/auctions/settings/config.yml`.
+In the Artisan editor, open the `auctions` project and set listing rules in **Settings** (`settings/config.yml`).
 Publish to apply them. For example, [disable fixed-price sales](../../recipes/auctions-only/)
 or [raise listing limits for VIPs](../../recipes/vip-limits/).
 
@@ -131,7 +131,7 @@ Durations are written `90s`, `15m`, `48h`, `30d`, or combined (`1h 30m`).
 
 ## Texts
 
-Edit `plugins/Artisan/modules/installed/auctions/lang/<code>.yml` for each language.
+Edit `lang/<code>.yml` for each language.
 
 | Text | Key prefix |
 | --- | --- |

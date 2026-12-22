@@ -1,8 +1,8 @@
 # Artisan Auctions
 
 Auction house add-on for the [Artisan](https://artisanmc.net) suite: fixed-price sales,
-timed auctions, or both. Menus, dialogs and texts are files of the module's folder,
-`plugins/Artisan/modules/installed/auctions/`, the admin edits in the Artisan editor; the plugin brings the rules, the money and the storage.
+timed auctions, or both. Edit the menus, dialogs, texts and rules in the `auctions` project
+in the Artisan editor. Each server keeps its own `server-id` in `plugins/ArtisanAuctions/config.yml`.
 
 User docs: [`docs/site/`](docs/site/), published on
 [artisanmc.net/docs/auctions](https://artisanmc.net/docs/auctions/) at each release.
@@ -10,7 +10,7 @@ User docs: [`docs/site/`](docs/site/), published on
 ## For server owners
 
 - **Kinds of listing.** `sales.enabled` and `auctions.enabled` in the **Settings** screen
-  (`settings/config.yml` of the module's folder). Both on: the menus show type tabs. Both off: the house
+  (`settings/config.yml` of the module's project). Both on: the menus show type tabs. Both off: the house
   is read-only and claims still work.
 - **Selling.** Hold the item, click *Sell* in `/ah` (or `/ah sell <price>`,
   `/ah auction <opening bid> [duration] [buy-now]`). The listing fee is kept, the sale tax is
@@ -35,7 +35,7 @@ User docs: [`docs/site/`](docs/site/), published on
   `server-id` in `plugins/ArtisanAuctions/config.yml`.
 
 `/ah` (aliases `/auctionhouse`, `/hdv`) is declared to Artisan (`auctions:ah`), which writes it as
-the command file `commands/ah.yml` of the module's folder: rename it, add aliases, a cooldown or
+the command file `commands/ah.yml` of the module's project: rename it, add aliases, a cooldown or
 conditions there or in the editor. An edited file stays yours; Reset puts the module's back.
 
 | Command | Permission |
@@ -100,21 +100,21 @@ Inside the plugin, Bukkit stays at the edge so the rules are tested without a se
   `auctions_`), in the suite's shared database (`api.database`).
 - `paper/`: the Paper side: item serialization, currencies, events, menu repaints, `/ah`,
   data sources and module commands.
-- `src/main/resources/module/`: the menus, dialogs, texts and settings of the module's folder
-  `plugins/Artisan/modules/installed/auctions/`, a system template Artisan keeps there (`files/ModuleFiles`):
+- `src/main/resources/module/`: the `auctions` project's menus, dialogs, texts and settings,
+  registered as a system template by `files/ModuleFiles`:
   a missing file is written again, an untouched one follows each new version, an edited one
   stays the admin's until Reset. List a new file in `ModuleFiles.PATHS` and raise
-  `ModuleFiles.VERSION` when one changes. Files left in `plugins/ArtisanAuctions/editor/` by an
-  earlier version are moved to the folder once.
+  `ModuleFiles.VERSION` when one changes. Artisan adopts an existing `artisan_module/` or
+  `editor/` directory from the plugin's data directory on upgrade.
 
 ## Build
 
-Requires Artisan 1.1.0 or later. Paper only: the plugin is not
+Requires Artisan 2.0.0 or later. Paper only: the plugin is not
 marked for Folia. `artisan-core-api` comes from `repo.artisanmc.net/releases`; for an unreleased
 version, publish it locally first:
 
 ```bash
-cd ../artisan/plugin && ./gradlew :artisan-api:publishToMavenLocal -PapiVersion=1.0.0
+cd ../artisan/plugin && ./gradlew :artisan-api:publishToMavenLocal -PapiVersion=2.0.0
 cd ../../artisan-auctions && ./gradlew build   # → plugin/build/libs/ArtisanAuctions-<version>.jar
 ```
 
@@ -124,7 +124,7 @@ Keep the Kotlin version equal to Artisan's (2.0.21).
 ## Bedrock
 
 A Bedrock player (Geyser) only sends one click, the tap. `ah_main` puts actions on the right and
-shift clicks, so it ships in a `bedrock` variant (`variants/bedrock/` of the module's folder,
+shift clicks, so it ships in a `bedrock` variant (`variants/bedrock/` of the module's project,
 declared in its `variants.yml`), which the server shows to Bedrock players when the menu opens: a button of the bottom bar picks what a tap on a listing does (buy or bid, buy an auction
 now, see the lot's contents) and another clears the search. It needs no resource pack.
 
