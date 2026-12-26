@@ -140,3 +140,17 @@ Edit `lang/<code>.yml` for each language.
 | Shared buttons | `auctions.common.` |
 
 Java and Bedrock share translations. Use the existing `_bedrock` keys for tap instructions.
+
+## Touch controls
+
+The main menu (`menus/ah_main.yml`) adapts to Bedrock without a theme or a resource pack.
+Use the button beside **My listings** to choose what happens when you tap a listing.
+
+| Tap mode | Action |
+| --- | --- |
+| Buy or bid (default) | Buy a fixed-price listing, bid on an auction or withdraw your own listing. |
+| View contents | Inspect a lot, including your own. |
+| Buy now | Open the purchase confirmation for another seller's auction with a buy-now price. Other listings keep their default action. |
+
+Tap the hopper to change the sort order. A clear button appears beside an active search.
+Java players keep their right-click and shift-click shortcuts.

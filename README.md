@@ -123,9 +123,11 @@ Keep the Kotlin version equal to Artisan's (2.0.21).
 
 ## Bedrock
 
-A Bedrock player (Geyser) only sends one click, the tap. `ah_main` puts actions on the right and
-shift clicks, so it ships in a `bedrock` variant (`variants/bedrock/` of the module's project,
-declared in its `variants.yml`), which the server shows to Bedrock players when the menu opens: a button of the bottom bar picks what a tap on a listing does (buy or bid, buy an auction
-now, see the lot's contents) and another clears the search. It needs no resource pack.
+The main menu (`menus/ah_main.yml`) uses `client_is: bedrock` to put every action on a tap.
+A button in the bottom bar cycles through viewing a lot, buying an auction immediately
+and the default action (buy or bid, or withdraw your own listing). The search bar has a
+separate clear button while a search is active. Tap the hopper to cycle through sort orders.
 
-The three other menus only use the left click: Bedrock players get them as they are.
+On Java the extra slots show the glass border. Right-click and shift-click shortcuts stay
+available. Neither client needs a theme or a resource pack. The old `variants/bedrock/` menu
+remains available as a fallback during migration.

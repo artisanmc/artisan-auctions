@@ -11,7 +11,7 @@ object ModuleFiles {
     const val ROOT = "module"
     const val TEMPLATE = "auctions_files"
     /** Raise it whenever a file of [PATHS] changes: untouched copies follow, edited ones merge. */
-    const val VERSION = 8
+    const val VERSION = 9
     private const val SETTINGS = "settings/config.yml"
 
     val PATHS = listOf(
