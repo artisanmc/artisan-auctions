@@ -30,11 +30,15 @@ Open the `auctions` project in the Artisan editor. The paths below are relative 
 | `commands/ah.yml` | The `/ah` command, written by Artisan |
 | Tables `artisan_auctions_*` | Listings, claims, payments, sales history |
 
-Artisan restores missing system files and updates untouched ones. Your edits survive updates until you reset the file.
+New projects use the same menus for Java and Bedrock. Artisan adds new files and merges updates
+while preserving local edits and deletions.
 
 ## Upgrading
 
 Artisan adopts the legacy module project on startup. If `settings/config.yml` is missing, ArtisanAuctions moves `data/config.yml` into its place before installing defaults. Keep `server-id` in the local plugin config on each server.
+
+Upgrades leave existing variants in place. If Bedrock players still see the old menu, check
+the project's `variants.yml` and the server's variant rules.
 
 If the plugin disables itself with `ArtisanAuctions needs Artisan 2.0.0 or later`, update
 Artisan.

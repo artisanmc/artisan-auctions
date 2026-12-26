@@ -11,8 +11,7 @@ private typealias MenuRow = Map<String, Any?>
 class MainMenuTest {
     private val files = ModuleFiles.template(javaClass.classLoader)
 
-    private fun menu(path: String = "menus/ah_main.yml"): MenuRow =
-        Yaml().load(files.getFile(path)!!.decodeToString())
+    private fun menu(): MenuRow = Yaml().load(files.getFile("menus/ah_main.yml")!!.decodeToString())
 
     private fun Map<*, *>.rows(key: String): List<MenuRow> {
         val list = get(key) ?: return emptyList()
@@ -36,7 +35,7 @@ class MainMenuTest {
     }
 
     @Test fun `the standalone menu keeps every Bedrock slot, hint and action in the same order`() {
-        val fallback = menu("variants/bedrock/menus/ah_main.yml")
+        val fallback = Yaml().load<MenuRow>(legacyFiles.getFile("variants/bedrock/menus/ah_main.yml")!!.decodeToString())
         val module = menu()
         assertEquals(fallback - "elements", module - "elements")
         val expected = fallback.rows("elements")

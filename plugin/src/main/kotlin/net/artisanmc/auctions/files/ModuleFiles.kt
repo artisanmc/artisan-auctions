@@ -35,8 +35,6 @@ object ModuleFiles {
         "menus/ah_lot.yml",
         "menus/ah_main.yml",
         "menus/ah_mine.yml",
-        "variants.yml",
-        "variants/bedrock/menus/ah_main.yml",
     )
 
     fun template(loader: ClassLoader): TemplateDeclaration =

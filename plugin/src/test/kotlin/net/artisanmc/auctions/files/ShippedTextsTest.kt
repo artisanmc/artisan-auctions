@@ -3,15 +3,17 @@ package net.artisanmc.auctions.files
 import org.yaml.snakeyaml.Yaml
 import kotlin.test.*
 
-/** The texts of the menus and dialogs the add-on ships, kept in its lang files under `auctions.`. */
+/** The module's translations also serve legacy menus on upgraded servers. */
 class ShippedTextsTest {
     private val languages = listOf("en", "fr", "es", "pt", "de", "ru", "pl", "zh")
     private val key = Regex("""\{i18n:([^}"]+)}""")
 
     private val shippedKeys: Set<String> by lazy {
-        ModuleFiles.PATHS.filter { it.startsWith("menus/") || it.startsWith("dialogs/") || it.startsWith("variants/") }
-            .flatMap { path -> key.findAll(javaClass.getResource("/module/$path")!!.readText()).map { it.groupValues[1].trim() } }
-            .toSortedSet()
+        listOf(ModuleFiles.template(javaClass.classLoader), legacyFiles).flatMap { files ->
+            files.paths.filter { "menus/" in it || it.startsWith("dialogs/") }.flatMap { path ->
+                key.findAll(files.getFile(path)!!.decodeToString()).map { it.groupValues[1].trim() }
+            }
+        }.toSortedSet()
     }
 
     private fun valueAt(lang: String, key: String): Any? =

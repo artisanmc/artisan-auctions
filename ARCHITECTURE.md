@@ -6,8 +6,10 @@ The developer's detail is in `README.md`; size rules are in `AGENTS.md`.
 ## The parts
 
 ```
-api/     what other plugins may call (Java): AuctionsService, AuctionListing, the events
-plugin/  the Paper plugin (Kotlin)
+api/                               what other plugins may call (Java): AuctionsService, AuctionListing, the events
+plugin/                            the Paper plugin (Kotlin)
+plugin/src/main/resources/module/  standalone menus, dialogs, translations and settings in ModuleFiles.PATHS
+plugin/src/test/resources/legacy/  Bedrock variant for upgrade tests only
 ```
 
 ## Patterns, and what enforces them

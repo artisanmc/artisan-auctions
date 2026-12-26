@@ -100,10 +100,9 @@ Inside the plugin, Bukkit stays at the edge so the rules are tested without a se
   `auctions_`), in the suite's shared database (`api.database`).
 - `paper/`: the Paper side: item serialization, currencies, events, menu repaints, `/ah`,
   data sources and module commands.
-- `src/main/resources/module/`: the `auctions` project's menus, dialogs, texts and settings,
-  registered as a system template by `files/ModuleFiles`:
-  a missing file is written again, an untouched one follows each new version, an edited one
-  stays the admin's until Reset. List a new file in `ModuleFiles.PATHS` and raise
+- `plugin/src/main/resources/module/` holds the `auctions` project's menus, dialogs, texts and settings.
+  `files/ModuleFiles` registers them as a system template. Artisan adds new files and merges updates
+  while preserving local edits and deletions. List a new file in `ModuleFiles.PATHS` and raise
   `ModuleFiles.VERSION` when one changes. Artisan adopts an existing `artisan_module/` or
   `editor/` directory from the plugin's data directory on upgrade.
 
@@ -129,5 +128,6 @@ and the default action (buy or bid, or withdraw your own listing). The search ba
 separate clear button while a search is active. Tap the hopper to cycle through sort orders.
 
 On Java the extra slots show the glass border. Right-click and shift-click shortcuts stay
-available. Neither client needs a theme or a resource pack. The old `variants/bedrock/` menu
-remains available as a fallback during migration.
+available. Both clients use the same main menu on a new server, with or without a resource pack
+or theme. Upgrades leave existing `variants.yml` and `variants/bedrock/` files in place. Server rules
+can still select that older menu.
