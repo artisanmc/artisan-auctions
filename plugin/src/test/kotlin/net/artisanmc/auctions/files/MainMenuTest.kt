@@ -42,10 +42,30 @@ class MainMenuTest {
         val actual = module.rows("elements").map { it.forClient("bedrock") }
         assertEquals(expected.map { it["id"] }, actual.map { it["id"] })
         for ((before, after) in expected.zip(actual)) {
-            assertEquals(before, after, before["id"].toString())
+            val controls = if (before["id"].toString().startsWith("tab_")) {
+                val (selected, available) = before.rows("states")
+                val cycle = mapOf("arg" to "tab", "list" to "all,sale,auction")
+                val updated = selected + mapOf(
+                    "lore" to "{i18n:auctions.ah_main.filter.lore_bedrock}",
+                    "click" to mapOf("left" to listOf(mapOf("set_arg_cycle_next" to cycle))),
+                )
+                before + ("states" to listOf(updated, available))
+            } else before
+            assertEquals(controls, after, before["id"].toString())
             for (look in after.rows("states") + listOf(after)) {
                 if ("click" in look) assertEquals(setOf<Any?>("left"), look.clicks().keys, before["id"].toString())
             }
+        }
+    }
+
+    @Test fun `Java players can cycle the active filter or select a different tab directly`() {
+        val tabs = menu().rows("elements").associate { it["id"] to it.forClient("java") }
+        val cycle = mapOf("arg" to "tab", "list" to "all,sale,auction")
+        for (tab in listOf("all", "sale", "auction")) {
+            val (selected, available) = tabs.getValue("tab_$tab").rows("states")
+            assertEquals(cycle, selected.onTap("set_arg_cycle_next"))
+            assertEquals(listOf(mapOf("set_arg_cycle_prev" to cycle)), selected.clicks()["right"])
+            assertEquals(mapOf("arg" to "tab", "value" to tab), available.onTap("set_arg"))
         }
     }
 

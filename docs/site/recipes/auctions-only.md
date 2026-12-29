@@ -19,5 +19,5 @@ auctions:
   buyout: true
 ```
 
-With one kind of listing, the menus show no type tabs. Check it: hold an item, `/ah auction 100 12h 400`,
+With one kind of listing, the menus show no type filter. Check it: hold an item, `/ah auction 100 12h 400`,
 then open `/ah` from another account and buy it now.

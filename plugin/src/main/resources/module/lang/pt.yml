@@ -98,9 +98,15 @@ auctions:
       states:
         "0":
           title: <red>Limpar a busca
+    filter:
+      lore: |-
+        <gray>Clique esquerdo: próximo filtro
+        <gray>Clique direito: filtro anterior
+      lore_bedrock: "<gray>Toque: próximo filtro"
     grid:
       lore: |-
-        
+        <green>Preço fixo
+
         <gray>Preço: <gold>{l.price_display}
         <gray>Vendedor: <white>{l.seller}
         <gray>Termina em: <white>{l.ends_at.until()}
@@ -108,7 +114,8 @@ auctions:
 
         <yellow>Clique para comprar
       lore_bedrock: |-
-        
+        <green>Preço fixo
+
         <gray>Preço: <gold>{l.price_display}
         <gray>Vendedor: <white>{l.seller}
         <gray>Termina em: <white>{l.ends_at.until()}
@@ -118,8 +125,10 @@ auctions:
       states:
         "0":
           lore: |-
-            
-            <gray>Preço: <gold>{l.price_display}
+            {l.is_auction ? "<gold>Leilão" : "<green>Preço fixo"}
+
+            <gray>{l.is_auction ? "Lance inicial" : "Preço"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>Lances: <white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>maior: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>Termina em: <white>{l.ends_at.until()}
             {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>cada (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
 
@@ -132,7 +141,8 @@ auctions:
             <yellow>Toque para ver o conteúdo do lote
         "1":
           lore: |-
-            
+            <gold>Leilão
+
             <gray>Lance inicial: <gold>{l.start_price_display}
             <gray>Lances: <white>{l.bid_count} <dark_gray>· <gray>maior: <gold>{l.has_bids ? l.current_bid_display : "-"}
             <gray>Próximo lance a partir de: <yellow>{l.min_bid_display}
@@ -143,7 +153,8 @@ auctions:
             {l.leading ? "<green>Você tem o maior lance" : "<yellow>Clique para dar um lance"}
             {l.buy_now ? "<yellow>Shift + clique: comprar agora por " : ""}{l.buy_now ? l.buy_now_display : ""}
           lore_bedrock: |-
-            
+            <gold>Leilão
+
             <gray>Comprar agora: <gold>{l.buy_now_display}
             <gray>Vendedor: <white>{l.seller}
             <gray>Termina em: <white>{l.ends_at.until()}
@@ -151,8 +162,10 @@ auctions:
             <yellow>Toque para comprar agora
         "2":
           lore: |-
-            
-            <gray>Preço: <gold>{l.price_display}
+            {l.is_auction ? "<gold>Leilão" : "<green>Preço fixo"}
+
+            <gray>{l.is_auction ? "Lance inicial" : "Preço"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>Lances: <white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>maior: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>Termina em: <white>{l.ends_at.until()}
             {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>cada (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
 
@@ -160,7 +173,8 @@ auctions:
             <red>Toque para retirá-lo
         "3":
           lore: |-
-            
+            <gold>Leilão
+
             <gray>Lance inicial: <gold>{l.start_price_display}
             <gray>Lances: <white>{l.bid_count} <dark_gray>· <gray>maior: <gold>{l.has_bids ? l.current_bid_display : "-"}
             <gray>Próximo lance a partir de: <yellow>{l.min_bid_display}
@@ -232,7 +246,8 @@ auctions:
   ah_mine:
     grid:
       lore: |-
-        
+        {l.is_auction ? "<gold>Leilão" : "<green>Preço fixo"}
+
         <gray>{l.is_auction ? "Lance inicial" : "Preço"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
         {l.has_bids ? "<gray>Maior lance: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
         <gray>Termina em: <white>{l.ends_at.until()}

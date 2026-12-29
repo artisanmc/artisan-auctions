@@ -7,7 +7,9 @@ The developer's detail is in `README.md`; size rules are in `AGENTS.md`.
 
 ```
 api/                               what other plugins may call (Java): AuctionsService, AuctionListing, the events
-plugin/                            the Paper plugin (Kotlin)
+plugin/                            the Paper, Folia and Spigot plugin (Kotlin)
+editor/                            the Statistics tab bundled in artisan-editor/ui.js
+e2e/                               the Paper and Folia server harness and bots
 plugin/src/main/resources/module/  standalone menus, dialogs, translations and settings in ModuleFiles.PATHS
 plugin/src/test/resources/legacy/  Bedrock variant for upgrade tests only
 ```
@@ -30,11 +32,12 @@ Packages of `plugin/` (`net.artisanmc.auctions`):
 | (root) | `AuctionsPlugin` (start, wiring), `AuctionsModule` (the Artisan module), `AuctionsServiceImpl` |
 | `market` | The rules, without Bukkit: `Market`, `SellRules`, `Fees`, `ClaimDelivery`, `ListingCache`, the `Ports` |
 | `paper` | Everything Bukkit: `/ah`, the menus' bindings, items, currencies, the claims box |
-| `db` | SQL: schema, migrations, `AuctionStore` |
+| `db` | SQL: schema, migrations, `AuctionStore` and `AuctionRowMapper` |
 | `config` | The settings file read into `AuctionsConfig` |
 | `median` | The median price per item |
 | `sources` | The rows the menus list |
-| `importer` | Import from zAuctionHouse |
+| `importer` | Import from zAuctionHouse, AuctionHouse (Kiranhart) and JSON files |
+| `stats` | Market events and the figures shown in the editor |
 | `files` | The files of the module's project |
 
 ## Where does new code go?

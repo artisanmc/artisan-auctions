@@ -98,9 +98,15 @@ auctions:
       states:
         "0":
           title: <red>Effacer la recherche
+    filter:
+      lore: |-
+        <gray>Clic gauche : filtre suivant
+        <gray>Clic droit : filtre précédent
+      lore_bedrock: "<gray>Toucher : filtre suivant"
     grid:
       lore: |-
-        
+        <green>Prix fixe
+
         <gray>Prix : <gold>{l.price_display}
         <gray>Vendeur : <white>{l.seller}
         <gray>Fin dans : <white>{l.ends_at.until()}
@@ -108,7 +114,8 @@ auctions:
 
         <yellow>Cliquer pour acheter
       lore_bedrock: |-
-        
+        <green>Prix fixe
+
         <gray>Prix : <gold>{l.price_display}
         <gray>Vendeur : <white>{l.seller}
         <gray>Fin dans : <white>{l.ends_at.until()}
@@ -118,8 +125,10 @@ auctions:
       states:
         "0":
           lore: |-
-            
-            <gray>Prix : <gold>{l.price_display}
+            {l.is_auction ? "<gold>Enchère" : "<green>Prix fixe"}
+
+            <gray>{l.is_auction ? "Mise de départ" : "Prix"} : <gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>Offres : <white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>meilleure : <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>Fin dans : <white>{l.ends_at.until()}
             {l.has_median ? "<gray>Médiane : <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>l'unité (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
 
@@ -132,7 +141,8 @@ auctions:
             <yellow>Toucher pour voir le contenu du lot
         "1":
           lore: |-
-            
+            <gold>Enchère
+
             <gray>Mise de départ : <gold>{l.start_price_display}
             <gray>Offres : <white>{l.bid_count} <dark_gray>· <gray>meilleure : <gold>{l.has_bids ? l.current_bid_display : "-"}
             <gray>Prochaine offre dès : <yellow>{l.min_bid_display}
@@ -143,7 +153,8 @@ auctions:
             {l.leading ? "<green>Vous avez la meilleure offre" : "<yellow>Cliquer pour enchérir"}
             {l.buy_now ? "<yellow>Maj-clic : achat immédiat à " : ""}{l.buy_now ? l.buy_now_display : ""}
           lore_bedrock: |-
-            
+            <gold>Enchère
+
             <gray>Achat immédiat : <gold>{l.buy_now_display}
             <gray>Vendeur : <white>{l.seller}
             <gray>Fin dans : <white>{l.ends_at.until()}
@@ -151,8 +162,10 @@ auctions:
             <yellow>Toucher pour acheter tout de suite
         "2":
           lore: |-
-            
-            <gray>Prix : <gold>{l.price_display}
+            {l.is_auction ? "<gold>Enchère" : "<green>Prix fixe"}
+
+            <gray>{l.is_auction ? "Mise de départ" : "Prix"} : <gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>Offres : <white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>meilleure : <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>Fin dans : <white>{l.ends_at.until()}
             {l.has_median ? "<gray>Médiane : <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>l'unité (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
 
@@ -160,7 +173,8 @@ auctions:
             <red>Toucher pour la retirer
         "3":
           lore: |-
-            
+            <gold>Enchère
+
             <gray>Mise de départ : <gold>{l.start_price_display}
             <gray>Offres : <white>{l.bid_count} <dark_gray>· <gray>meilleure : <gold>{l.has_bids ? l.current_bid_display : "-"}
             <gray>Prochaine offre dès : <yellow>{l.min_bid_display}
@@ -232,7 +246,8 @@ auctions:
   ah_mine:
     grid:
       lore: |-
-        
+        {l.is_auction ? "<gold>Enchère" : "<green>Prix fixe"}
+
         <gray>{l.is_auction ? "Mise de départ" : "Prix"} : <gold>{l.is_auction ? l.start_price_display : l.price_display}
         {l.has_bids ? "<gray>Meilleure offre : <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
         <gray>Fin dans : <white>{l.ends_at.until()}

@@ -10,8 +10,8 @@ User docs: [`docs/site/`](docs/site/), published on
 ## For server owners
 
 - **Kinds of listing.** `sales.enabled` and `auctions.enabled` in the **Settings** screen
-  (`settings/config.yml` of the module's project). Both on: the menus show type tabs. Both off: the house
-  is read-only and claims still work.
+  (`settings/config.yml` of the module's project). With both enabled, select a tab or
+  click the active one to cycle filters. With both disabled, players can still collect claims.
 - **Selling.** Hold the item, click *Sell* in `/ah` (or `/ah sell <price>`,
   `/ah auction <opening bid> [duration] [buy-now]`). The listing fee is kept, the sale tax is
   taken from the seller's revenue.
@@ -46,19 +46,23 @@ conditions there or in the editor. An edited file stays yours; Reset puts the mo
 | more active listings | `auctions.limit.<n>`, `auctions.limit.unlimited` |
 | `/ah admin cancel <id>`, `closeall [player]`, `reindex`, `import …` | `auctions.admin` (op) |
 
-### Moving from zAuctionHouse
+### Moving from another auction plugin
 
-Stop the server, remove the zAuctionHouse jar from `plugins/` (keep its folder), start, then
-from the console: `/ah admin import zauctionhouse` (v4) or `/ah admin import zauctionhouse-v3`
-for a dry run, and the same with `confirm` to import. The connection comes from
-zAuctionHouse's own `config.yml` (SQLite, MySQL or MariaDB; v3 also JSON), opened read-only.
+Stop the server, remove the other plugin's jar from `plugins/` (keep its folder), start, then from
+the console a dry run, and the same with `confirm` to import:
 
-Active listings, items bought or expired but not collected, money owed to sellers, and the
-sales history (which feeds the median from day one) are copied. Running it again skips what
-was already imported. Import from one version only: if zAuctionHouse already migrated your v3
-data into v4, use `zauctionhouse`. A currency the dry run reports as unknown is mapped in
-`import.currency_map`. Items stored in zAuctionHouse's pre-1.20.5 NBT form are not read: they
-stay in zAuctionHouse and the report lists them.
+| From | Command |
+|---|---|
+| zAuctionHouse v4 / v3 | `/artisan import auctions:zauctionhouse` / `auctions:zauctionhouse-v3` |
+| AuctionHouse (Kiranhart) | `/artisan import auctions:auctionhouse` |
+| anything else | `/artisan import auctions:json <file>`, the `auctions/1` file of `docs/site/recipes/import-file.md` |
+
+The source is opened read-only from its own `config.yml`. The report lists what would be imported
+and what stays in the source, and why. Running it again skips what was already imported. A batch
+can be rolled back with `/artisan import rollback <batch>`. Changes made by players are kept.
+`/ah admin import <source> [confirm]` forwards plugin imports to Artisan and requires `artisan.admin.import`.
+A currency the dry run reports as unknown is mapped in `import.currency_map`. Recipes:
+`docs/site/recipes/`.
 
 ## For developers
 
@@ -71,10 +75,10 @@ AuctionsService auctions = Bukkit.getServicesManager().load(AuctionsService.clas
 auctions.medianPrice(stack, "vault").ifPresent(m -> ...);
 ```
 
-Every action fires a cancellable event first, on the main thread, before any money or item
-moves: `AuctionPreListEvent` (price, opening bid and duration can be changed; the known
+Every action fires a cancellable event first, before any money or item moves (on Folia,
+`AuctionPreListEvent` on the seller's region thread, the others on the global region thread): `AuctionPreListEvent` (price, opening bid and duration can be changed; the known
 median is given), `AuctionPrePurchaseEvent`, `AuctionPreBidEvent`, `AuctionPreCancelEvent`.
-`deny(Component)` cancels with a message for the player. Outcomes follow:
+Use `denyText(String)` on all servers or `deny(Component)` on Paper to send a refusal message. Outcomes follow:
 `AuctionListedEvent`, `AuctionSoldEvent`, `AuctionBidPlacedEvent`, `AuctionOutbidEvent`,
 `AuctionExpiredEvent`, `AuctionCancelledEvent`, `AuctionClaimedEvent`.
 
@@ -87,7 +91,8 @@ Menus can read `auctions:listings` (params `tab`, `sort`, `search`), `auctions:m
 | Module | What it is |
 |---|---|
 | `api/` | `artisan-auctions-api`: `AuctionsService`, `AuctionCurrency`, `AuctionListing`, `MedianPrice`, the events. |
-| `plugin/` | The Paper plugin `ArtisanAuctions` (Kotlin). `depend: [Artisan]`. |
+| `plugin/` | The Paper, Folia and Spigot plugin `ArtisanAuctions` (Kotlin). `depend: [Artisan]`. |
+| `editor/` | The Auctions tab of the editor's Statistics (TypeScript + React against `@artisan/editor-sdk`, vendored in `editor/vendor/`). `cd editor && npm ci && npm test && npm run build` writes `plugin/src/main/resources/artisan-editor/ui.js`, which is committed (CI checks it). Raising the SDK = new `vendor/*.tgz`, `package.json`, `AuctionsModule.EDITOR_SDK` and a build, in one commit. |
 
 Inside the plugin, Bukkit stays at the edge so the rules are tested without a server:
 
@@ -95,11 +100,15 @@ Inside the plugin, Bukkit stays at the edge so the rules are tested without a se
   items). Money and items always move in an order where a failure ends in the claims box:
   a buyer's charge is journaled (`artisan_auctions_payments`) before it is taken, every close is a
   compare-and-swap on the listing's version, and a claim is marked taken before it is given.
-- `median/`: price keys, the median and its cache. `importer/`: replayable imports.
+- `median/`: price keys, the median and its cache. `importer/`: replayable imports (readers of each
+  source, the `auctions/1` file, SNBT items), registered with Artisan's `/artisan import` by
+  `paper/ArtisanImports`; each record carries its batch in `import_map` for the rollback.
 - `db/`: SQL and forward-only migrations of the `artisan_auctions_*` tables (Artisan's `database.table-prefix` +
   `auctions_`), in the suite's shared database (`api.database`).
 - `paper/`: the Paper side: item serialization, currencies, events, menu repaints, `/ah`,
   data sources and module commands.
+- `stats/` records the market's events and calculates the `auctions:market` figure.
+  `paper/ArtisanStats` registers the public event names and dimensions with Artisan.
 - `plugin/src/main/resources/module/` holds the `auctions` project's menus, dialogs, texts and settings.
   `files/ModuleFiles` registers them as a system template. Artisan adds new files and merges updates
   while preserving local edits and deletions. List a new file in `ModuleFiles.PATHS` and raise
@@ -108,14 +117,18 @@ Inside the plugin, Bukkit stays at the edge so the rules are tested without a se
 
 ## Build
 
-Requires Artisan 2.0.0 or later. Paper only: the plugin is not
-marked for Folia. `artisan-core-api` comes from `repo.artisanmc.net/releases`; for an unreleased
-version, publish it locally first:
+Requires Artisan 2.0.0 or later. Paper and Folia use Paper's byte serialization.
+Spigot stores Bukkit YAML with a `yaml:` prefix and cannot read items serialized on Paper.
+Gradle resolves `artisan-core-api` from `repo.artisanmc.net/releases`. For an unreleased
+version, publish the API locally before building.
 
 ```bash
 cd ../artisan/plugin && ./gradlew :artisan-api:publishToMavenLocal -PapiVersion=2.0.0
 cd ../../artisan-auctions && ./gradlew build   # → plugin/build/libs/ArtisanAuctions-<version>.jar
 ```
+
+Before a release, play it in game on Paper and on Folia: `e2e/run.sh paper <Artisan jar>`, then
+`e2e/run.sh folia <Artisan jar>` (see [`e2e/`](e2e/README.md)).
 
 Kotlin's stdlib is not shaded: it comes from Artisan, which ships it under its own names.
 Keep the Kotlin version equal to Artisan's (2.0.21).

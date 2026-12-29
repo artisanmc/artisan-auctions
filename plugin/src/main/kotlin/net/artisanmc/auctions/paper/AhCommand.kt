@@ -6,6 +6,7 @@ import net.artisanmc.modules.api.playercommand.PlayerCommandContext
 import net.artisanmc.modules.api.playercommand.PlayerCommandDeclaration
 import net.artisanmc.modules.api.playercommand.PlayerCommandExecutor
 import org.bukkit.Bukkit
+import org.bukkit.OfflinePlayer
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
@@ -15,10 +16,11 @@ import org.bukkit.event.player.PlayerQuitEvent
 
 /**
  * `/ah` and its subcommands, declared to Artisan: it parses, completes and checks the
- * permission; the admin may rename `/ah`, add aliases, a cooldown or conditions with a
- * `command_override/v1` file targeting [ID]. Everything a player can do here is also
+ * permission. Artisan writes it as `commands/ah.yml` of the module's project: the admin renames
+ * `/ah`, adds aliases, a cooldown or conditions there. Everything a player can do here is also
  * reachable from the menus. `/ah`, `/ah mine` and `/ah claim` only open a menu: declared with
- * `opensMenu`, their file says `open_menu` and the editor draws the link.
+ * `opensMenu`, their file says `open_menu` and the editor draws the link; the others call their
+ * code ([ID] and its children, `module_command`).
  */
 object AhCommand {
     const val ID = "auctions:ah"
@@ -28,7 +30,12 @@ object AhCommand {
             .name("ah")
             .aliases("auctionhouse", "hdv")
             .permission(AuctionHouse.PERM_USE)
-            .description(mapOf("en" to "Open the auction house", "fr" to "Ouvrir l'hôtel des ventes"))
+            .description(mapOf(
+                "en" to "Open the auction house", "fr" to "Ouvrir l'hôtel des ventes",
+                "de" to "Das Auktionshaus öffnen", "es" to "Abrir la casa de subastas",
+                "pl" to "Otwórz dom aukcyjny", "pt" to "Abrir a casa de leilões",
+                "ru" to "Открыть аукцион", "zh" to "打开拍卖行",
+            ))
             .opensMenu(house.menu(AuctionHouse.MENU_MAIN))
             .child(sub("sell", AuctionHouse.PERM_SELL)
                 .argument(CommandArgument.string("price").optional())
@@ -117,18 +124,25 @@ class AdminCommands(private val house: AuctionHouse, private val imports: Import
 
     fun closeAll(p: Player, name: String?) {
         val seller = name?.let {
-            Bukkit.getOfflinePlayerIfCached(it)?.uniqueId ?: return p.sendMessage("Unknown player $it")
+            cachedOfflinePlayer(it)?.uniqueId ?: return p.sendMessage("Unknown player $it")
         }
         p.sendMessage("Cancelling ${house.cancelAll(p, seller)} listing(s); items go to the sellers' claims")
     }
 
     fun reindex(sender: CommandSender) {
         sender.sendMessage("Reindexing price keys in the background…")
-        house.reindex { sender.sendMessage(it) }
+        house.maintenance.reindex { sender.sendMessage(it) }
     }
 }
 
 class PlayerListener(private val house: AuctionHouse) : Listener {
     @EventHandler fun onJoin(e: PlayerJoinEvent) = house.join(e.player)
     @EventHandler fun onQuit(e: PlayerQuitEvent) = house.quit(e.player)
+}
+
+/** A player the server has seen, by name, without a Mojang lookup. Paper indexes them; Spigot is scanned. */
+internal fun cachedOfflinePlayer(name: String): OfflinePlayer? = try {
+    Bukkit.getOfflinePlayerIfCached(name)
+} catch (_: NoSuchMethodError) {
+    Bukkit.getOfflinePlayers().firstOrNull { it.name.equals(name, ignoreCase = true) }
 }

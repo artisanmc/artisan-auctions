@@ -5,13 +5,14 @@ import net.artisanmc.auctions.config.ConfigStore
 import net.artisanmc.auctions.db.AuctionStore
 import net.artisanmc.auctions.db.Migrations
 import net.artisanmc.auctions.db.Schema
+import net.artisanmc.auctions.files.ModuleFiles
 import net.artisanmc.auctions.paper.AdminCommands
 import net.artisanmc.auctions.paper.AhCommand
 import net.artisanmc.auctions.paper.AuctionHouse
 import net.artisanmc.auctions.paper.Currencies
 import net.artisanmc.auctions.paper.Imports
+import net.artisanmc.auctions.paper.PaperItems
 import net.artisanmc.auctions.paper.PlayerListener
-import net.artisanmc.auctions.files.ModuleFiles
 import net.artisanmc.modules.api.Artisan
 import org.bukkit.plugin.ServicePriority
 import org.bukkit.plugin.java.JavaPlugin
@@ -36,6 +37,7 @@ class AuctionsPlugin : JavaPlugin() {
             return
         }
         serverId = loadServerId()
+        PaperItems.text = api.text
 
         try {
             dataSource = api.database.dataSource(this)
@@ -51,18 +53,16 @@ class AuctionsPlugin : JavaPlugin() {
         val currencies = Currencies(server.servicesManager)
         val house = AuctionHouse(this, api, project, serverId, AuctionStore(dataSource, tablePrefix), currencies) { configStore.current }
         this.house = house
-        val admin = AdminCommands(house, Imports(this, house, currencies))
-        api.modules.register(AuctionsModule(configStore, currencies, logger, house) { AhCommand.declaration(house, admin) })
+        val imports = Imports(this, house, currencies)
+        val admin = AdminCommands(house, imports)
+        api.modules.register(AuctionsModule(configStore, currencies, logger, house, imports) { AhCommand.declaration(house, admin) })
         server.servicesManager.register(AuctionsService::class.java, AuctionsServiceImpl(configStore, house), this, ServicePriority.Normal)
 
         server.pluginManager.registerEvents(PlayerListener(house), this)
         house.start()
-        server.scheduler.runTaskTimer(this, Runnable { house.tick() }, EXPIRY_TICKS, EXPIRY_TICKS)
-        server.scheduler.runTaskTimer(this, Runnable { house.purgeStaleClaims() }, PURGE_TICKS, PURGE_TICKS)
     }
 
     override fun onDisable() {
-        server.scheduler.cancelTasks(this)
         house?.stop()
         house = null
         server.servicesManager.unregisterAll(this)
@@ -85,9 +85,5 @@ class AuctionsPlugin : JavaPlugin() {
     companion object {
         const val MIN_CORE_API = "2.0.0"
         const val MIN_ARTISAN_VERSION = "2.0.0"
-        /** Ends due listings every 5 s. */
-        const val EXPIRY_TICKS = 100L
-        /** Purges claims past their retention every hour. */
-        const val PURGE_TICKS = 72_000L
     }
 }

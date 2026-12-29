@@ -69,7 +69,7 @@ Durations are written `90s`, `15m`, `48h`, `30d`, or combined (`1h 30m`).
 
 | Key | Type | Default | Effect |
 |---|---|---|---|
-| `sales.enabled` | boolean | `true` | Fixed-price sales. With auctions on too, the menus show type tabs; both off, the house is read-only and claims still work. |
+| `sales.enabled` | boolean | `true` | Fixed-price sales. When both kinds are enabled, select a tab or tap the active tab to cycle filters. With both off, players can still collect claims. |
 | `sales.duration` | duration | `48h` | Time before an unsold item goes back to the seller's claims. |
 | `sales.min_price`, `sales.max_price` | number | `1`, `1000000000` | Price bounds. |
 | `auctions.enabled` | boolean | `true` | Timed auctions. |

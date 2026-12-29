@@ -30,11 +30,22 @@ elements:
     material: GRAY_STAINED_GLASS_PANE
     title: " "
     states:
-      - id: selected
-        if: [ { expression: "settings[0].both && tab == \"all\"" } ]
+      - id: touch_selected
+        if: [ { client_is: bedrock }, { expression: "settings[0].both && tab == \"all\"" } ]
         material: NETHER_STAR
         enchanted: true
         title: "{i18n:auctions.ah_main.tab_all.states.0.title}"
+        lore: "{i18n:auctions.ah_main.filter.lore_bedrock}"
+        click: { left: [ { set_arg_cycle_next: { arg: tab, list: "all,sale,auction" } } ] }
+      - id: selected
+        if: [ { client_is: java }, { expression: "settings[0].both && tab == \"all\"" } ]
+        material: NETHER_STAR
+        enchanted: true
+        title: "{i18n:auctions.ah_main.tab_all.states.0.title}"
+        lore: "{i18n:auctions.ah_main.filter.lore}"
+        click:
+          left: [ { set_arg_cycle_next: { arg: tab, list: "all,sale,auction" } } ]
+          right: [ { set_arg_cycle_prev: { arg: tab, list: "all,sale,auction" } } ]
       - id: available
         if: [ { expression: "settings[0].both" } ]
         material: NETHER_STAR
@@ -45,11 +56,22 @@ elements:
     material: GRAY_STAINED_GLASS_PANE
     title: " "
     states:
-      - id: selected
-        if: [ { expression: "settings[0].both && tab == \"sale\"" } ]
+      - id: touch_selected
+        if: [ { client_is: bedrock }, { expression: "settings[0].both && tab == \"sale\"" } ]
         material: EMERALD
         enchanted: true
         title: "{i18n:auctions.common.fixed_price}"
+        lore: "{i18n:auctions.ah_main.filter.lore_bedrock}"
+        click: { left: [ { set_arg_cycle_next: { arg: tab, list: "all,sale,auction" } } ] }
+      - id: selected
+        if: [ { client_is: java }, { expression: "settings[0].both && tab == \"sale\"" } ]
+        material: EMERALD
+        enchanted: true
+        title: "{i18n:auctions.common.fixed_price}"
+        lore: "{i18n:auctions.ah_main.filter.lore}"
+        click:
+          left: [ { set_arg_cycle_next: { arg: tab, list: "all,sale,auction" } } ]
+          right: [ { set_arg_cycle_prev: { arg: tab, list: "all,sale,auction" } } ]
       - id: available
         if: [ { expression: "settings[0].both" } ]
         material: EMERALD
@@ -60,12 +82,24 @@ elements:
     material: GRAY_STAINED_GLASS_PANE
     title: " "
     states:
-      - id: selected
-        if: [ { expression: "settings[0].both && tab == \"auction\"" } ]
+      - id: touch_selected
+        if: [ { client_is: bedrock }, { expression: "settings[0].both && tab == \"auction\"" } ]
         material: GOLDEN_AXE
         enchanted: true
         hide: [ attributes ]
         title: "{i18n:auctions.ah_main.tab_auction.states.0.title}"
+        lore: "{i18n:auctions.ah_main.filter.lore_bedrock}"
+        click: { left: [ { set_arg_cycle_next: { arg: tab, list: "all,sale,auction" } } ] }
+      - id: selected
+        if: [ { client_is: java }, { expression: "settings[0].both && tab == \"auction\"" } ]
+        material: GOLDEN_AXE
+        enchanted: true
+        hide: [ attributes ]
+        title: "{i18n:auctions.ah_main.tab_auction.states.0.title}"
+        lore: "{i18n:auctions.ah_main.filter.lore}"
+        click:
+          left: [ { set_arg_cycle_next: { arg: tab, list: "all,sale,auction" } } ]
+          right: [ { set_arg_cycle_prev: { arg: tab, list: "all,sale,auction" } } ]
       - id: available
         if: [ { expression: "settings[0].both" } ]
         material: GOLDEN_AXE

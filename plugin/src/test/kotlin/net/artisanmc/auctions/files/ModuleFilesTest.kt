@@ -1,5 +1,7 @@
 package net.artisanmc.auctions.files
 
+import net.artisanmc.auctions.AuctionsModule
+import net.artisanmc.auctions.AuctionsPlugin
 import net.artisanmc.modules.api.project.ProjectContentApi
 import net.artisanmc.modules.api.project.ProjectMigration
 import java.io.File
@@ -24,6 +26,33 @@ class ModuleFilesTest {
             assertFalse(files.any { it.startsWith("legacy/") })
             assertEquals(template.paths.map { root + it }.sorted(), files.filter { it.startsWith(root) }.sorted())
             assertContains(files, "config.yml")
+        }
+    }
+
+    @Test fun `the Folia jar declares its Artisan API and includes the statistics tab`() {
+        JarFile(System.getProperty("pluginJar")).use { jar ->
+            fun read(path: String) = jar.getInputStream(jar.getJarEntry(path)).bufferedReader().use { it.readText() }
+            assertEquals(AuctionsPlugin.MIN_CORE_API, read("META-INF/artisan-api-version").trim())
+            assertContains(read("plugin.yml"), "folia-supported: true")
+            assertTrue(read(AuctionsModule.EDITOR_BUNDLE).isNotBlank())
+        }
+    }
+
+    @Test fun `untouched manifests from both published language sets adopt the project source language`() {
+        for (extra in listOf("", "  - de\n  - es\n")) {
+            val old = "schema: module/v1\ndefault_lang: en\nlanguages:\n  - en\n  - fr\n${extra}lore_max_width: 240\n"
+            val change = ModuleFiles.migrate(mapOf("artisan-module.yml" to old)).single()
+            assertEquals("artisan-module.yml", change.path)
+            assertEquals(old, change.previous?.decodeToString())
+            assertEquals(ModuleFiles.MODULE_FILE, change.replacement?.decodeToString())
+        }
+        assertTrue(ModuleFiles.migrate(mapOf("artisan-module.yml" to ModuleFiles.MODULE_FILE)).isEmpty())
+    }
+
+    @Test fun `an owner’s manifest stays in place under each legacy name`() {
+        val edited = "schema: module/v1\ndefault_lang: fr\nlanguages:\n  - fr\n  - en\nlore_max_width: 240\n"
+        for (name in listOf("artisan-module.yml", "manifest.yml", "manifest.yaml")) {
+            assertTrue(ModuleFiles.migrate(mapOf(name to edited)).isEmpty())
         }
     }
 

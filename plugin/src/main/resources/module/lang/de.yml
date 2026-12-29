@@ -98,9 +98,15 @@ auctions:
       states:
         "0":
           title: <red>Suche löschen
+    filter:
+      lore: |-
+        <gray>Linksklick: nächster Filter
+        <gray>Rechtsklick: vorheriger Filter
+      lore_bedrock: "<gray>Tippen: nächster Filter"
     grid:
       lore: |-
-        
+        <green>Festpreis
+
         <gray>Preis: <gold>{l.price_display}
         <gray>Verkäufer: <white>{l.seller}
         <gray>Endet in: <white>{l.ends_at.until()}
@@ -108,7 +114,8 @@ auctions:
 
         <yellow>Klicken zum Kaufen
       lore_bedrock: |-
-        
+        <green>Festpreis
+
         <gray>Preis: <gold>{l.price_display}
         <gray>Verkäufer: <white>{l.seller}
         <gray>Endet in: <white>{l.ends_at.until()}
@@ -118,8 +125,10 @@ auctions:
       states:
         "0":
           lore: |-
-            
-            <gray>Preis: <gold>{l.price_display}
+            {l.is_auction ? "<gold>Auktion" : "<green>Festpreis"}
+
+            <gray>{l.is_auction ? "Startgebot" : "Preis"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>Gebote: <white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>höchstes: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>Endet in: <white>{l.ends_at.until()}
             {l.has_median ? "<gray>Median: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>pro Stück (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
 
@@ -132,7 +141,8 @@ auctions:
             <yellow>Tippen, um den Inhalt des Loses zu sehen
         "1":
           lore: |-
-            
+            <gold>Auktion
+
             <gray>Startgebot: <gold>{l.start_price_display}
             <gray>Gebote: <white>{l.bid_count} <dark_gray>· <gray>höchstes: <gold>{l.has_bids ? l.current_bid_display : "-"}
             <gray>Nächstes Gebot ab: <yellow>{l.min_bid_display}
@@ -143,7 +153,8 @@ auctions:
             {l.leading ? "<green>Du hast das höchste Gebot" : "<yellow>Klicken zum Bieten"}
             {l.buy_now ? "<yellow>Shift-Klick: sofort kaufen für " : ""}{l.buy_now ? l.buy_now_display : ""}
           lore_bedrock: |-
-            
+            <gold>Auktion
+
             <gray>Sofort kaufen: <gold>{l.buy_now_display}
             <gray>Verkäufer: <white>{l.seller}
             <gray>Endet in: <white>{l.ends_at.until()}
@@ -151,8 +162,10 @@ auctions:
             <yellow>Tippen zum Sofortkauf
         "2":
           lore: |-
-            
-            <gray>Preis: <gold>{l.price_display}
+            {l.is_auction ? "<gold>Auktion" : "<green>Festpreis"}
+
+            <gray>{l.is_auction ? "Startgebot" : "Preis"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>Gebote: <white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>höchstes: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>Endet in: <white>{l.ends_at.until()}
             {l.has_median ? "<gray>Median: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>pro Stück (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
 
@@ -160,7 +173,8 @@ auctions:
             <red>Tippen zum Zurückziehen
         "3":
           lore: |-
-            
+            <gold>Auktion
+
             <gray>Startgebot: <gold>{l.start_price_display}
             <gray>Gebote: <white>{l.bid_count} <dark_gray>· <gray>höchstes: <gold>{l.has_bids ? l.current_bid_display : "-"}
             <gray>Nächstes Gebot ab: <yellow>{l.min_bid_display}
@@ -232,7 +246,8 @@ auctions:
   ah_mine:
     grid:
       lore: |-
-        
+        {l.is_auction ? "<gold>Auktion" : "<green>Festpreis"}
+
         <gray>{l.is_auction ? "Startgebot" : "Preis"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
         {l.has_bids ? "<gray>Höchstes Gebot: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
         <gray>Endet in: <white>{l.ends_at.until()}

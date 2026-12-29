@@ -2,6 +2,7 @@ package net.artisanmc.auctions.files
 
 import net.artisanmc.auctions.AuctionsModule
 import net.artisanmc.modules.api.project.ProjectContentApi
+import net.artisanmc.modules.api.project.ProjectEdit
 import net.artisanmc.modules.api.project.SettingsFiles
 import net.artisanmc.modules.api.template.TemplateDeclaration
 import java.io.File
@@ -11,7 +12,7 @@ object ModuleFiles {
     const val ROOT = "module"
     const val TEMPLATE = "auctions_files"
     /** Raise it whenever a file of [PATHS] changes: untouched copies follow, edited ones merge. */
-    const val VERSION = 9
+    const val VERSION = 10
     private const val SETTINGS = "settings/config.yml"
 
     val PATHS = listOf(
@@ -60,12 +61,22 @@ source_lang: en
 lore_max_width: 240
 """
 
+    private val shippedManifests = setOf(
+        "schema: module/v1\ndefault_lang: en\nlanguages:\n  - en\n  - fr\nlore_max_width: 240\n",
+        "schema: module/v1\ndefault_lang: en\nlanguages:\n  - en\n  - fr\n  - de\n  - es\nlore_max_width: 240\n",
+    )
+
+    internal fun migrate(files: Map<String, String>): List<ProjectEdit> {
+        val changes = SettingsFiles.migrate(files, AuctionsModule.CONFIG_ID)
+        val manifest = files["artisan-module.yml"]
+        if (manifest !in shippedManifests) return changes
+        return changes + ProjectEdit.text("artisan-module.yml", manifest, MODULE_FILE)
+    }
+
     fun register(projects: ProjectContentApi, pluginDir: File): String {
         val legacy = pluginDir.resolve("artisan_module").takeIf { it.isDirectory }
             ?: pluginDir.resolve("editor").takeIf { it.isDirectory }
         val defaults = mapOf("artisan-module.yml" to MODULE_FILE.toByteArray())
-        return projects.registerModuleProject(AuctionsModule.ID, AuctionsModule.ID, defaults, legacy) { files ->
-            SettingsFiles.migrate(files, AuctionsModule.CONFIG_ID)
-        }
+        return projects.registerModuleProject(AuctionsModule.ID, AuctionsModule.ID, defaults, legacy, ::migrate)
     }
 }
