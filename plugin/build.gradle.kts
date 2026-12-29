@@ -33,6 +33,9 @@ dependencies {
 }
 
 tasks.test {
+    val pluginJar = tasks.shadowJar.flatMap { it.archiveFile }
+    inputs.file(pluginJar)
+    systemProperty("pluginJar", pluginJar.get().asFile)
     useJUnitPlatform()
 }
 

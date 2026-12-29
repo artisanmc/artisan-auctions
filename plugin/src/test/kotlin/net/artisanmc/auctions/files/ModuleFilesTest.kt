@@ -5,6 +5,7 @@ import net.artisanmc.modules.api.project.ProjectMigration
 import java.io.File
 import java.lang.reflect.Proxy
 import java.nio.file.Files
+import java.util.jar.JarFile
 import kotlin.test.*
 
 class ModuleFilesTest {
@@ -12,14 +13,18 @@ class ModuleFilesTest {
 
     @AfterTest fun cleanup() { root.deleteRecursively() }
 
-    @Test fun `the template ships every file of the resources folder, as a system template`() {
-        val dir = File(javaClass.getResource("/${ModuleFiles.ROOT}")!!.toURI())
-        val shipped = dir.walkTopDown().filter { it.isFile }.map { it.relativeTo(dir).invariantSeparatorsPath }.sorted().toList()
-        assertEquals(shipped, ModuleFiles.PATHS.sorted())
-
+    @Test fun `the plugin jar ships the standalone system template with no legacy variants`() {
         val template = ModuleFiles.template(javaClass.classLoader)
         assertTrue(template.isSystem)
-        assertEquals(ModuleFiles.PATHS.toSet(), template.paths.toSet())
+        assertEquals(mapOf("menus" to 4, "dialogs" to 7, "lang" to 8, "settings" to 1),
+            template.paths.groupingBy { it.substringBefore('/') }.eachCount())
+        val root = "${ModuleFiles.ROOT}/"
+        JarFile(System.getProperty("pluginJar")).use { jar ->
+            val files = jar.entries().asSequence().filterNot { it.isDirectory }.map { it.name }.toList()
+            assertFalse(files.any { it.startsWith("legacy/") })
+            assertEquals(template.paths.map { root + it }.sorted(), files.filter { it.startsWith(root) }.sorted())
+            assertContains(files, "config.yml")
+        }
     }
 
     private fun settings(files: Map<String, String>, registered: Boolean = true): ModuleFiles.Settings {

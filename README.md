@@ -100,10 +100,9 @@ Inside the plugin, Bukkit stays at the edge so the rules are tested without a se
   `auctions_`), in the suite's shared database (`api.database`).
 - `paper/`: the Paper side: item serialization, currencies, events, menu repaints, `/ah`,
   data sources and module commands.
-- `src/main/resources/module/`: the `auctions` project's menus, dialogs, texts and settings,
-  registered as a system template by `files/ModuleFiles`:
-  a missing file is written again, an untouched one follows each new version, an edited one
-  stays the admin's until Reset. List a new file in `ModuleFiles.PATHS` and raise
+- `plugin/src/main/resources/module/` holds the `auctions` project's menus, dialogs, texts and settings.
+  `files/ModuleFiles` registers them as a system template. Artisan adds new files and merges updates
+  while preserving local edits and deletions. List a new file in `ModuleFiles.PATHS` and raise
   `ModuleFiles.VERSION` when one changes. Artisan adopts an existing `artisan_module/` or
   `editor/` directory from the plugin's data directory on upgrade.
 
@@ -123,9 +122,12 @@ Keep the Kotlin version equal to Artisan's (2.0.21).
 
 ## Bedrock
 
-A Bedrock player (Geyser) only sends one click, the tap. `ah_main` puts actions on the right and
-shift clicks, so it ships in a `bedrock` variant (`variants/bedrock/` of the module's project,
-declared in its `variants.yml`), which the server shows to Bedrock players when the menu opens: a button of the bottom bar picks what a tap on a listing does (buy or bid, buy an auction
-now, see the lot's contents) and another clears the search. It needs no resource pack.
+The main menu (`menus/ah_main.yml`) uses `client_is: bedrock` to put every action on a tap.
+A button in the bottom bar cycles through viewing a lot, buying an auction immediately
+and the default action (buy or bid, or withdraw your own listing). The search bar has a
+separate clear button while a search is active. Tap the hopper to cycle through sort orders.
 
-The three other menus only use the left click: Bedrock players get them as they are.
+On Java the extra slots show the glass border. Right-click and shift-click shortcuts stay
+available. Both clients use the same main menu on a new server, with or without a resource pack
+or theme. Upgrades leave existing `variants.yml` and `variants/bedrock/` files in place. Server rules
+can still select that older menu.

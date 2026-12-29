@@ -20,7 +20,7 @@ inputs:
       params: { tab: "{tab}", sort: "{sort}", search: "{search}" }
 elements:
   - id: border
-    positions: "0,1,6,7,9,17,18,26,27,35,36,44,47,51"
+    positions: "0-1,7,9,17-18,26-27,35-36,44,51"
     material: GRAY_STAINED_GLASS_PANE
     title: " "
 
@@ -30,11 +30,13 @@ elements:
     material: GRAY_STAINED_GLASS_PANE
     title: " "
     states:
-      - if: [ { expression: "settings[0].both && tab == \"all\"" } ]
+      - id: selected
+        if: [ { expression: "settings[0].both && tab == \"all\"" } ]
         material: NETHER_STAR
         enchanted: true
         title: "{i18n:auctions.ah_main.tab_all.states.0.title}"
-      - if: [ { expression: "settings[0].both" } ]
+      - id: available
+        if: [ { expression: "settings[0].both" } ]
         material: NETHER_STAR
         title: "{i18n:auctions.ah_main.tab_all.states.1.title}"
         click: { left: [ { set_arg: { arg: tab, value: "all" } } ] }
@@ -43,11 +45,13 @@ elements:
     material: GRAY_STAINED_GLASS_PANE
     title: " "
     states:
-      - if: [ { expression: "settings[0].both && tab == \"sale\"" } ]
+      - id: selected
+        if: [ { expression: "settings[0].both && tab == \"sale\"" } ]
         material: EMERALD
         enchanted: true
         title: "{i18n:auctions.common.fixed_price}"
-      - if: [ { expression: "settings[0].both" } ]
+      - id: available
+        if: [ { expression: "settings[0].both" } ]
         material: EMERALD
         title: "{i18n:auctions.ah_main.tab_sale.states.1.title}"
         click: { left: [ { set_arg: { arg: tab, value: "sale" } } ] }
@@ -56,12 +60,14 @@ elements:
     material: GRAY_STAINED_GLASS_PANE
     title: " "
     states:
-      - if: [ { expression: "settings[0].both && tab == \"auction\"" } ]
+      - id: selected
+        if: [ { expression: "settings[0].both && tab == \"auction\"" } ]
         material: GOLDEN_AXE
         enchanted: true
         hide: [ attributes ]
         title: "{i18n:auctions.ah_main.tab_auction.states.0.title}"
-      - if: [ { expression: "settings[0].both" } ]
+      - id: available
+        if: [ { expression: "settings[0].both" } ]
         material: GOLDEN_AXE
         hide: [ attributes ]
         title: "{i18n:auctions.ah_main.tab_auction.states.1.title}"
@@ -76,7 +82,21 @@ elements:
       left: [ { open_dialog: ah_search } ]
       right: [ { set_arg: { arg: search, value: "" } } ]
     states:
-      - if: [ { expression: "search != \"\"" } ]
+      - id: touch_active
+        if: [ { client_is: bedrock }, { expression: 'search != ""' } ]
+        material: NAME_TAG
+        enchanted: true
+        title: "{i18n:auctions.ah_main.search.states.0.title}"
+        lore: "{i18n:auctions.ah_main.search.states.0.lore_bedrock}"
+        click: { left: [ { open_dialog: ah_search } ] }
+      - id: touch
+        if: [ { client_is: bedrock } ]
+        material: NAME_TAG
+        title: "{i18n:auctions.ah_main.search.title}"
+        lore: "{i18n:auctions.ah_main.search.lore_bedrock}"
+        click: { left: [ { open_dialog: ah_search } ] }
+      - id: active
+        if: [ { expression: "search != \"\"" } ]
         material: NAME_TAG
         enchanted: true
         title: "{i18n:auctions.ah_main.search.states.0.title}"
@@ -84,6 +104,17 @@ elements:
         click:
           left: [ { open_dialog: ah_search } ]
           right: [ { set_arg: { arg: search, value: "" } } ]
+
+  - id: clear_search
+    positions: 6
+    material: GRAY_STAINED_GLASS_PANE
+    title: " "
+    states:
+      - id: touch_active
+        if: [ { client_is: bedrock }, { expression: 'search != ""' } ]
+        material: BARRIER
+        title: "{i18n:auctions.ah_main.clear_search.states.0.title}"
+        click: { left: [ { set_arg: { arg: search, value: "" } } ] }
 
   - id: sort
     positions: 8
@@ -94,21 +125,52 @@ elements:
       left: [ { set_arg_cycle_next: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
       right: [ { set_arg_cycle_prev: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
     states:
-      - if: [ { expression: "sort == \"price_asc\"" } ]
+      - id: touch_price_asc
+        if: [ { client_is: bedrock }, { expression: 'sort == "price_asc"' } ]
+        material: HOPPER
+        title: "{i18n:auctions.ah_main.sort.states.0.title}"
+        lore: "{i18n:auctions.ah_main.sort.lore_bedrock}"
+        click:
+          left: [ { set_arg_cycle_next: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
+      - id: touch_price_desc
+        if: [ { client_is: bedrock }, { expression: 'sort == "price_desc"' } ]
+        material: HOPPER
+        title: "{i18n:auctions.ah_main.sort.states.1.title}"
+        lore: "{i18n:auctions.ah_main.sort.lore_bedrock}"
+        click:
+          left: [ { set_arg_cycle_next: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
+      - id: touch_ending
+        if: [ { client_is: bedrock }, { expression: 'sort == "ending"' } ]
+        material: HOPPER
+        title: "{i18n:auctions.ah_main.sort.states.2.title}"
+        lore: "{i18n:auctions.ah_main.sort.lore_bedrock}"
+        click:
+          left: [ { set_arg_cycle_next: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
+      - id: touch_newest
+        if: [ { client_is: bedrock } ]
+        material: HOPPER
+        title: "{i18n:auctions.ah_main.sort.title}"
+        lore: "{i18n:auctions.ah_main.sort.lore_bedrock}"
+        click:
+          left: [ { set_arg_cycle_next: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
+      - id: price_asc
+        if: [ { expression: "sort == \"price_asc\"" } ]
         material: HOPPER
         title: "{i18n:auctions.ah_main.sort.states.0.title}"
         lore: "{i18n:auctions.ah_main.sort.lore}"
         click:
           left: [ { set_arg_cycle_next: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
           right: [ { set_arg_cycle_prev: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
-      - if: [ { expression: "sort == \"price_desc\"" } ]
+      - id: price_desc
+        if: [ { expression: "sort == \"price_desc\"" } ]
         material: HOPPER
         title: "{i18n:auctions.ah_main.sort.states.1.title}"
         lore: "{i18n:auctions.ah_main.sort.lore}"
         click:
           left: [ { set_arg_cycle_next: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
           right: [ { set_arg_cycle_prev: { arg: sort, list: "newest,price_asc,price_desc,ending" } } ]
-      - if: [ { expression: "sort == \"ending\"" } ]
+      - id: ending
+        if: [ { expression: "sort == \"ending\"" } ]
         material: HOPPER
         title: "{i18n:auctions.ah_main.sort.states.2.title}"
         lore: "{i18n:auctions.ah_main.sort.lore}"
@@ -128,7 +190,49 @@ elements:
       shift_right:
         - open_menu: { menu_id: ah_lot, context: { id: "{l.id}" } }
     states:
-      - if: [ { expression: "l.own" } ]
+      # View also applies to the player's own listings. Buy now requires another seller's auction.
+      - id: touch_view
+        if:
+          - client_is: bedrock
+          - placeholder_equals: { placeholder: "{mode}", value: "view" }
+        item: "{l.icon}"
+        lore: "{i18n:auctions.ah_main.grid.states.0.lore_bedrock}"
+        click:
+          left:
+            - open_menu: { menu_id: ah_lot, context: { id: "{l.id}" } }
+      - id: touch_buy_now
+        if:
+          - client_is: bedrock
+          - expression: "l.is_auction && l.buy_now && !l.own"
+          - placeholder_equals: { placeholder: "{mode}", value: "buy_now" }
+        item: "{l.icon}"
+        lore: "{i18n:auctions.ah_main.grid.states.1.lore_bedrock}"
+        click:
+          left:
+            - open_dialog: { dialog_id: ah_confirm_buy, context: { id: "{l.id}", name: "{l.name}", price: "{l.buy_now_display}", seller: "{l.seller}", quantity: "{l.quantity}" } }
+      - id: touch_own
+        if: [ { client_is: bedrock }, { expression: "l.own" } ]
+        item: "{l.icon}"
+        lore: "{i18n:auctions.ah_main.grid.states.2.lore}"
+        click:
+          left:
+            - run_command: "auctions:cancel {l.id}"
+      - id: touch_auction
+        if: [ { client_is: bedrock }, { expression: "l.is_auction" } ]
+        item: "{l.icon}"
+        lore: "{i18n:auctions.ah_main.grid.states.3.lore}"
+        click:
+          left:
+            - open_dialog: { dialog_id: ah_bid, context: { id: "{l.id}", name: "{l.name}", min_bid: "{l.min_bid}", min_bid_display: "{l.min_bid_display}", seller: "{l.seller}" } }
+      - id: touch_sale
+        if: [ { client_is: bedrock } ]
+        item: "{l.icon}"
+        lore: "{i18n:auctions.ah_main.grid.lore_bedrock}"
+        click:
+          left:
+            - open_dialog: { dialog_id: ah_confirm_buy, context: { id: "{l.id}", name: "{l.name}", price: "{l.price_display}", seller: "{l.seller}", quantity: "{l.quantity}" } }
+      - id: own
+        if: [ { expression: "l.own" } ]
         item: "{l.icon}"
         lore: "{i18n:auctions.ah_main.grid.states.0.lore}"
         click:
@@ -136,7 +240,8 @@ elements:
             - run_command: "auctions:cancel {l.id}"
           shift_right:
             - open_menu: { menu_id: ah_lot, context: { id: "{l.id}" } }
-      - if: [ { expression: "l.is_auction" } ]
+      - id: auction
+        if: [ { expression: "l.is_auction" } ]
         item: "{l.icon}"
         lore: "{i18n:auctions.ah_main.grid.states.1.lore}"
         click:
@@ -155,7 +260,8 @@ elements:
     material: GRAY_STAINED_GLASS_PANE
     title: " "
     states:
-      - if: [ { expression: "has_previous_menu" } ]
+      - id: available
+        if: [ { expression: "has_previous_menu" } ]
         material: ARROW
         title: "{i18n:auctions.common.back}"
         click: { left: [ open_previous_menu ] }
@@ -164,13 +270,42 @@ elements:
     material: CHEST
     title: "{i18n:auctions.ah_main.mine.title}"
     click: { left: [ { open_menu: ah_mine } ] }
+  # The tap mode is a local menu argument. Until the first tap, the default action is buy or bid.
+  - id: mode
+    positions: 47
+    material: GRAY_STAINED_GLASS_PANE
+    title: " "
+    states:
+      - id: view
+        if:
+          - client_is: bedrock
+          - placeholder_equals: { placeholder: "{mode}", value: "view" }
+        material: SPYGLASS
+        title: "{i18n:auctions.ah_main.mode.states.0.title}"
+        lore: "{i18n:auctions.ah_main.mode.lore}"
+        click: { left: [ { set_arg_cycle_next: { arg: mode, list: "view,buy_now,act" } } ] }
+      - id: buy_now
+        if:
+          - client_is: bedrock
+          - placeholder_equals: { placeholder: "{mode}", value: "buy_now" }
+        material: DIAMOND
+        title: "{i18n:auctions.ah_main.mode.states.1.title}"
+        lore: "{i18n:auctions.ah_main.mode.lore}"
+        click: { left: [ { set_arg_cycle_next: { arg: mode, list: "view,buy_now,act" } } ] }
+      - id: act
+        if: [ { client_is: bedrock } ]
+        material: EMERALD
+        title: "{i18n:auctions.ah_main.mode.title}"
+        lore: "{i18n:auctions.ah_main.mode.lore}"
+        click: { left: [ { set_arg_cycle_next: { arg: mode, list: "view,buy_now,act" } } ] }
   - id: prev
     positions: 48
     material: ARROW
     title: "{i18n:auctions.common.previous_page}"
     click: { left: [ { pagination_prev: grid } ] }
     states:
-      - if: [ { pagination_at_first: grid } ]
+      - id: first
+        if: [ { pagination_at_first: grid } ]
         material: GRAY_STAINED_GLASS_PANE
         title: " "
   - id: sell
@@ -180,7 +315,8 @@ elements:
     lore: "{i18n:auctions.ah_main.sell.lore}"
     click: { left: [ { run_command: "auctions:sell_start" } ] }
     states:
-      - if: [ { expression: "settings[0].read_only" } ]
+      - id: read_only
+        if: [ { expression: "settings[0].read_only" } ]
         material: BARRIER
         title: "{i18n:auctions.ah_main.sell.states.0.title}"
   - id: next
@@ -189,7 +325,8 @@ elements:
     title: "{i18n:auctions.common.next_page}"
     click: { left: [ { pagination_next: grid } ] }
     states:
-      - if: [ { pagination_at_last: grid } ]
+      - id: last
+        if: [ { pagination_at_last: grid } ]
         material: GRAY_STAINED_GLASS_PANE
         title: " "
   - id: claims
@@ -199,7 +336,8 @@ elements:
     lore: "{i18n:auctions.ah_main.claims.lore}"
     click: { left: [ { open_menu: ah_claims } ] }
     states:
-      - if: [ { expression: "summary[0].claims > 0" } ]
+      - id: pending
+        if: [ { expression: "summary[0].claims > 0" } ]
         material: ENDER_CHEST
         enchanted: true
         title: "{i18n:auctions.ah_main.claims.states.0.title}"
