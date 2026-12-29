@@ -13,6 +13,8 @@ kotlin {
     compilerOptions { jvmTarget = JvmTarget.JVM_21 }
 }
 
+val mockitoAgent by configurations.creating
+
 dependencies {
     compileOnly(rootProject.extra["paperApi"] as String)
     compileOnly(rootProject.extra["artisanApi"] as String)
@@ -30,15 +32,24 @@ dependencies {
     testImplementation(rootProject.extra["paperApi"] as String)
     testImplementation(rootProject.extra["artisanApi"] as String)
     testImplementation("com.h2database:h2:2.3.232")
+    val mockito = "org.mockito:mockito-core:5.14.2"
+    testImplementation(mockito)
+    mockitoAgent(mockito) { isTransitive = false }
 }
 
 tasks.test {
+    val pluginJar = tasks.shadowJar.flatMap { it.archiveFile }
+    inputs.file(pluginJar)
+    systemProperty("pluginJar", pluginJar.get().asFile)
+    jvmArgumentProviders.add(CommandLineArgumentProvider { listOf("-javaagent:${mockitoAgent.singleFile}") })
     useJUnitPlatform()
 }
 
+val artisanApiVersion: String by project
 tasks.processResources {
-    inputs.property("version", project.version)
-    filesMatching("plugin.yml") { expand("version" to project.version) }
+    val props = mapOf("version" to project.version, "artisanApiVersion" to artisanApiVersion)
+    inputs.properties(props)
+    filesMatching(listOf("plugin.yml", "META-INF/artisan-api-version")) { expand(props) }
 }
 
 tasks.shadowJar {

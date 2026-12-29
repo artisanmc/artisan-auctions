@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Set listing rules in `plugins/Artisan/modules/installed/auctions/settings/config.yml`.
+In the Artisan editor, open the `auctions` project and set listing rules in **Settings** (`settings/config.yml`).
 Publish to apply them. For example, [disable fixed-price sales](../../recipes/auctions-only/)
 or [raise listing limits for VIPs](../../recipes/vip-limits/).
 
@@ -69,7 +69,7 @@ Durations are written `90s`, `15m`, `48h`, `30d`, or combined (`1h 30m`).
 
 | Key | Type | Default | Effect |
 |---|---|---|---|
-| `sales.enabled` | boolean | `true` | Fixed-price sales. With auctions on too, the menus show type tabs; both off, the house is read-only and claims still work. |
+| `sales.enabled` | boolean | `true` | Fixed-price sales. When both kinds are enabled, select a tab or tap the active tab to cycle filters. With both off, players can still collect claims. |
 | `sales.duration` | duration | `48h` | Time before an unsold item goes back to the seller's claims. |
 | `sales.min_price`, `sales.max_price` | number | `1`, `1000000000` | Price bounds. |
 | `auctions.enabled` | boolean | `true` | Timed auctions. |
@@ -131,7 +131,7 @@ Durations are written `90s`, `15m`, `48h`, `30d`, or combined (`1h 30m`).
 
 ## Texts
 
-Edit `plugins/Artisan/modules/installed/auctions/lang/<code>.yml` for each language.
+Edit `lang/<code>.yml` for each language.
 
 | Text | Key prefix |
 | --- | --- |
@@ -140,3 +140,17 @@ Edit `plugins/Artisan/modules/installed/auctions/lang/<code>.yml` for each langu
 | Shared buttons | `auctions.common.` |
 
 Java and Bedrock share translations. Use the existing `_bedrock` keys for tap instructions.
+
+## Touch controls
+
+The main menu (`menus/ah_main.yml`) adapts to Bedrock without a theme or a resource pack.
+Use the button beside **My listings** to choose what happens when you tap a listing.
+
+| Tap mode | Action |
+| --- | --- |
+| Buy or bid (default) | Buy a fixed-price listing, bid on an auction or withdraw your own listing. |
+| View contents | Inspect a lot, including your own. |
+| Buy now | Open the purchase confirmation for another seller's auction with a buy-now price. Other listings keep their default action. |
+
+Tap the hopper to change the sort order. A clear button appears beside an active search.
+Java players keep their right-click and shift-click shortcuts.

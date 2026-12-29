@@ -98,9 +98,15 @@ auctions:
       states:
         "0":
           title: <red>Clear the search
+    filter:
+      lore: |-
+        <gray>Left-click: next filter
+        <gray>Right-click: previous filter
+      lore_bedrock: "<gray>Tap: next filter"
     grid:
       lore: |-
-        
+        <green>Fixed price
+
         <gray>Price: <gold>{l.price_display}
         <gray>Seller: <white>{l.seller}
         <gray>Ends in: <white>{l.ends_at.until()}
@@ -108,7 +114,8 @@ auctions:
 
         <yellow>Click to buy
       lore_bedrock: |-
-        
+        <green>Fixed price
+
         <gray>Price: <gold>{l.price_display}
         <gray>Seller: <white>{l.seller}
         <gray>Ends in: <white>{l.ends_at.until()}
@@ -118,8 +125,10 @@ auctions:
       states:
         "0":
           lore: |-
-            
-            <gray>Price: <gold>{l.price_display}
+            {l.is_auction ? "<gold>Auction" : "<green>Fixed price"}
+
+            <gray>{l.is_auction ? "Opening bid" : "Price"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>Bids: <white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>best: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>Ends in: <white>{l.ends_at.until()}
             {l.has_median ? "<gray>Median: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>each (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
 
@@ -132,7 +141,8 @@ auctions:
             <yellow>Tap to see the lot's contents
         "1":
           lore: |-
-            
+            <gold>Auction
+
             <gray>Opening bid: <gold>{l.start_price_display}
             <gray>Bids: <white>{l.bid_count} <dark_gray>· <gray>best: <gold>{l.has_bids ? l.current_bid_display : "-"}
             <gray>Next bid from: <yellow>{l.min_bid_display}
@@ -143,7 +153,8 @@ auctions:
             {l.leading ? "<green>You hold the best bid" : "<yellow>Click to bid"}
             {l.buy_now ? "<yellow>Shift-click: buy now for " : ""}{l.buy_now ? l.buy_now_display : ""}
           lore_bedrock: |-
-            
+            <gold>Auction
+
             <gray>Buy now: <gold>{l.buy_now_display}
             <gray>Seller: <white>{l.seller}
             <gray>Ends in: <white>{l.ends_at.until()}
@@ -151,8 +162,10 @@ auctions:
             <yellow>Tap to buy now
         "2":
           lore: |-
-            
-            <gray>Price: <gold>{l.price_display}
+            {l.is_auction ? "<gold>Auction" : "<green>Fixed price"}
+
+            <gray>{l.is_auction ? "Opening bid" : "Price"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>Bids: <white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>best: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>Ends in: <white>{l.ends_at.until()}
             {l.has_median ? "<gray>Median: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>each (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
 
@@ -160,7 +173,8 @@ auctions:
             <red>Tap to withdraw it
         "3":
           lore: |-
-            
+            <gold>Auction
+
             <gray>Opening bid: <gold>{l.start_price_display}
             <gray>Bids: <white>{l.bid_count} <dark_gray>· <gray>best: <gold>{l.has_bids ? l.current_bid_display : "-"}
             <gray>Next bid from: <yellow>{l.min_bid_display}
@@ -232,7 +246,8 @@ auctions:
   ah_mine:
     grid:
       lore: |-
-        
+        {l.is_auction ? "<gold>Auction" : "<green>Fixed price"}
+
         <gray>{l.is_auction ? "Opening bid" : "Price"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
         {l.has_bids ? "<gray>Best bid: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
         <gray>Ends in: <white>{l.ends_at.until()}

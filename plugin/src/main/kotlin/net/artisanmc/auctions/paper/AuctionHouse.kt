@@ -1,13 +1,13 @@
 package net.artisanmc.auctions.paper
 
-import net.artisanmc.auctions.AuctionsModule
 import net.artisanmc.auctions.api.ListingType
 import net.artisanmc.auctions.config.AuctionsConfig
 import net.artisanmc.auctions.config.formatDuration
 import net.artisanmc.auctions.config.parseDuration
 import net.artisanmc.auctions.db.AuctionStore
+import net.artisanmc.auctions.stats.MarketStats
+import net.artisanmc.auctions.stats.StatSink
 import net.artisanmc.auctions.market.ClaimDelivery
-import net.artisanmc.auctions.market.ClaimKind
 import net.artisanmc.auctions.market.Fees
 import net.artisanmc.auctions.market.ListRequest
 import net.artisanmc.auctions.market.ListingCache
@@ -26,48 +26,57 @@ import org.bukkit.inventory.ItemStack
 import org.bukkit.plugin.Plugin
 import java.math.BigDecimal
 import java.util.UUID
-import java.util.logging.Level
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * The add-on running on Paper: the market wired to Artisan's economy, items,
- * menus and messages. Commands and data sources call into this.
+ * menus and messages. Commands and data sources call into this, on the thread that owns the
+ * player (the main thread, or the player's region on Folia); the market itself runs on
+ * [threads]' main thread, so every call into it goes there first.
  */
 class AuctionHouse(
     private val plugin: Plugin,
-    private val api: ArtisanAPI,
+    api: ArtisanAPI,
+    val project: String,
     val server: String,
     val store: AuctionStore,
     val currencies: Currencies,
     val config: () -> AuctionsConfig,
 ) {
     private val logger = plugin.logger
-    val threads = PaperThreads(plugin)
+    val threads = PaperThreads(plugin, api.scheduler.forPlugin(plugin))
     val wallets = EconomyWallets(currencies)
     val cache = ListingCache()
-    val menus = MenuWatch(api.menus, AuctionsModule.FOLDER)
-    val notifier = ModuleNotifier(api.actions, api.menus, config, logger)
+    val menus = MenuWatch(api.menus, project)
+    val notifier = ModuleNotifier(project, api.actions, api.menus, api.text, config, logger)
     val claims = ClaimBox(server, store, threads, config, logger) { owner ->
         Bukkit.getPlayer(owner)?.let { p -> menus.repaint(p, listOf(MENU_CLAIMS)) }
     }
     val medians = MedianCache(store, threads, config, logger, loaded = { scheduleRefresh() })
-    val hooks = EventHooks(notifier,
+    /** Set by the module when Artisan keeps statistics ([ArtisanStats]). */
+    @Volatile var statSink: StatSink? = null
+    val hooks = MarketStats(EventHooks(notifier,
         median = { r -> r.items.map { it.priceKey }.distinct().singleOrNull()?.let { medians.get(it, r.currency)?.price } },
         onSold = { l -> l.sharedPriceKey?.let { medians.invalidate(it, l.currency) } },
         listingsChanged = ::scheduleRefresh, claimsChanged = { owners ->
         owners.filter { Bukkit.getPlayer(it) != null }.forEach { claims.reload(it) }
-    })
+    }), names = { Bukkit.getOfflinePlayer(it).name }) { event, player, dims, value, details -> statSink?.record(event, player, dims, value, details) }
     val delivery = ClaimDelivery(store, threads, wallets, InventoryGiver(), { hooks }, logger)
     val market = Market(server, store, cache, threads, wallets, delivery, config, { hooks }, logger)
 
+    internal val maintenance = AuctionMaintenance(server, store, threads, cache, medians, delivery, config, logger)
+
     /** The item a player is about to sell, remembered while the price dialog is open. */
     private data class Pending(val slot: Int, val stack: ItemStack, val type: ListingType?)
-    private val pending = HashMap<UUID, Pending>()
+    private val pending = ConcurrentHashMap<UUID, Pending>()
     /** A listing waiting for the seller to confirm a price far from the median. */
-    private val confirmations = HashMap<UUID, () -> Unit>()
+    private val confirmations = ConcurrentHashMap<UUID, () -> Unit>()
 
     fun start() {
         menus.start()
         market.start { Bukkit.getOnlinePlayers().forEach { join(it) } }
+        threads.repeat(EXPIRY_TICKS) { market.expireDue() }
+        threads.repeat(PURGE_TICKS, maintenance::purgeStaleClaims)
     }
 
     fun stop() {
@@ -77,8 +86,7 @@ class AuctionHouse(
         threads.shutdown()
     }
 
-    // ── Menus ────────────────────────────────────────────────────────────────
-
+    // Main thread only.
     private var refreshQueued = false
     /** Listings changed since the last repaint; null: any (medians loaded, import). */
     private var changed: MutableSet<String>? = HashSet()
@@ -87,20 +95,20 @@ class AuctionHouse(
      * Repaints, once per tick at most, the lot menus showing a listing that changed. The
      * grids (`ah_main`, `ah_mine`) are paged and a repaint would send their viewers back
      * to the first page: they show the change on their next render, and a click on a
-     * listing that is gone is refused.
+     * listing that is gone is refused. Main thread.
      */
     fun scheduleRefresh(listing: UUID? = null) {
         if (listing == null) changed = null else changed?.add(listing.toString())
         if (refreshQueued || !plugin.isEnabled) return
         refreshQueued = true
-        Bukkit.getScheduler().runTask(plugin, Runnable {
+        threads.main {
             refreshQueued = false
             val ids = changed
             changed = HashSet()
             Bukkit.getOnlinePlayers().forEach { p ->
                 menus.repaint(p, listOf(MENU_LOT)) { args -> ids == null || args["id"]?.toString() in ids }
             }
-        })
+        }
     }
 
     fun join(p: Player) {
@@ -127,8 +135,6 @@ class AuctionHouse(
     }
 
     fun open(p: Player, menu: String = MENU_MAIN, args: Map<String, Any> = emptyMap()) = notifier.openMenu(p, menu, args)
-
-    // ── Selling ──────────────────────────────────────────────────────────────
 
     /** Limit of active listings for [p], permissions included. */
     fun limitOf(p: Player): Int = SellRules.limit(
@@ -262,11 +268,14 @@ class AuctionHouse(
         // Take the item now; it comes back if the listing cannot be written.
         val taken = stack.clone()
         p.inventory.setItem(slot, null)
-        market.create(request, itemsBack = { giveBack(p.uniqueId, taken) }) { outcome ->
-            when (outcome) {
-                is Market.Listed -> notifier.tell(p, "listed", notifier.listingArgs(outcome.listing) +
-                    mapOf("fee" to notifier.money(currency, outcome.fee)))
-                else -> notifier.tell(p, outcome.key, display(outcome.args, currency))
+        val listed = request
+        threads.main {
+            market.create(listed, itemsBack = { giveBack(p.uniqueId, taken) }) { outcome ->
+                when (outcome) {
+                    is Market.Listed -> notifier.tell(p, "listed", notifier.listingArgs(outcome.listing) +
+                        mapOf("fee" to notifier.money(currency, outcome.fee)))
+                    else -> notifier.tell(p, outcome.key, display(outcome.args, currency))
+                }
             }
         }
     }
@@ -276,14 +285,13 @@ class AuctionHouse(
         confirmations.remove(p.uniqueId)?.invoke() ?: notifier.tell(p, "item_changed")
     }
 
-    /** Back to the player, or at their feet if the inventory filled meanwhile. */
+    /** Back to the player, or at their feet if the inventory filled meanwhile (main thread). */
     private fun giveBack(owner: UUID, stack: ItemStack) {
-        val p = Bukkit.getPlayer(owner)
-        if (p == null) {
+        threads.player(owner, task = {
+            Bukkit.getPlayer(owner)?.let { p -> p.inventory.addItem(stack).values.forEach { p.world.dropItemNaturally(p.location, it) } }
+        }, offline = {
             logger.severe("[Auctions] could not return ${stack.type} x${stack.amount} to offline $owner: ${PaperItems.encode(stack)}")
-            return
-        }
-        p.inventory.addItem(stack).values.forEach { p.world.dropItemNaturally(p.location, it) }
+        })
     }
 
     fun priceKey(stack: ItemStack): String = PriceKeys.of(PaperFacts.of(stack), config().median)
@@ -292,16 +300,16 @@ class AuctionHouse(
     fun display(args: Map<String, Any>, currency: String): Map<String, Any> =
         args.mapValues { (_, v) -> if (v is BigDecimal) notifier.money(currency, v) else v }
 
-    // ── Buying, cancelling, claims ───────────────────────────────────────────
-
     fun buy(p: Player, id: UUID) {
         if (!p.hasPermission(PERM_USE)) return notifier.tell(p, "no_permission")
         val currency = cache.get(id)?.currency ?: config().currencies.default
-        market.buy(p.uniqueId, id) { outcome ->
-            when (outcome) {
-                is Market.Bought -> notifier.tell(p, "bought", notifier.listingArgs(outcome.listing))
-                is Market.Vetoed -> notifier.veto(p, outcome.veto.message)
-                else -> notifier.tell(p, outcome.key, display(outcome.args, currency))
+        threads.main {
+            market.buy(p.uniqueId, id) { outcome ->
+                when (outcome) {
+                    is Market.Bought -> notifier.tell(p, "bought", notifier.listingArgs(outcome.listing))
+                    is Market.Vetoed -> notifier.veto(p, outcome.veto.message)
+                    else -> notifier.tell(p, outcome.key, display(outcome.args, currency))
+                }
             }
         }
     }
@@ -310,24 +318,28 @@ class AuctionHouse(
         if (!p.hasPermission(PERM_BID)) return notifier.tell(p, "no_permission")
         val amount = amountText?.let(Fees::parseAmount) ?: return notifier.tell(p, "bad_amount", mapOf("input" to (amountText ?: "")))
         val currency = cache.get(id)?.currency ?: config().currencies.default
-        market.bid(p.uniqueId, id, amount) { outcome ->
-            when (outcome) {
-                is Market.BidPlaced -> notifier.tell(p, if (outcome.extended) "bid_placed_extended" else "bid_placed",
-                    notifier.listingArgs(outcome.listing) + mapOf("amount" to notifier.money(currency, outcome.amount)))
-                is Market.Bought -> notifier.tell(p, "bought", notifier.listingArgs(outcome.listing))
-                is Market.Vetoed -> notifier.veto(p, outcome.veto.message)
-                else -> notifier.tell(p, outcome.key, display(outcome.args, currency))
+        threads.main {
+            market.bid(p.uniqueId, id, amount) { outcome ->
+                when (outcome) {
+                    is Market.BidPlaced -> notifier.tell(p, if (outcome.extended) "bid_placed_extended" else "bid_placed",
+                        notifier.listingArgs(outcome.listing) + mapOf("amount" to notifier.money(currency, outcome.amount)))
+                    is Market.Bought -> notifier.tell(p, "bought", notifier.listingArgs(outcome.listing))
+                    is Market.Vetoed -> notifier.veto(p, outcome.veto.message)
+                    else -> notifier.tell(p, outcome.key, display(outcome.args, currency))
+                }
             }
         }
     }
 
     fun cancel(p: Player, id: UUID, admin: Boolean) {
         if (admin && !p.hasPermission(PERM_ADMIN)) return notifier.tell(p, "no_permission")
-        market.cancel(p.uniqueId, id, admin) { outcome ->
-            when (outcome) {
-                is Market.Cancelled -> notifier.tell(p, "cancelled", notifier.listingArgs(outcome.listing))
-                is Market.Vetoed -> notifier.veto(p, outcome.veto.message)
-                else -> notifier.tell(p, outcome.key, outcome.args)
+        threads.main {
+            market.cancel(p.uniqueId, id, admin) { outcome ->
+                when (outcome) {
+                    is Market.Cancelled -> notifier.tell(p, "cancelled", notifier.listingArgs(outcome.listing))
+                    is Market.Vetoed -> notifier.veto(p, outcome.veto.message)
+                    else -> notifier.tell(p, outcome.key, outcome.args)
+                }
             }
         }
     }
@@ -341,13 +353,14 @@ class AuctionHouse(
                 else -> notifier.tell(p, "nothing_to_claim")
             }
         }
+        // Both start with a database read and come back on the main thread.
         if (id == null) delivery.deliverAll(server, p.uniqueId, done) else delivery.deliverOne(p.uniqueId, id, done)
     }
 
     /** Cancels every active listing (admin). Returns how many were asked. */
     fun cancelAll(actor: Player, seller: UUID?): Int {
         val targets = cache.all().filter { seller == null || it.sellerUuid == seller }
-        targets.forEach { l -> market.cancel(actor.uniqueId, l.id, admin = true) {} }
+        threads.main { targets.forEach { l -> market.cancel(actor.uniqueId, l.id, admin = true) {} } }
         return targets.size
     }
 
@@ -356,71 +369,6 @@ class AuctionHouse(
         runCatching { UUID.fromString(text) }.getOrNull()?.let { return it }
         val matches = cache.all().filter { it.id.toString().startsWith(text.lowercase()) }
         return matches.singleOrNull()?.id
-    }
-
-    /**
-     * Recomputes every price key from the stored items, after a change of the
-     * median settings. Runs in the background; [report] gets progress lines.
-     */
-    fun reindex(report: (String) -> Unit) {
-        val median = config().median
-        threads.async {
-            var after = ""
-            var listings = 0
-            var changed = 0
-            var unreadable = 0
-            while (true) {
-                val page = runCatching { store.listingsPage(server, after, 200) }.getOrElse {
-                    logger.log(Level.WARNING, "[Auctions] reindex stopped", it)
-                    threads.main { report("Reindex stopped: ${it.message}") }
-                    return@async
-                }
-                if (page.isEmpty()) break
-                for (l in page) {
-                    val keys = l.items.associate { item ->
-                        val stack = PaperItems.decodeOrNull(item.blob)
-                        if (stack == null) unreadable++
-                        item.slot to (stack?.let { PriceKeys.of(PaperFacts.of(it), median) } ?: item.priceKey)
-                    }
-                    if (keys.any { (slot, key) -> l.items.first { it.slot == slot }.priceKey != key }) {
-                        runCatching { store.updatePriceKeys(l.id, keys, keys.values.distinct().singleOrNull()) }
-                            .onFailure { e -> logger.log(Level.WARNING, "[Auctions] reindex of ${l.id} failed", e) }
-                            .onSuccess { changed++ }
-                    }
-                }
-                listings += page.size
-                after = page.last().id.toString()
-            }
-            val active = runCatching { store.activeListings(server) }.getOrNull()
-            threads.main {
-                active?.let(cache::replaceAll)
-                medians.clear()
-                report("Reindexed $listings listing(s): $changed changed, $unreadable unreadable item(s) kept their key")
-            }
-        }
-    }
-
-    // ── Periodic work ────────────────────────────────────────────────────────
-
-    fun tick() {
-        market.expireDue()
-    }
-
-    /** Items unclaimed past the retention are logged, then dropped; money is paid out. */
-    fun purgeStaleClaims() {
-        val cutoff = System.currentTimeMillis() - config().claims.retention.toMillis()
-        threads.async {
-            val stale = runCatching { store.staleClaims(server, cutoff) }.getOrElse {
-                logger.log(Level.WARNING, "[Auctions] stale claims could not be read", it); return@async
-            }
-            if (stale.isEmpty()) return@async
-            val (money, items) = stale.partition { it.kind == ClaimKind.MONEY }
-            for (c in items) {
-                logger.warning("[Auctions] unclaimed item of ${c.owner} purged after ${formatDuration(config().claims.retention)}: ${c.itemBlob}")
-                runCatching { store.deleteClaim(c.id) }
-            }
-            if (money.isNotEmpty()) threads.main { delivery.deliver(money, items = false) }
-        }
     }
 
     companion object {
@@ -437,5 +385,10 @@ class AuctionHouse(
         const val PERM_SELL = "auctions.sell"
         const val PERM_BID = "auctions.bid"
         const val PERM_ADMIN = "auctions.admin"
+
+        /** Ends due listings every 5 s. */
+        const val EXPIRY_TICKS = 100L
+        /** Purges claims past their retention every hour. */
+        const val PURGE_TICKS = 72_000L
     }
 }

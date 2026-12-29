@@ -14,11 +14,12 @@ Check the preview for unsupported pre-1.20.5 NBT items before confirming.
 3. From the console, a dry run:
 
    ```text
-   ah admin import zauctionhouse
+   artisan import auctions:zauctionhouse
    ```
 
-   Use `zauctionhouse-v3` for a v3 install. If zAuctionHouse already migrated your v3 data into v4,
-   import `zauctionhouse` only.
+   Use `auctions:zauctionhouse-v3` for a v3 install. If zAuctionHouse already migrated your v3 data into v4,
+   import `auctions:zauctionhouse` only. The report lists what would be imported and what stays in
+   zAuctionHouse, and why.
 4. A currency the report calls unknown goes in `import.currency_map` of the Settings:
 
    ```yaml
@@ -30,7 +31,13 @@ Check the preview for unsupported pre-1.20.5 NBT items before confirming.
 5. Import:
 
    ```text
-   ah admin import zauctionhouse confirm
+   artisan import auctions:zauctionhouse confirm
    ```
 
+The report includes a batch ID. Run `artisan import rollback <batch>` to undo that batch.
+Listings bought or bid on and claims already collected stay in place. The **Imports** tab in
+the Artisan editor offers the same preview, confirmation and rollback from history.
+
 Re-running the import skips existing entries. Unsupported items stay in zAuctionHouse.
+The shortcut `ah admin import zauctionhouse [confirm]` forwards to Artisan and requires
+`artisan.admin.import`.

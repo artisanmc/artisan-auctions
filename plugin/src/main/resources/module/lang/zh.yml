@@ -98,8 +98,14 @@ auctions:
       states:
         "0":
           title: <red>清除搜索
+    filter:
+      lore: |-
+        <gray>左键：下一个筛选条件
+        <gray>右键：上一个筛选条件
+      lore_bedrock: "<gray>轻触切换到下一个筛选条件"
     grid:
       lore: |-
+        <green>一口价
 
         <gray>价格：<gold>{l.price_display}
         <gray>卖家：<white>{l.seller}
@@ -108,6 +114,7 @@ auctions:
 
         <yellow>点击购买
       lore_bedrock: |-
+        <green>一口价
 
         <gray>价格：<gold>{l.price_display}
         <gray>卖家：<white>{l.seller}
@@ -118,8 +125,10 @@ auctions:
       states:
         "0":
           lore: |-
+            {l.is_auction ? "<gold>拍卖" : "<green>一口价"}
 
-            <gray>价格：<gold>{l.price_display}
+            <gray>{l.is_auction ? "起拍价" : "价格"}：<gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>出价次数：<white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>最高：<gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>剩余时间：<white>{l.ends_at.until()}
             {l.has_median ? "<gray>中位价：<white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>每件（" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>）" : ""}
 
@@ -132,6 +141,7 @@ auctions:
             <yellow>轻触查看拍品内容
         "1":
           lore: |-
+            <gold>拍卖
 
             <gray>起拍价：<gold>{l.start_price_display}
             <gray>出价次数：<white>{l.bid_count} <dark_gray>· <gray>最高：<gold>{l.has_bids ? l.current_bid_display : "-"}
@@ -143,6 +153,7 @@ auctions:
             {l.leading ? "<green>你是最高出价者" : "<yellow>点击出价"}
             {l.buy_now ? "<yellow>Shift+点击：一口价购买 " : ""}{l.buy_now ? l.buy_now_display : ""}
           lore_bedrock: |-
+            <gold>拍卖
 
             <gray>一口价：<gold>{l.buy_now_display}
             <gray>卖家：<white>{l.seller}
@@ -151,8 +162,10 @@ auctions:
             <yellow>轻触以一口价购买
         "2":
           lore: |-
+            {l.is_auction ? "<gold>拍卖" : "<green>一口价"}
 
-            <gray>价格：<gold>{l.price_display}
+            <gray>{l.is_auction ? "起拍价" : "价格"}：<gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>出价次数：<white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>最高：<gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>剩余时间：<white>{l.ends_at.until()}
             {l.has_median ? "<gray>中位价：<white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>每件（" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>）" : ""}
 
@@ -160,6 +173,7 @@ auctions:
             <red>轻触撤回
         "3":
           lore: |-
+            <gold>拍卖
 
             <gray>起拍价：<gold>{l.start_price_display}
             <gray>出价次数：<white>{l.bid_count} <dark_gray>· <gray>最高：<gold>{l.has_bids ? l.current_bid_display : "-"}
@@ -232,6 +246,7 @@ auctions:
   ah_mine:
     grid:
       lore: |-
+        {l.is_auction ? "<gold>拍卖" : "<green>一口价"}
 
         <gray>{l.is_auction ? "起拍价" : "价格"}：<gold>{l.is_auction ? l.start_price_display : l.price_display}
         {l.has_bids ? "<gray>最高出价：<gold>" : ""}{l.has_bids ? l.current_bid_display : ""}

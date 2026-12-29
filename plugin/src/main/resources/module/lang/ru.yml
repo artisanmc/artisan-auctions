@@ -98,9 +98,15 @@ auctions:
       states:
         "0":
           title: <red>Сбросить поиск
+    filter:
+      lore: |-
+        <gray>ЛКМ: следующий фильтр
+        <gray>ПКМ: предыдущий фильтр
+      lore_bedrock: "<gray>Коснитесь для смены фильтра"
     grid:
       lore: |-
-        
+        <green>Фикс. цена
+
         <gray>Цена: <gold>{l.price_display}
         <gray>Продавец: <white>{l.seller}
         <gray>Закончится через: <white>{l.ends_at.until()}
@@ -108,7 +114,8 @@ auctions:
 
         <yellow>Нажмите, чтобы купить
       lore_bedrock: |-
-        
+        <green>Фикс. цена
+
         <gray>Цена: <gold>{l.price_display}
         <gray>Продавец: <white>{l.seller}
         <gray>Закончится через: <white>{l.ends_at.until()}
@@ -118,8 +125,10 @@ auctions:
       states:
         "0":
           lore: |-
-            
-            <gray>Цена: <gold>{l.price_display}
+            {l.is_auction ? "<gold>Аукцион" : "<green>Фикс. цена"}
+
+            <gray>{l.is_auction ? "Стартовая ставка" : "Цена"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>Ставки: <white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>лучшая: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>Закончится через: <white>{l.ends_at.until()}
             {l.has_median ? "<gray>Медиана: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>за шт. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
 
@@ -132,7 +141,8 @@ auctions:
             <yellow>Коснитесь, чтобы увидеть содержимое лота
         "1":
           lore: |-
-            
+            <gold>Аукцион
+
             <gray>Стартовая ставка: <gold>{l.start_price_display}
             <gray>Ставки: <white>{l.bid_count} <dark_gray>· <gray>лучшая: <gold>{l.has_bids ? l.current_bid_display : "-"}
             <gray>Следующая ставка от: <yellow>{l.min_bid_display}
@@ -143,7 +153,8 @@ auctions:
             {l.leading ? "<green>У вас лучшая ставка" : "<yellow>Нажмите, чтобы сделать ставку"}
             {l.buy_now ? "<yellow>Shift + клик: купить сразу за " : ""}{l.buy_now ? l.buy_now_display : ""}
           lore_bedrock: |-
-            
+            <gold>Аукцион
+
             <gray>Купить сразу: <gold>{l.buy_now_display}
             <gray>Продавец: <white>{l.seller}
             <gray>Закончится через: <white>{l.ends_at.until()}
@@ -151,8 +162,10 @@ auctions:
             <yellow>Коснитесь, чтобы купить сразу
         "2":
           lore: |-
-            
-            <gray>Цена: <gold>{l.price_display}
+            {l.is_auction ? "<gold>Аукцион" : "<green>Фикс. цена"}
+
+            <gray>{l.is_auction ? "Стартовая ставка" : "Цена"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>Ставки: <white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>лучшая: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>Закончится через: <white>{l.ends_at.until()}
             {l.has_median ? "<gray>Медиана: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>за шт. (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
 
@@ -160,7 +173,8 @@ auctions:
             <red>Коснитесь, чтобы снять
         "3":
           lore: |-
-            
+            <gold>Аукцион
+
             <gray>Стартовая ставка: <gold>{l.start_price_display}
             <gray>Ставки: <white>{l.bid_count} <dark_gray>· <gray>лучшая: <gold>{l.has_bids ? l.current_bid_display : "-"}
             <gray>Следующая ставка от: <yellow>{l.min_bid_display}
@@ -232,7 +246,8 @@ auctions:
   ah_mine:
     grid:
       lore: |-
-        
+        {l.is_auction ? "<gold>Аукцион" : "<green>Фикс. цена"}
+
         <gray>{l.is_auction ? "Стартовая ставка" : "Цена"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
         {l.has_bids ? "<gray>Лучшая ставка: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
         <gray>Закончится через: <white>{l.ends_at.until()}

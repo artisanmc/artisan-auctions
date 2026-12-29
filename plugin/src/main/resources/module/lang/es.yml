@@ -98,9 +98,15 @@ auctions:
       states:
         "0":
           title: <red>Borrar la búsqueda
+    filter:
+      lore: |-
+        <gray>Clic izquierdo: filtro siguiente
+        <gray>Clic derecho: filtro anterior
+      lore_bedrock: "<gray>Toca: filtro siguiente"
     grid:
       lore: |-
-        
+        <green>Precio fijo
+
         <gray>Precio: <gold>{l.price_display}
         <gray>Vendedor: <white>{l.seller}
         <gray>Termina en: <white>{l.ends_at.until()}
@@ -108,7 +114,8 @@ auctions:
 
         <yellow>Haz clic para comprar
       lore_bedrock: |-
-        
+        <green>Precio fijo
+
         <gray>Precio: <gold>{l.price_display}
         <gray>Vendedor: <white>{l.seller}
         <gray>Termina en: <white>{l.ends_at.until()}
@@ -118,8 +125,10 @@ auctions:
       states:
         "0":
           lore: |-
-            
-            <gray>Precio: <gold>{l.price_display}
+            {l.is_auction ? "<gold>Subasta" : "<green>Precio fijo"}
+
+            <gray>{l.is_auction ? "Puja inicial" : "Precio"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>Pujas: <white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>mejor: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>Termina en: <white>{l.ends_at.until()}
             {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>la unidad (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
 
@@ -132,7 +141,8 @@ auctions:
             <yellow>Toca para ver el contenido del lote
         "1":
           lore: |-
-            
+            <gold>Subasta
+
             <gray>Puja inicial: <gold>{l.start_price_display}
             <gray>Pujas: <white>{l.bid_count} <dark_gray>· <gray>mejor: <gold>{l.has_bids ? l.current_bid_display : "-"}
             <gray>Próxima puja desde: <yellow>{l.min_bid_display}
@@ -143,7 +153,8 @@ auctions:
             {l.leading ? "<green>Tienes la mejor puja" : "<yellow>Haz clic para pujar"}
             {l.buy_now ? "<yellow>Mayús + clic: comprar ya por " : ""}{l.buy_now ? l.buy_now_display : ""}
           lore_bedrock: |-
-            
+            <gold>Subasta
+
             <gray>Comprar ya: <gold>{l.buy_now_display}
             <gray>Vendedor: <white>{l.seller}
             <gray>Termina en: <white>{l.ends_at.until()}
@@ -151,8 +162,10 @@ auctions:
             <yellow>Toca para comprar ya
         "2":
           lore: |-
-            
-            <gray>Precio: <gold>{l.price_display}
+            {l.is_auction ? "<gold>Subasta" : "<green>Precio fijo"}
+
+            <gray>{l.is_auction ? "Puja inicial" : "Precio"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
+            {l.is_auction ? "<gray>Pujas: <white>" : ""}{l.is_auction ? l.bid_count : ""}{l.has_bids ? " <dark_gray>· <gray>mejor: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
             <gray>Termina en: <white>{l.ends_at.until()}
             {l.has_median ? "<gray>Mediana: <white>" : ""}{l.has_median ? l.median_display : ""}{l.has_median ? " <gray>la unidad (" : ""}{l.has_median ? l.median_ratio_display : ""}{l.has_median ? "<gray>)" : ""}
 
@@ -160,7 +173,8 @@ auctions:
             <red>Toca para retirarlo
         "3":
           lore: |-
-            
+            <gold>Subasta
+
             <gray>Puja inicial: <gold>{l.start_price_display}
             <gray>Pujas: <white>{l.bid_count} <dark_gray>· <gray>mejor: <gold>{l.has_bids ? l.current_bid_display : "-"}
             <gray>Próxima puja desde: <yellow>{l.min_bid_display}
@@ -232,7 +246,8 @@ auctions:
   ah_mine:
     grid:
       lore: |-
-        
+        {l.is_auction ? "<gold>Subasta" : "<green>Precio fijo"}
+
         <gray>{l.is_auction ? "Puja inicial" : "Precio"}: <gold>{l.is_auction ? l.start_price_display : l.price_display}
         {l.has_bids ? "<gray>Mejor puja: <gold>" : ""}{l.has_bids ? l.current_bid_display : ""}
         <gray>Termina en: <white>{l.ends_at.until()}
